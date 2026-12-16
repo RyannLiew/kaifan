@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>这桌菜走丢了 · 开饭 KAI FAN</title>
+  <meta name="theme-color" content="#F4EEDF">
+  <link rel="icon" href="/kaifan/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Kaifan Serif"; src: url("/kaifan/assets/fonts/serif-sc.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100vh; display: flex; flex-direction: column; background: #F4EEDF; color: #1F1D18; font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; overflow-x: hidden; }
+    body::after { content: "404"; position: fixed; right: -0.08em; bottom: -0.23em; z-index: 0; color: rgba(31, 29, 24, 0.05); font-family: "Kaifan Serif", "Songti SC", serif; font-size: clamp(16rem, 48vw, 42rem); font-weight: 900; line-height: 1; pointer-events: none; }
+    .bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 26px 0; border-bottom: 1px solid rgba(31, 29, 24, 0.17); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
+    .seal { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 6px; background: #D9472C; color: #FFF8E8; box-shadow: 3px 3px 0 #E8B748; font-family: "Kaifan Serif", "Songti SC", serif; font-size: 24px; font-weight: 900; line-height: 1; transform: rotate(-3deg); }
+    .brand strong { display: block; font-family: "Kaifan Serif", "Songti SC", serif; font-size: 23px; font-weight: 900; line-height: 1; letter-spacing: 0.05em; }
+    .brand small { display: block; margin-top: 5px; color: #746C5F; font-size: 8px; font-weight: 700; letter-spacing: 0.24em; }
+    .bar span { color: #746C5F; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+    main { position: relative; z-index: 1; display: grid; place-items: center; flex: 1; width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 60px 0 90px; }
+    .lost { width: min(760px, 100%); }
+    .eyebrow { margin: 0 0 20px; color: #746C5F; font-size: 12px; font-weight: 700; letter-spacing: 0.15em; }
+    .four { margin: 0; color: #D9472C; font-family: "Kaifan Serif", "Songti SC", serif; font-size: clamp(6.5rem, 20vw, 15rem); font-weight: 900; line-height: 0.86; letter-spacing: -0.08em; }
+    h1 { margin: 27px 0 0; font-family: "Kaifan Serif", "Songti SC", serif; font-size: clamp(2.5rem, 6vw, 4.3rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.045em; }
+    p { max-width: 490px; margin: 18px 0 0; color: #514B41; font-size: 15px; line-height: 1.9; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; margin-top: 31px; padding: 15px 25px; border: 1.5px solid #1F1D18; border-radius: 999px; background: #D9472C; box-shadow: 4px 4px 0 #1F1D18; color: #FFF9EC; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform 0.2s ease, background-color 0.2s ease; }
+    .btn:hover { background: #1F1D18; transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid #366C87; outline-offset: 4px; }
+    footer { position: relative; z-index: 1; width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 20px 0 25px; border-top: 1px solid rgba(31, 29, 24, 0.17); color: #746C5F; font-size: 11px; }
+    @media (max-width: 600px) { .bar, main, footer { width: calc(100% - 32px); } .bar span { display: none; } main { padding: 45px 0 70px; } .four { font-size: clamp(6rem, 32vw, 10rem); } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/kaifan/" aria-label="开饭 · 回到首页"><span class="seal" aria-hidden="true">开</span><span><strong>开饭</strong><small>KAI FAN</small></span></a>
+    <span>LOST IN THE MENU</span>
+  </header>
+  <main>
+    <div class="lost">
+      <p class="eyebrow">404 · 这桌菜走丢了</p>
+      <p class="four" aria-hidden="true">404</p>
+      <h1>这桌菜，走丢了。</h1>
+      <p>你找的页面不在这份菜单上。没关系，比起一个迷路的网址，今天吃什么才更重要。</p>
+      <a class="btn" href="/kaifan/">回到开饭 <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+  <footer>© 2026 开饭 KAI FAN · 好好吃饭，就是今天最要紧的小事。</footer>
+</body>
+</html>
