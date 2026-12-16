@@ -6,9 +6,22 @@
   <meta name="robots" content="noindex">
   <title>这桌菜走丢了 · 开饭 KAI FAN</title>
   <meta name="theme-color" content="#F4EEDF">
-  <link rel="icon" href="/kaifan/favicon.svg" type="image/svg+xml">
+  <link id="lostFavicon" rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var path = location.pathname;
+      var base = (path === "/kaifan" || path.indexOf("/kaifan/") === 0) ? "/kaifan/" : "/";
+      document.getElementById("lostFavicon").href = base + "favicon.svg";
+      var face = document.createElement("style");
+      face.textContent = '@font-face{font-family:"Kaifan Serif";src:url("' + base + 'assets/fonts/serif-sc.woff2") format("woff2");font-weight:900;font-display:swap}';
+      document.head.appendChild(face);
+      document.addEventListener("DOMContentLoaded", function () {
+        var links = document.querySelectorAll("[data-home-link]");
+        for (var i = 0; i < links.length; i += 1) links[i].setAttribute("href", base);
+      });
+    })();
+  </script>
   <style>
-    @font-face { font-family: "Kaifan Serif"; src: url("/kaifan/assets/fonts/serif-sc.woff2") format("woff2"); font-weight: 900; font-display: swap; }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body { min-height: 100vh; display: flex; flex-direction: column; background: #F4EEDF; color: #1F1D18; font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; overflow-x: hidden; }
@@ -34,7 +47,7 @@
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="/kaifan/" aria-label="开饭 · 回到首页"><span class="seal" aria-hidden="true">开</span><span><strong>开饭</strong><small>KAI FAN</small></span></a>
+    <a class="brand" data-home-link href="/"><span class="seal" aria-hidden="true">开</span><span><strong>开饭</strong><small>KAI FAN</small></span></a>
     <span>LOST IN THE MENU</span>
   </header>
   <main>
@@ -43,7 +56,7 @@
       <p class="four" aria-hidden="true">404</p>
       <h1>这桌菜，走丢了。</h1>
       <p>你找的页面不在这份菜单上。没关系，比起一个迷路的网址，今天吃什么才更重要。</p>
-      <a class="btn" href="/kaifan/">回到开饭 <span aria-hidden="true">→</span></a>
+      <a class="btn" data-home-link href="/">回到开饭 <span aria-hidden="true">→</span></a>
     </div>
   </main>
   <footer>© 2026 开饭 KAI FAN · 好好吃饭，就是今天最要紧的小事。</footer>

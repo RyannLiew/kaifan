@@ -13,6 +13,7 @@
   const AREA_LABEL = { chinese: "中式", asia: "亚洲", europe: "欧洲", mea: "中东与非洲", americas: "美洲", light: "轻食甜点" };
   const STORE_KEY = "kaifan:v2";
   const PAGE_SIZE = 12;
+  const APP_URL = `${location.origin}${location.pathname.replace(/index\.html$/, "")}`;
 
   if (!catalog.length) {
     const main = $("#main");
@@ -1395,7 +1396,7 @@
       <p class="plan-disclaimer">预算是按菜式做的粗略分档，不是餐厅报价。实际价格以餐厅菜单为准；有过敏或严格忌口，请再向餐厅确认。</p>
     </div>`;
     const lines = picks.map((pickItem, index) => `${index + 1}. ${ROLE_LABEL[pickItem.role]}｜${pickItem.dish.name}（${pickItem.dish.region}）`);
-    plannerLastText = `【开饭 · 一桌方案】${title}\n${meta}\n\n${lines.join("\n")}\n\n${note}\n预算是选菜风格参考，实际价格以餐厅为准。\n开饭 KAI FAN · https://ryannliew.github.io/kaifan/`;
+    plannerLastText = `【开饭 · 一桌方案】${title}\n${meta}\n\n${lines.join("\n")}\n\n${note}\n预算是选菜风格参考，实际价格以餐厅为准。\n开饭 KAI FAN · ${APP_URL}`;
     $("#plannerAgain").addEventListener("click", generatePlanner);
     $("#plannerCopy").addEventListener("click", copyPlannerText);
     scrollResultIntoView(output.querySelector(".plan-result"));
