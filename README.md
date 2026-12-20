@@ -193,6 +193,10 @@ python -m http.server 4173 --directory .   # 静态页面
 - deploy/aliyun/deploy-site.sh：拉取 master → 备份静态站/后端/数据库 → 同步静态站（排除 server/ 与 deploy/）→ 同步后端 → 建系统用户 kaifan → 运行 manage.py init → 安装 systemd → 写 Nginx 配置 → reload → 通过 --resolve 验证 HTTPS 的 /api/health、/api/bootstrap、404 和 80→443 跳转。
 - deploy/aliyun/kaifan-api.service：最小权限运行（专用用户、ProtectSystem=strict、只允许写 /var/lib/kaifan、NoNewPrivileges、PrivateTmp）。
 - deploy/aliyun/nginx-site.conf：443 TLS、80→443 跳转、ACME challenge、HSTS、gzip、404、安全响应头、/api/ 代理与 X-Real-IP 覆盖、64KB 请求体限制、静态缓存策略。
+- deploy/aliyun/site-health.sh + site-health.cron：每分钟巡检 HTTP→HTTPS 跳转、HTTPS 首页、/api/health、证书剩余时间、site 容器、磁盘、内存；结果写 /var/log/site-health.log（[OK]/[ALERT]）。
+- deploy/aliyun/backup-site.sh + site-backup.cron：每天 02:30 备份站点/Nginx 配置/后端/unit 与 SQLite 在线一致性备份、sha256、integrity_check，保留 7 天。
+- deploy/aliyun/deploy-site.sh 会安装 /usr/local/bin 下的巡检/备份脚本和 /etc/cron.d 定义，避免 server 上的临时脚本与 repo 脱节。
+- 完整运维手册（架构、端口、证书、备份恢复、巡检、缺口、常用命令）：[OPS.md](OPS.md)。
 
 首次安装部署脚本（在项目根目录）：
 
@@ -210,8 +214,9 @@ ssh root@8.138.98.67 'bash /usr/local/bin/deploy-site.sh'
 
 备份与排查：
 
-- 静态站：/var/backups/site/deploy-bak-*.tar.gz
-- 后端代码与数据库在线备份：/var/backups/kaifan/
+- 静态站：/var/backups/site/deploy-bak-*.tar.gz；每日站点备份 /var/backups/site/site-*.tar.gz（02:30，保留 7 天）
+- 后端代码与数据库在线备份：/var/backups/kaifan/；每日数据库备份 kaifan-db-daily-*.sqlite3（02:30，保留 7 天，含 sha256）
+- 巡检：/var/log/site-health.log（每分钟，cron）；备份日志：/var/log/site-backup.log
 - 日志：journalctl -u kaifan-api -f；Nginx：/var/log/nginx/error.log
 - 服务：systemctl status kaifan-api；健康：curl --resolve 8.138.98.67:443:127.0.0.1 https://8.138.98.67/api/health
 - TLS：certbot certificates；certbot renew --dry-run；systemctl list-timers | grep certbot；证书路径 /etc/letsencrypt/live/8.138.98.67/
@@ -242,7 +247,8 @@ server/manage.py           init / stats；幂等载入种子并保留用户数�
 server/app.py              HTTP API、认证、限频、天气缓存、纠错、历史
 server/recommend.py        广州推荐算法（过滤/放宽/加权/门店匹配）
 server/db.py               连接、JSON、目录、城市场景时间工具
-deploy/aliyun/             部署脚本、systemd unit、Nginx 配置
+deploy/aliyun/             部署脚本、systemd unit、Nginx 配置、巡检/备份脚本与 cron
+OPS.md                     完整运维手册与资产清单
 assets/fonts/              自托管 Noto Serif/Sans SC 子集（已覆盖新增文字）
 404.html                   自定义 404
 robots.txt / sitemap.xml   两个上线地址
@@ -251,6 +257,7 @@ robots.txt / sitemap.xml   两个上线地址
 ## 已知限制与下一步
 
 - **HTTPS 已启用，但仍无域名**：使用 Let's Encrypt IP 地址证书（160 小时），已配置 Certbot 定时续期与 Nginx reload hook；短周期证书需要关注续期失败。下一步是绑定域名，换常规 90 天证书，并把 canonical/OG URL 更新为最终域名。
+- **巡检告警只在本地**：site-health.sh 每分钟把 [OK]/[ALERT] 写入 /var/log/site-health.log；没有外部通知（邮件/Webhook）。deploy 备份不自动清理、没有异地备份、无 CI/CD。见 OPS.md 的缺口清单。
 - 账号是轻量用户名/密码体系：没有邮箱验证、没有找回密码；忘记密码只能重新注册。登录完全可选，不影响使用罗盘、地图、图鉴和工具。口味档案目前一人一份，不支持多份档案。
 - 口味/场景/人数标签与门店的 good_for 为公开资料 + 人工整理的参考标签；同一家店适合谁、具体是否好吃仍需自己判断。
 - 26 个片区 & 66 家门店是「可核实的样本」而非完整餐厅目录；广州 11 区里只覆盖 8 个区。更多片区/门店可持续往 data/guangzhou.json 里补。
