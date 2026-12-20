@@ -5,10 +5,18 @@
 开饭现在是一个**带真实后端和数据库的广州本地吃饭决定器**：不是从 552 道菜里随机抽盲盒，而是先看你所在的片区、这顿饭的时段、和谁吃、预算和忌口，再从「广州日常吃得到」的日常池里给出一顿饭的方向，并尽量落到一个有实际样本门店的片区。
 
 - **主站（完整功能，阿里云）**：<http://8.138.98.67/>
-- **静态镜像（GitHub Pages）**：<https://ryannliew.github.io/kaifan/>
-- **数据更新**：2026-12-20
+- **GitHub Pages**：<https://ryannliew.github.io/kaifan/>（默认自动跳到阿里云主站）
+- **只读静态镜像**：<https://ryannliew.github.io/kaifan/?static=1>
+- **页面版本**：20261220c · **数据更新**：2026-12-20
 
-> 静态镜像能用广州罗盘、觅食地图、国际饭地图、552 道菜图鉴与八种小工具；账号、云端同步、吃饭历史和纠错提交只在阿里云主站可用，镜像会自动使用内置的 data/guangzhou.json 作为只读降级。
+> GitHub Pages 没有后端：默认会带着版本号自动跳到功能完整的阿里云主站；如果只想看只读静态镜像，请访问带 ?static=1 的地址。镜像里广州罗盘、觅食地图、国际饭地图、552 道菜图鉴与八种小工具都能用；账号、云端同步、吃饭历史和纠错提交只在阿里云主站可用。
+
+## v3 更新（2026-12-20）
+
+- **修复“很多功能点不开”的根因**：旧版本浏览器可能缓存了旧 app.js，与新首页混用会让初始化在第一步中断，导致广州罗盘、片区、登录注册全军覆没。现在所有 CSS/JS/字体/数据 URL 都带版本号；Nginx 对静态文件要求重新验证（expires -1）；如果脚本没有成功启动，页面会显示可点的“刷新重试”提示，而不是静默失灵。
+- **换了一套视觉**：从“暖纸食堂海报”改成“青绿广州 · 城市饭搭子”。冷调米白纸面 + 深松绿 + 木棉橙 + 青柠；大标题改为无衬线黑体，主视觉从黑猫换成“广州觅食罗盘”餐盘；国际饭地图变成夜色板块；片区卡、按钮、表单、图鉴和页脚一并重做。
+- **GitHub Pages 不再让人误以为登录没做**：访问 ryannliew.github.io/kaifan 会自动去阿里云主站；只读镜像仍保留 ?static=1 入口。
+- **代码与资源版本**：app.js 启动时会写入 __KAIFAN_BUILD__ = 20261220c / __KAIFAN_STARTED__；所有样式、脚本、字体和 data/guangzhou.json 都带 ?v=20261220c，避免新旧资源混跑。
 
 ## 现在能做什么
 
@@ -180,12 +188,23 @@ ssh root@8.138.98.67 'bash /usr/local/bin/deploy-site.sh'
 - 服务：systemctl status kaifan-api；健康：curl http://127.0.0.1/api/health
 - 回滚数据库：停 kaifan-api，把 /var/backups/kaifan/kaifan-db-*.sqlite3 覆盖回 /var/lib/kaifan/kaifan.db，chown kaifan:kaifan，再启动。
 
+### 缓存与旧页面（v3 修复重点）
+
+上一版有一种很隐蔽的故障：浏览器缓存了旧版 app.js，却拿到新的 index.html；旧脚本找不到旧版页面里的 heroCombo 元素，初始化直接抛错，于是罗盘、片区、账号全部“点不开”。v3 做了三层防护：
+
+- index.html 里所有 CSS/JS/字体/data 请求都带 ?v=当前版本号；新页面绝不会再拿到旧 app.js。
+- Nginx 的静态 location 加了 expires -1，让浏览器每次带 ETag 回来验证；API 本身仍然 no-store。
+- app.js 一开头写入 window.__KAIFAN_STARTED__；如果脚本没启动，页面 1.2 秒后会显示“刷新重试”，而不是静默失灵。
+
+如果更新后还看到旧页面，请直接打开 <http://8.138.98.67/?v=20261220c>，或在浏览器里强制刷新一次（Ctrl+F5 / 清除站点缓存）。每次发布大改时需同步更新 index.html 里的 ?v=、styles.css 的字体 URL、app.js 的 BUILD 和 deploy/aliyun/nginx-site.conf 的验证注释。
+
 ## 项目结构
 
 ~~~text
 index.html                 首页 · 广州罗盘 / 觅食地图 / 国际饭地图 / 工具 / 图鉴
 styles.css                 原有设计系统
 styles-city.css            广州新增：罗盘、片区卡、世界地图、账号、纠错、响应式
+styles-retheme.css         v3「青绿广州」主题：配色、罗盘主视觉、区块重绘、响应式补偿
 app.js                     菜单、工具、广州罗盘、账号/历史、纠错、静态降级
 catalog.js                 46 个风味 / 552 道菜的原始数据
 data/guangzhou.json        广州种子：26 片区 / 46 门店 / 296 日常菜 / 活动 / 来源

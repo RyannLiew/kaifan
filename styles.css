@@ -5,15 +5,15 @@
 
 @font-face {
   font-family: "Kaifan Serif";
-  src: url("assets/fonts/serif-sc.woff2") format("woff2");
+  src: url("assets/fonts/serif-sc.woff2?v=20261220c") format("woff2");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
 }
-@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-400.woff2?v=20261220c") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-600.woff2?v=20261220c") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-700.woff2?v=20261220c") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kaifan Sans"; src: url("assets/fonts/sans-sc-800.woff2?v=20261220c") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 
 :root {
   --paper: #F4EEDF;

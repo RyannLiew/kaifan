@@ -21,18 +21,30 @@
   <meta name="twitter:title" content="开饭 KAI FAN｜广州今天吃什么，按现实选一顿">
   <meta name="twitter:description" content="广州吃饭决定器：按片区、预算和场合，从 552 道风味里选一顿能落地到店的饭。">
   <meta name="twitter:image" content="https://ryannliew.github.io/kaifan/og.png">
-  <meta name="theme-color" content="#F5EFE3">
+  <meta name="theme-color" content="#F1F6F1">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/fonts/serif-sc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="styles-city.css">
-  <script src="catalog.js" defer></script>
-  <script src="app.js" defer></script>
+  <script>
+    // GitHub Pages 没有后端：默认把访问者送到功能完整的阿里云主站；?static=1 可查看只读静态镜像。
+    (function () {
+      var isPages = /(^|\.)github\.io$/i.test(location.hostname);
+      var wantsStatic = /[?&]static=1(?:&|$)/.test(location.search);
+      if (isPages && !wantsStatic) location.replace("http://8.138.98.67/?v=20261220c" + (location.hash || ""));
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=http://8.138.98.67/"></noscript>
+  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=20261220c" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261220c">
+  <link rel="stylesheet" href="styles-city.css?v=20261220c">
+  <link rel="stylesheet" href="styles-retheme.css?v=20261220c">
+  <script src="catalog.js?v=20261220c" defer></script>
+  <script src="app.js?v=20261220c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="script-warning" id="scriptWarning" role="alert" hidden>页面脚本没有加载成功，可能是浏览器缓存了旧版本。<button type="button" id="reloadPageBtn">刷新重试</button></div>
 
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
@@ -92,7 +104,7 @@
   <main id="main">
     <section class="hero wrap" id="today" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>GUANGZHOU · 广州吃饭决定器</p>
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>GUANGZHOU · 23.13°N 113.26°E · 广州吃饭决定器</p>
         <h1 id="heroTitle">
           <span class="h1-question">今天吃什么？</span>
           <span class="h1-answer">在广州，<em>先开饭。</em></span>
@@ -113,62 +125,46 @@
       <div class="hero-stage">
         <span class="hero-spark spark-a" aria-hidden="true">✦</span>
         <span class="hero-spark spark-b" aria-hidden="true">✦</span>
-        <svg class="hero-art" viewBox="0 0 600 600" role="img" aria-labelledby="heroArtTitle heroArtDesc" xmlns="http://www.w3.org/2000/svg">
-          <title id="heroArtTitle">守着面碗的黑猫</title>
-          <desc id="heroArtDesc">一只黑猫守着一大碗热面，周围写着：今天也要好好吃饭。</desc>
-          <defs><path id="art-ring-path" d="M45 300a255 255 0 1 1 510 0 255 255 0 1 1-510 0"/></defs>
-          <circle class="art-disc" cx="300" cy="300" r="218"/>
-          <circle class="art-dash-ring" cx="300" cy="300" r="249"/>
-          <g class="art-ring-text"><text><textPath href="#art-ring-path" startOffset="0">今天也要好好吃饭 · EAT WELL · 少一点纠结 · 多一点满足 · LIVE WELL · </textPath></text></g>
-          <path class="art-spark" d="M105 82c5 30 19 44 48 49-29 5-43 19-48 49-5-30-19-44-48-49 29-5 43-19 48-49Z"/>
-          <path class="art-spark small" d="M535 448c3 19 12 28 31 31-19 3-28 12-31 31-3-19-12-28-31-31 19-3 28-12 31-31Z"/>
-          <g class="art-cat">
-            <path d="M205 431C126 453 94 354 146 348c33-3 31 40 5 39" fill="none" stroke="#24211D" stroke-width="27" stroke-linecap="round"/>
-            <path d="M196 365c-35 86-14 116 104 116s148-31 110-118c-14-35-34-57-110-57s-96 24-110 59Z" fill="#24211D"/>
-            <path d="M192 268c-5-41-7-82-1-124 27 12 51 24 71 26 39-19 72-19 107-1 22 1 41-14 45-28 5 46 5 86-6 132-18 42-58 56-108 56s-90-19-108-61Z" fill="#24211D"/>
-            <path d="M204 209c-3-20-2-35 1-48 16 9 27 17 40 23-16 6-30 16-41 25ZM399 207c3-20 2-35-2-49-16 11-29 20-42 26 16 6 32 16 44 23Z" fill="#EDAF99"/>
-            <g class="art-eye">
-              <ellipse cx="258" cy="244" rx="33" ry="39" fill="#FFF8E9"/>
-              <ellipse cx="264" cy="248" rx="17" ry="23" fill="#201E1A"/>
-              <circle cx="269" cy="239" r="5.5" fill="#fff"/>
-            </g>
-            <g class="art-eye">
-              <ellipse cx="342" cy="244" rx="33" ry="39" fill="#FFF8E9"/>
-              <ellipse cx="348" cy="248" rx="17" ry="23" fill="#201E1A"/>
-              <circle cx="353" cy="239" r="5.5" fill="#fff"/>
-            </g>
-            <path d="M268 280c14-11 50-11 64 0 10 17-7 34-32 36-25-2-42-19-32-36Z" fill="#F7E9D3"/>
-            <path d="M290 281c5-5 15-5 20 0-4 9-16 9-20 0Z" fill="#EA8B77"/>
-            <path d="M300 289c-2 10-11 15-20 11m20-11c2 10 11 15 20 11" fill="none" stroke="#2C241F" stroke-width="2.6" stroke-linecap="round"/>
-            <g fill="none" stroke="#FFF8E9" stroke-width="2.5" stroke-linecap="round">
-              <path d="M252 291c-26-8-55-13-80-14M250 301c-27-1-55 0-80 5M348 291c26-8 55-13 80-14M350 301c27-1 55 0 80 5"/>
-            </g>
-            <path d="M224 345c33 16 119 16 152 0" fill="none" stroke="#E8B247" stroke-width="13" stroke-linecap="round"/>
-            <circle cx="300" cy="379" r="17" fill="#E8B247" stroke="#24211D" stroke-width="4"/>
-            <path d="M293 380h14" fill="none" stroke="#24211D" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="300" cy="387" r="2.8" fill="#24211D"/>
+        <svg class="hero-art hero-map" viewBox="0 0 600 600" role="img" aria-labelledby="heroArtTitle heroArtDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="heroArtTitle">广州觅食罗盘</title>
+          <desc id="heroArtDesc">深绿色罗盘圆环围着一只写着「食」的米白餐盘，环上写着荔湾、越秀、天河、海珠、白云、番禺、从化、增城与「食在广州」。</desc>
+          <defs>
+            <linearGradient id="hzDisc" x1="80" y1="60" x2="520" y2="540" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#22755F"/><stop offset="0.55" stop-color="#154B3F"/><stop offset="1" stop-color="#0C2D27"/>
+            </linearGradient>
+            <radialGradient id="hzGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(215 180) rotate(48) scale(380)">
+              <stop offset="0" stop-color="#67BFA1" stop-opacity="0.55"/><stop offset="1" stop-color="#1C6D59" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="hzDots" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="1.2" fill="#FFF8E4" opacity="0.2"/>
+            </pattern>
+            <path id="hzRingPath" d="M60 300a240 240 0 1 1 480 0 240 240 0 1 1-480 0"/>
+            <path id="hzDistrictPath" d="M300 114a186 186 0 1 1-0.1 0"/>
+          </defs>
+          <circle class="hz-orbit" cx="300" cy="300" r="274"/>
+          <path class="hz-tick" d="M300 16v12M300 572v12M16 300h12M572 300h12"/>
+          <circle cx="300" cy="300" r="222" fill="#08231E" opacity="0.25" transform="translate(8 11)"/>
+          <circle cx="300" cy="300" r="220" fill="url(#hzDisc)"/>
+          <circle cx="300" cy="300" r="220" fill="url(#hzGlow)"/>
+          <circle cx="300" cy="300" r="220" fill="url(#hzDots)"/>
+          <g class="hz-ring-text"><text><textPath href="#hzRingPath" startOffset="0">GUANGZHOU · 食在广州 · 26 个片区 · 46 家店 · EAT LOCAL · LIVE WELL · </textPath></text></g>
+          <g class="hz-district-text"><text><textPath href="#hzDistrictPath" startOffset="10">荔湾 · 越秀 · 天河 · 海珠 · 白云 · 番禺 · 从化 · 增城 · 荔湾 · 越秀 · 天河 · 海珠 · 白云 · 番禺 · 从化 · 增城 · 荔湾 · 越秀 · 天河 · 海珠 · 白云 · 番禺 · 从化 · 增城 · </textPath></text></g>
+          <circle cx="305" cy="309" r="152" fill="#061D18" opacity="0.32"/>
+          <circle cx="300" cy="300" r="148" fill="#FFFAEF" stroke="#0B2B25" stroke-width="4"/>
+          <circle cx="300" cy="300" r="132" fill="none" stroke="#0B2B25" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="2 8"/>
+          <text x="300" y="344" text-anchor="middle" class="hz-hanzi">食</text>
+          <text x="300" y="389" text-anchor="middle" class="hz-sub">广州 · 先开饭</text>
+          <g class="hz-sticker" transform="rotate(9 500 88)">
+            <circle cx="500" cy="88" r="51" fill="#D9F27C"/>
+            <text x="500" y="87" text-anchor="middle" class="hz-sticker-big">26</text>
+            <text x="500" y="106" text-anchor="middle" class="hz-sticker-small">个觅食片区</text>
           </g>
-          <g class="art-bowl">
-            <ellipse cx="300" cy="424" rx="198" ry="39" fill="#FBF3E3" stroke="#24211D" stroke-width="5"/>
-            <ellipse cx="300" cy="424" rx="172" ry="26" fill="#D9A345" stroke="#24211D" stroke-width="3.2"/>
-            <g fill="none" stroke="#FBF3E3" stroke-width="8" stroke-linecap="round">
-              <path d="M168 421c20-16 38-16 58 0s38 16 58 0 38-16 58 0 38 16 58 0 38-16 58 0"/>
-              <path d="M190 434c20-14 36-14 54 0s36 14 54 0 36-14 54 0 36 14 54 0 30-11 48 0"/>
-            </g>
-            <g transform="rotate(-12 385 422)"><ellipse cx="385" cy="422" rx="27" ry="14" fill="#FFF7E7" stroke="#24211D" stroke-width="3"/><circle cx="385" cy="422" r="9.5" fill="#E6A231"/></g>
-            <g fill="#6E8B59"><circle cx="218" cy="421" r="5.5"/><circle cx="237" cy="432" r="4.5"/><circle cx="309" cy="416" r="4.5"/><circle cx="330" cy="436" r="4"/></g>
-            <path d="M102 424c2 58 66 106 198 106s196-48 198-106c-53 17-343 17-396 0Z" fill="#FBF3E3" stroke="#24211D" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M128 470c82 30 262 30 344 0" fill="none" stroke="#D9482D" stroke-width="8" stroke-linecap="round"/>
-            <path d="M238 528h124v15c0 12-22 20-62 20s-62-8-62-20Z" fill="#FBF3E3" stroke="#24211D" stroke-width="5"/>
+          <g class="hz-tag" transform="rotate(-5 498 506)">
+            <rect x="438" y="480" width="122" height="46" rx="23" fill="#F26B3F"/>
+            <text x="499" y="510" text-anchor="middle" class="hz-tag-text">食在广州</text>
           </g>
-          <g class="art-paws">
-            <path d="M144 420c-3-22 47-27 54-3 5 25-41 32-54 3Z" fill="#24211D"/>
-            <path d="M456 420c3-22-47-27-54-3-5 25 41 32 54 3Z" fill="#24211D"/>
-            <g fill="none" stroke="#FBF3E3" stroke-width="2.7" stroke-linecap="round"><path d="M163 423v11M176 420v12M189 424v10M437 423v11M424 420v12M411 424v10"/></g>
-          </g>
-          <g fill="none" stroke="#24211D" stroke-width="7" stroke-linecap="round">
-            <path d="M443 433 568 137"/><path d="M458 438 585 169"/>
-          </g>
+          <path class="hz-spark-a" d="M82 110c4 24 15 35 39 39-24 4-35 15-39 39-4-24-15-35-39-39 24-4 35-15 39-39Z"/>
+          <path class="hz-spark-b" d="M548 330c2 14 9 21 23 23-14 2-21 9-23 23-2-14-9-21-23-23 14-2 21-9 23-23Z"/>
         </svg>
         <aside class="today-card" id="todayCard" aria-label="今日推荐">
           <div class="today-top"><span class="today-label" id="todayLabel">今日推荐</span><span class="today-date" id="todayDate">12 · 16</span></div>
@@ -181,7 +177,7 @@
             <button class="today-accept" id="acceptToday" type="button">就吃它 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
         </aside>
-        <span class="stage-note" aria-hidden="true">NO MORE “随便” · EST. 2026</span>
+        <span class="stage-note" aria-hidden="true">GUANGZHOU · 26 NEIGHBORHOODS · 46 PLACES</span>
       </div>
     </section>
 
@@ -537,6 +533,17 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script>
+    window.addEventListener("load", function () {
+      window.setTimeout(function () {
+        if (window.__KAIFAN_STARTED__) return;
+        var box = document.getElementById("scriptWarning");
+        var button = document.getElementById("reloadPageBtn");
+        if (box) box.hidden = false;
+        if (button) button.addEventListener("click", function () { window.location.reload(); });
+      }, 1200);
+    });
+  </script>
   <noscript><div class="noscript">开饭需要 JavaScript 才能替你决定。请启用 JavaScript 后刷新页面。</div></noscript>
 </body>
 </html>

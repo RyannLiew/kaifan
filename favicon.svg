@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="9" y="10" width="50" height="50" rx="12" fill="#E8B748"/>
-  <rect x="4" y="4" width="50" height="50" rx="11" fill="#D9472C"/>
-  <text x="29" y="40.5" text-anchor="middle" font-family="Songti SC,STSong,SimSun,Georgia,serif" font-size="34" font-weight="900" fill="#FFF8E8">开</text>
+  <rect x="9" y="10" width="50" height="50" rx="13" fill="#D9F27C"/>
+  <rect x="4" y="4" width="50" height="50" rx="12" fill="#122A25"/>
+  <circle cx="47" cy="47" r="7" fill="#F26B3F"/>
+  <text x="28.5" y="40.5" text-anchor="middle" font-family="Songti SC,STSong,SimSun,Georgia,serif" font-size="34" font-weight="900" fill="#D9F27C">开</text>
 </svg>

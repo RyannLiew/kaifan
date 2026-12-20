@@ -5,6 +5,10 @@
 (function () {
   "use strict";
 
+  const BUILD = "20261220c";
+  window.__KAIFAN_BUILD__ = BUILD;
+  window.__KAIFAN_STARTED__ = true;
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -1638,7 +1642,7 @@
     }
     if (!data) {
       try {
-        const res = await fetch("data/guangzhou.json", { headers: { Accept: "application/json" } });
+        const res = await fetch(`data/guangzhou.json?v=${BUILD}`, { headers: { Accept: "application/json" } });
         if (res.ok) { const payload = await res.json(); if (payload && Array.isArray(payload.areas)) data = payload; }
       } catch (_) { data = null; }
     }
@@ -1898,7 +1902,7 @@
     if (filter === "local") return groups.some((group) => LOCAL_GROUP_KEYS.has(group));
     if (filter === "world") return groups.some((group) => WORLD_GROUP_KEYS.has(group));
     if (filter === "night") return (area.good_for || []).includes("night");
-    if (filter === "date") return (area.good_for || []).includes("date") || (area.good_for || []).includes("friends");
+    if (filter === "date") return (area.good_for || []).includes("date");
     if (filter === "budget") return Number(area.price_level) <= 2;
     return true;
   }
@@ -2192,6 +2196,15 @@
     if (filters) filters.addEventListener("click", (event) => { const button = event.target.closest("[data-area-filter]"); if (!button) return; areaView.filter = button.dataset.areaFilter; areaView.showAll = false; renderAreaGuide(); });
     const more = $("#areaMore");
     if (more) more.addEventListener("click", () => { areaView.showAll = !areaView.showAll; renderAreaGuide(); if (areaView.showAll) { const top = $("#areaGrid"); if (top) top.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" }); } });
+    const dataNoteLink = document.querySelector('a[href="#dataNote"]');
+    if (dataNoteLink) dataNoteLink.addEventListener("click", (event) => {
+      const note = $("#dataNote");
+      if (!note) return;
+      event.preventDefault();
+      note.open = true;
+      note.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+    });
+    if (location.hash === "#dataNote") { const note = $("#dataNote"); if (note) note.open = true; }
     const accountBtn = $("#accountBtn"); if (accountBtn) accountBtn.addEventListener("click", openAccountDialog);
     const accountClose = $("#accountClose"); if (accountClose) accountClose.addEventListener("click", () => closeDialog(accountDialog));
     const accountBody = $("#accountBody");
