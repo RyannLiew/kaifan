@@ -136,13 +136,18 @@ systemctl reload nginx 2>/dev/null || systemctl restart nginx
 # Nginx reload 是异步的：新 worker 就绪前 /api/ 可能还会命中旧配置，因此短暂重试。
 API_OK=0
 for i in $(seq 1 20); do
-  if curl -fsS --max-time 2 http://127.0.0.1/api/health 2>/dev/null | grep -q '"db":"ok"'; then API_OK=1; break; fi
+  HEALTH_JSON=$(curl -fsS --max-time 2 http://127.0.0.1/api/health 2>/dev/null || true)
+  case "$HEALTH_JSON" in
+    *'"db":"ok"'*) API_OK=1; break ;;
+  esac
   sleep 0.5
 done
 [ "$API_OK" = "1" ] || die "通过 Nginx 的 /api/health 验证失败（已重试 10 秒）"
 HTTP_CODE=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/ || echo 000)
 [ "$HTTP_CODE" = "200" ] || die "首页验证失败 HTTP=$HTTP_CODE"
-curl -fsS --max-time 5 http://127.0.0.1/ | grep -q 'id="city"' || die "首页缺少广州罗盘区域"
+HOME_HTML=$(curl -fsS --max-time 5 http://127.0.0.1/ || true)
+[ -n "$HOME_HTML" ] || die "首页内容为空"
+grep -q 'id="city"' <<<"$HOME_HTML" || die "首页缺少广州罗盘区域"
 curl -fsS --max-time 20 http://127.0.0.1/api/bootstrap | python3 -c '
 import json, sys
 d = json.load(sys.stdin)
