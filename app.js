@@ -156,6 +156,11 @@
     dish.search = [dish.name, dish.region, AREA_LABEL[dish.area] || "", dish.tags.join(" ")].join(" ").toLowerCase();
   }
   const validId = (id) => Number.isInteger(id) && id >= 0 && id < MENU.length;
+  let toolDishes = MENU;
+  let CITY = null;
+  const CITY_STATE = { areas: [], venues: [], groups: [], daily: [], worlds: [], sources: [], events: [], weather: null, stats: {}, regionGroups: {}, areaBySlug: new Map(), groupByKey: new Map(), api: false, ready: false };
+  const authState = { user: null, favorites: [], history: [], available: false, loaded: false };
+  const cityState = { area: "", meal: "dinner", party: "solo", mood: "all", budget: "9", diets: new Set(), loading: false, lastPick: null, alternateIndex: 0 };
 
   /* ---------- Local-only state ---------- */
   const saved = { wishlist: [], accepted: null };
@@ -189,6 +194,8 @@
   const dishDialog = $("#dishDialog");
   const wishlistDialog = $("#wishlistDialog");
   const wishlistBody = $("#wishlistBody");
+  const accountDialog = $("#accountDialog");
+  const reportDialog = $("#reportDialog");
   const toastEl = $("#toast");
   const announcer = document.createElement("div");
   announcer.className = "sr-only";
@@ -241,7 +248,8 @@
     const isAccepted = Boolean(accepted && accepted.id === heroDish.id);
     heroPreview.todayCard.classList.toggle("is-accepted", isAccepted);
     heroPreview.todayIcon.textContent = heroDish.icon;
-    heroPreview.todayRegion.textContent = heroDish.region;
+    const heroArea = firstAreaForGroup(groupKeyForDish(heroDish));
+    heroPreview.todayRegion.textContent = `${heroDish.region}${heroArea ? " · " + heroArea.name : ""}`;
     heroPreview.todayName.textContent = heroDish.name;
     heroPreview.todayLabel.textContent = isAccepted ? "今日已定" : "今日推荐";
     heroPreview.todayDate.textContent = `${dateParts().month} · ${dateParts().day}`;
@@ -255,11 +263,13 @@
     const key = dayKey();
     let hash = 2166136261;
     for (let i = 0; i < key.length; i += 1) { hash ^= key.charCodeAt(i); hash = Math.imul(hash, 16777619); }
-    return MENU[Math.abs(hash) % MENU.length];
+    const pool = toolDishes.length ? toolDishes : MENU;
+    return pool[Math.abs(hash) % pool.length];
   }
   function shuffleHero() {
     if (!heroDish) return;
-    heroDish = pick(MENU.filter((dish) => dish.id !== heroDish.id));
+    const pool = (toolDishes.length ? toolDishes : MENU).filter((dish) => dish.id !== heroDish.id);
+    heroDish = pick(pool.length ? pool : MENU);
     if (saved.accepted) { saved.accepted = null; persist(); refreshAcceptButtons(); }
     paintHero();
     announce(`换成了${heroDish.name}，来自${heroDish.region}。`);
@@ -273,7 +283,7 @@
       button.innerHTML = done ? "已定 ✓" : `就吃它 ${icon("arrow")}`;
     });
   }
-  function acceptDish(dishOrId) {
+  function acceptDish(dishOrId, context = null) {
     const dish = typeof dishOrId === "number" ? MENU[dishOrId] : dishOrId;
     if (!dish || !validId(dish.id)) return;
     saved.accepted = { id: dish.id, date: dayKey() };
@@ -281,6 +291,8 @@
     persist();
     paintHero();
     refreshAcceptButtons();
+    recordHistory(dish, context);
+    if (cityState.pick) renderCityPick();
     toast(`好，今天就吃「${dish.name}」！`);
     announce(`已决定今天吃${dish.name}。`);
   }
@@ -317,16 +329,17 @@
     if (adding) saved.wishlist.push(id); else saved.wishlist.splice(index, 1);
     persist();
     updateWishUI();
+    syncFavoriteToServer("dish", String(id), adding);
     const dish = MENU[id];
     toast(adding ? `已收藏「${dish.name}」，随时回来看看。` : `已从想吃清单移除「${dish.name}」。`);
   }
   function renderWishlist() {
     const items = saved.wishlist.map((id) => MENU[id]).filter(Boolean).reverse();
     if (!items.length) {
-      wishlistBody.innerHTML = `<div class="wish-empty"><span class="empty-mark" aria-hidden="true">空</span><h3>还没有想吃的？</h3><p>在菜单里看到心动的菜，点一下小爱心，它就会住到这里。只存在这台设备上。</p><button class="btn btn-primary btn-small" type="button" data-wish-browse>去菜单逛逛 ${icon("arrow")}</button></div>`;
+      wishlistBody.innerHTML = `<div class="wish-empty"><span class="empty-mark" aria-hidden="true">空</span><h3>还没有想吃的？</h3><p>在菜单里看到心动的菜，点一下小爱心，它就会住到这里。${authState.user ? "已登录：清单会同步到云端。" : "未登录：只存在这台设备上，登录后可同步。"}</p><button class="btn btn-primary btn-small" type="button" data-wish-browse>去菜单逛逛 ${icon("arrow")}</button></div>`;
       return;
     }
-    wishlistBody.innerHTML = `<ul class="wish-list">${items.map((dish) => `<li class="wish-item"><button class="wish-open" type="button" data-wish-open="${dish.id}"><span class="wish-icon" aria-hidden="true">${dish.icon}</span><span class="wish-text"><strong>${dish.name}</strong><small>${dish.region}</small></span></button><button class="wish-remove" type="button" data-wish-remove="${dish.id}" aria-label="从想吃清单移除${dish.name}">移除</button></li>`).join("")}</ul><p class="wishlist-foot">点菜名看详情，点「移除」就把它放下。清单只保存在这台设备上。</p>`;
+    wishlistBody.innerHTML = `<ul class="wish-list">${items.map((dish) => `<li class="wish-item"><button class="wish-open" type="button" data-wish-open="${dish.id}"><span class="wish-icon" aria-hidden="true">${dish.icon}</span><span class="wish-text"><strong>${dish.name}</strong><small>${dish.region}</small></span></button><button class="wish-remove" type="button" data-wish-remove="${dish.id}" aria-label="从想吃清单移除${dish.name}">移除</button></li>`).join("")}</ul><p class="wishlist-foot">点菜名看详情，点「移除」就把它放下。${authState.user ? "已登录：清单会同步到云端。" : "清单保存在这台设备上；登录后可以同步。"}</p>`;
   }
   function openWishlist() {
     renderWishlist();
@@ -356,6 +369,7 @@
     $("#dishDialogTitle").textContent = detailDish.name;
     $("#dishDetailText").textContent = dishBlurb(detailDish);
     $("#dishDetailTags").innerHTML = tags.map((tag) => `<span class="tag"># ${tag}</span>`).join("");
+    renderDishLocal(detailDish);
     const accept = $("#dishAccept");
     const save = $("#dishSaveToggle");
     accept.dataset.acceptDish = String(detailDish.id);
@@ -497,9 +511,7 @@
     $$("[data-close-dish]").forEach((button) => button.addEventListener("click", () => closeDialog(dishDialog)));
     $("#shuffleToday").addEventListener("click", shuffleHero);
     $("#acceptToday").addEventListener("click", () => { if (heroDish) acceptDish(heroDish); });
-    $("#heroCombo").addEventListener("click", () => showTool("combo"));
-
-    [decider, dishDialog, wishlistDialog].forEach((dialog) => {
+    [decider, dishDialog, wishlistDialog, accountDialog, reportDialog].forEach((dialog) => {
       dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
       dialog.addEventListener("close", syncModalState);
     });
@@ -571,6 +583,7 @@
           <span class="result-kicker">${options.kicker || "开饭替你选好了"}</span>
           <strong class="result-name">${dish.name}</strong>
           <span class="result-origin">${dish.region}${options.note ? " · " + options.note : ""}</span>
+          ${localHintForDish(dish)}
         </div>
       </div>
       ${options.extra || ""}
@@ -605,13 +618,13 @@
     return () => true;
   }
   function quickPool() {
-    let pool = MENU.filter(quickMoodFilter(quickState.mood));
+    let pool = toolDishes.filter(quickMoodFilter(quickState.mood));
     let relaxed = false;
     if (quickState.style !== "any") {
       const narrowed = pool.filter(quickStyleFilter(quickState.style));
       if (narrowed.length) pool = narrowed; else relaxed = true;
     }
-    if (!pool.length) { pool = MENU; relaxed = true; }
+    if (!pool.length) { pool = toolDishes; relaxed = true; }
     return { pool, relaxed };
   }
   function syncQuickChips() {
@@ -702,7 +715,7 @@
     return `<svg class="wheel-disc" id="wheelDisc" viewBox="0 0 360 360" role="img" aria-label="转盘候选：${items.map((dish) => dish.name).join("、")}">${markup}</svg>`;
   }
   function initWheel() {
-    wheelState.items = sample(MENU, 6);
+    wheelState.items = sample(toolDishes, 6);
     wheelState.rotation = 0;
     wheelState.spinning = false;
     renderWheel();
@@ -778,8 +791,8 @@
     coinState.busy = false;
     coinState.rotation = 0;
     const pair = COIN_PAIRS[coinState.pairIndex];
-    const frontCount = MENU.filter(pair.front.match).length;
-    const backCount = MENU.filter(pair.back.match).length;
+    const frontCount = toolDishes.filter(pair.front.match).length;
+    const backCount = toolDishes.filter(pair.back.match).length;
     deciderBody.innerHTML = `<div class="coin-tool">
       <div class="coin-legend">
         <div class="coin-option" data-coin-side="front"><div class="coin-option-head"><b>正面</b><span>HEADS</span></div><strong>${pair.front.label}</strong><small>${frontCount} 道可选</small></div>
@@ -830,8 +843,8 @@
       pairButton.disabled = false;
       const winner = $(`[data-coin-side="${side}"]`, deciderBody);
       if (winner) winner.classList.add("is-winner");
-      const pool = MENU.filter(face.match);
-      const chosen = pick(pool.length ? pool : MENU);
+      const pool = toolDishes.filter(face.match);
+      const chosen = pick(pool.length ? pool : toolDishes);
       result.innerHTML = resultCard(chosen, { kicker: `${side === "front" ? "正面" : "反面"} · ${face.label}`, tone: "yellow", againLabel: "同一组，再抛一次" });
       bindAgain(result, flipCoin);
       scrollResultIntoView(result.querySelector(".result-box"));
@@ -862,7 +875,7 @@
     $("#diceRoll").addEventListener("click", rollDice);
     $("#diceShuffle").addEventListener("click", () => {
       if (diceState.busy) return;
-      diceState.items = sample(MENU, 6);
+      diceState.items = sample(toolDishes, 6);
       renderDice();
       window.requestAnimationFrame(() => { const roll = $("#diceRoll"); if (roll) roll.focus({ preventScroll: true }); });
     });
@@ -969,7 +982,7 @@
   function revealNewCard() {
     if (cardState.busy) return;
     const theme = getCardTheme();
-    const pool = MENU.filter(theme.match);
+    const pool = toolDishes.filter(theme.match);
     if (!pool.length) return;
     const choices = pool.length > 1 ? pool.filter((dish) => dish.id !== cardState.dishId) : pool;
     const chosen = pick(choices.length ? choices : pool);
@@ -1003,7 +1016,7 @@
   /* ---------- 06 · Food playoff ---------- */
   const duelState = { items: [], picks: [], step: 0 };
   function initDuel(focusFirst = true) {
-    duelState.items = sample(MENU, 4);
+    duelState.items = sample(toolDishes, 4);
     duelState.picks = [];
     duelState.step = 0;
     renderDuel(focusFirst);
@@ -1089,8 +1102,8 @@
       fortuneState.busy = false;
       if (!deciderBody.contains(tube)) return;
       const fortune = FORTUNES[randomInt(FORTUNES.length)];
-      const pool = MENU.filter(fortune.match);
-      const chosen = pick(pool.length ? pool : MENU);
+      const pool = toolDishes.filter(fortune.match);
+      const chosen = pick(pool.length ? pool : toolDishes);
       const stage = $("#fortuneStage"); if (stage) stage.hidden = true;
       const actions = $("#fortuneActions"); if (actions) actions.hidden = true;
       const output = $("#fortuneResult");
@@ -1114,7 +1127,7 @@
   const COMBO_MEALS = [["lunch", "午餐"], ["dinner", "晚餐"], ["late", "夜宵"]];
   const comboState = { mood: "all", meal: "dinner", busy: false, lastMainId: null };
   const COMBO_SIDE_NAMES = ["凉拌木耳", "青木瓜沙拉", "希腊沙拉", "鲜果酸奶杯", "芝士拼盘", "虾饺皇", "越南春卷", "盐酥鸡", "五香卷", "海蛎煎", "钵钵鸡", "口水鸡", "凉米线", "冰粉", "反沙芋头", "葡式蛋挞"];
-  const COMBO_SIDES = COMBO_SIDE_NAMES.map((name) => MENU.find((dish) => dish.name === name)).filter(Boolean);
+  const COMBO_SIDES = COMBO_SIDE_NAMES.map((name) => toolDishes.find((dish) => dish.name === name)).filter(Boolean);
   const COMBO_DRINKS = [
     { name: "陈皮普洱", icon: "🍵", desc: "温润解腻，慢慢喝", warm: true },
     { name: "桂花乌龙", icon: "🍵", desc: "清香回甘，无糖也香", warm: true },
@@ -1134,12 +1147,12 @@
     return () => true;
   }
   function comboPool() {
-    let pool = MENU.filter(comboMoodFilter(comboState.mood));
+    let pool = toolDishes.filter(comboMoodFilter(comboState.mood));
     if (comboState.meal === "late") {
       const lateFriendly = pool.filter((dish) => isWarm(dish) || dish.kind === "light" || /饺|馄饨|面|粉|粥|豆腐|烧麦/.test(dish.name));
       if (lateFriendly.length >= 3) pool = lateFriendly;
     }
-    return pool.length ? pool : MENU;
+    return pool.length ? pool : toolDishes;
   }
   function comboNote() {
     const lines = {
@@ -1193,7 +1206,7 @@
     const main = pick(mainChoices.length ? mainChoices : pool);
     comboState.lastMainId = main.id;
     let sidePool = COMBO_SIDES.filter((dish) => dish.id !== main.id);
-    if (!sidePool.length) sidePool = MENU.filter((dish) => dish.id !== main.id);
+    if (!sidePool.length) sidePool = toolDishes.filter((dish) => dish.id !== main.id);
     const side = pick(sidePool);
     let drinkPool = COMBO_DRINKS.filter((drink) => !(comboState.meal === "late" && drink.daytime) && !(comboState.meal === "late" && !drink.warm));
     if (!drinkPool.length) drinkPool = COMBO_DRINKS;
@@ -1325,18 +1338,18 @@
     const vegetableOnly = cfg.diets.has("veg");
     let base;
     if (vegetableOnly) {
-      base = MENU.filter(isVegFriendly);
+      base = toolDishes.filter(isVegFriendly);
       if (cfg.taste === "light") {
         const lightVeg = base.filter((dish) => dish.kind === "light");
         if (lightVeg.length >= count) base = lightVeg;
       }
     } else {
-      base = MENU.filter(plannerTasteFilter(cfg.taste));
+      base = toolDishes.filter(plannerTasteFilter(cfg.taste));
     }
     let pool = base.filter((dish) => passesDiet(dish, cfg.diets));
     let relaxedTaste = false;
     if (pool.length < count) {
-      const dietOnly = MENU.filter((dish) => passesDiet(dish, cfg.diets));
+      const dietOnly = toolDishes.filter((dish) => passesDiet(dish, cfg.diets));
       if (dietOnly.length > pool.length) { pool = dietOnly; relaxedTaste = true; }
     }
     if (!pool.length) {
@@ -1427,7 +1440,7 @@
     quick: { kicker: "开饭 · 快速决定", title: "今天吃什么？", sub: "先选选此刻的胃口，剩下的交给开饭。", render: () => { quickState.rolling = false; renderQuick(); } },
     wheel: { kicker: "开饭 · 幸运转盘", title: "让指针替你选", sub: "六个候选，五圈半的悬念。转盘停下的那一格，就是今天的答案。", render: initWheel },
     coin: { kicker: "开饭 · 抛硬币", title: "正面还是反面？", sub: "让一枚硬币决定大方向，再从那个方向里挑一道具体的。", render: () => { coinState.busy = false; coinState.rotation = 0; renderCoin(); } },
-    dice: { kicker: "开饭 · 摇骰子", title: "一点定胜负", sub: "六个选项，六种点数。骰子落地，今天就跟它走。", render: () => { diceState.busy = false; diceState.items = sample(MENU, 6); renderDice(); } },
+    dice: { kicker: "开饭 · 摇骰子", title: "一点定胜负", sub: "六个选项，六种点数。骰子落地，今天就跟它走。", render: () => { diceState.busy = false; diceState.items = sample(toolDishes, 6); renderDice(); } },
     card: { kicker: "开饭 · 翻张牌", title: "抽一张今天的运气", sub: "选一个牌组，让命运把答案翻过来给你看。", render: () => renderCards(true) },
     tournament: { kicker: "开饭 · 舌尖淘汰赛", title: "四强对决，吃到冠军", sub: "不用一次想清楚所有事。每次只回答一个：这两个里，更想吃哪个？", render: () => initDuel(false) },
     fortune: { kicker: "开饭 · 今日食签", title: "摇一支今日食签", sub: "不讲道理，只讲今天的好胃口。心里默念问题，然后摇一摇。", render: () => { fortuneState.busy = false; renderFortune(); } },
@@ -1452,19 +1465,779 @@
     });
   }
 
+  /* ======================================================================
+     Guangzhou city runtime
+     ====================================================================== */
+  const MEAL_TEXT = { breakfast: "早餐 / 早茶", lunch: "午餐", tea: "下午茶", dinner: "晚餐", late: "夜宵", any: "这一顿" };
+  const PARTY_TEXT = { any: "不挑场合", solo: "一个人", couple: "两个人", friends: "朋友聚餐", family: "家人", date: "约会", business: "商务" };
+  const MOOD_TEXT = { all: "都能吃", local: "老广日常", cantonese: "老广日常", spicy: "辣一点", warm: "暖胃热乎", world: "异国风味", light: "轻食咖啡" };
+  const DIET_TEXT = { noSpicy: "不吃辣", noSeafood: "不吃海鲜", veg: "素食" };
+  const BUDGET_TEXT = { 1: "¥30 内", 2: "¥30–60", 3: "¥60–100", 4: "¥100–200", 5: "¥200+", 9: "不限" };
+  const WORLD_GROUP_KEYS = new Set(["japanese", "korean", "thai_viet", "southeast_asian", "south_asian", "middle_east", "african", "european", "american"]);
+  const LOCAL_GROUP_KEYS = new Set(["cantonese", "chaoshan", "hakka", "hunan", "sichuan", "yunnan", "northern"]);
+  const GOOD_FOR_TEXT = { solo: "一个人", couple: "两个人", friends: "朋友", family: "家人", date: "约会", business: "商务", night: "夜宵" };
+  const DEFAULT_CITY_PLACEHOLDER = `<div class="city-placeholder"><span class="city-placeholder-mark" aria-hidden="true">?</span><h3>选好上面几项，<br>今天这一顿就有方向了。</h3><p>开饭会先看你的片区，再看时段和胃口，最后给出一道在广州能吃到、也有明确去处的菜。</p></div>`;
+
+  function escHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"\']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+  }
+  function numberOrNull(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+  }
+  function cityDateLabel(now) {
+    const raw = String(now || "").slice(0, 10).split("-").map(Number);
+    if (raw.length !== 3 || raw.some(Number.isNaN)) return "";
+    const wd = "日一二三四五六"[new Date(Date.UTC(raw[0], raw[1] - 1, raw[2])).getUTCDay()];
+    return `${raw[1]}月${raw[2]}日 · 周${wd}`;
+  }
+  function guessMealByHour(hour = new Date().getHours()) {
+    if (hour >= 5 && hour < 11) return "breakfast";
+    if (hour >= 11 && hour < 14) return "lunch";
+    if (hour >= 14 && hour < 17) return "tea";
+    if (hour >= 17 && hour < 21) return "dinner";
+    return "late";
+  }
+  function groupLabelFor(key) { const group = CITY_STATE.groupByKey.get(key); return group ? group.label : key; }
+  function groupEmojiFor(key) { const group = CITY_STATE.groupByKey.get(key); return group ? group.emoji : "🍽️"; }
+  function groupKeyForDish(dish) { return dish.group_key || CITY_STATE.regionGroups[dish.region] || ""; }
+  function areasForGroup(group) { return CITY_STATE.areas.filter((area) => Array.isArray(area.groups) && area.groups.includes(group)); }
+  function bestAreaForGroup(group) {
+    const candidates = areasForGroup(group);
+    if (!candidates.length) return null;
+    const scored = candidates.map((area) => ({ area, count: CITY_STATE.venues.filter((venue) => venue.group_key === group && venue.area_slug === area.slug).length }));
+    scored.sort((a, b) => b.count - a.count || (a.area.price_level - b.area.price_level));
+    return scored[0].area;
+  }
+  function firstAreaForGroup(group) { return bestAreaForGroup(group); }
+  function localHintForDish(dish) {
+    const group = groupKeyForDish(dish);
+    if (!group) return "";
+    const area = bestAreaForGroup(group);
+    if (!area) return "";
+    const venue = CITY_STATE.venues.find((item) => item.group_key === group && item.area_slug === area.slug);
+    return `<span class="result-local">${icon("pin")}广州去哪吃：${escHtml(area.name)}${venue ? " · " + escHtml(venue.name) : ""}</span>`;
+  }
+  function renderDishLocal(dish) {
+    const box = $("#dishDetailLocal");
+    if (!box) return;
+    const group = groupKeyForDish(dish);
+    const areas = areasForGroup(group).slice().sort((a, b) => {
+      const ac = CITY_STATE.venues.filter((v) => v.group_key === group && v.area_slug === a.slug).length;
+      const bc = CITY_STATE.venues.filter((v) => v.group_key === group && v.area_slug === b.slug).length;
+      return bc - ac;
+    }).slice(0, 3);
+    if (!areas.length) { box.innerHTML = ""; box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<span class="dish-local-title">${icon("pin")} 在广州，去这些片区找「${escHtml(groupLabelFor(group))}」</span><div class="dish-local-list">${areas.map((area) => `<button class="dish-local-btn" type="button" data-jump-area="${escHtml(area.slug)}">${escHtml(area.name)}</button>`).join("")}</div>`;
+  }
+  function currentCityEvents() {
+    const parts = String(CITY_STATE.now || "").slice(0, 10).split("-").map(Number);
+    const today = parts.length === 3 && !parts.some(Number.isNaN) ? `${parts[0]}-${String(parts[1]).padStart(2, "0")}-${String(parts[2]).padStart(2, "0")}` : "";
+    return (CITY_STATE.events || []).filter((event) => !today || (event.start_date <= today && event.end_date >= today));
+  }
+  function renderSourceList() {
+    const list = $("#sourceList");
+    if (!list) return;
+    list.innerHTML = (CITY_STATE.sources || []).map((source) => {
+      if (typeof source === "string") return `<li><a href="${escHtml(source)}" target="_blank" rel="noopener noreferrer">${escHtml(source)}</a></li>`;
+      return `<li><a href="${escHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escHtml(source.title || source.url)}</a></li>`;
+    }).join("");
+  }
+  function updateCityCounts() {
+    const stats = CITY_STATE.stats || {};
+    const areaCount = stats.areas || CITY_STATE.areas.length;
+    const venueCount = stats.venues || CITY_STATE.venues.length;
+    const districtCount = stats.districts || new Set(CITY_STATE.areas.map((area) => area.district).filter(Boolean)).size;
+    $$("[data-area-count]").forEach((el) => { el.textContent = String(areaCount); });
+    $$("[data-venue-count]").forEach((el) => { el.textContent = String(venueCount); });
+    $$("[data-district-count]").forEach((el) => { el.textContent = String(districtCount); });
+    const foot = $("#footUpdated");
+    if (foot) {
+      const stamp = String(CITY_STATE.generatedAt || "").slice(0, 10).replace(/-/g, ".");
+      foot.textContent = stamp ? `数据更新于 ${stamp}` : "数据持续核对中";
+    }
+  }
+  function renderCityContext() {
+    const w = CITY_STATE.weather;
+    const weatherEl = $("#almanacWeather");
+    const contextEl = $("#cityContextText");
+    const goodEl = $("#almanacGood");
+    const activeEvents = currentCityEvents();
+    const temp = w ? numberOrNull(w.temperature) : null;
+    const feel = w ? numberOrNull(w.apparent) : null;
+    const rain = w ? numberOrNull(w.rain_probability) : null;
+    if (weatherEl) weatherEl.textContent = w && temp !== null ? `${Math.round(temp)}°C ${w.label || ""}` : "广州 · 好好吃饭";
+    let line = "";
+    if (w && temp !== null) {
+      line = `广州 · ${escHtml(cityDateLabel(CITY_STATE.now))} · ${escHtml(w.icon || "🌡️")} ${escHtml(w.label || "天气多变")} ${Math.round(temp)}°C`;
+      if (feel !== null) line += `（体感 ${Math.round(feel)}°C）`;
+      if (w.low != null && w.high != null) line += ` · 今日 ${Math.round(Number(w.low))}–${Math.round(Number(w.high))}°C`;
+      if (rain !== null) line += ` · 降雨概率 ${Math.round(rain)}%`;
+    } else {
+      line = `广州 · ${escHtml(cityDateLabel(CITY_STATE.now))} · 今天也要好好吃饭`;
+    }
+    if (activeEvents.length) {
+      const event = activeEvents[0];
+      const canJump = CITY_STATE.areaBySlug.has("wanbo");
+      line += ` <a class="city-event-link" href="#areas"${canJump ? ` data-jump-area="wanbo"` : ""}>这周：${escHtml(event.title)}（${escHtml(event.time_note || "进行中")} · ${escHtml(event.venue || "广州")}）→</a>`;
+    }
+    if (contextEl) contextEl.innerHTML = line;
+    if (goodEl) {
+      if (temp !== null && temp <= 18) goodEl.textContent = "饮啖热汤，慢慢叹";
+      else if (rain !== null && rain >= 40) goodEl.textContent = "带把伞，吃碗热粉";
+      else if (temp !== null && temp >= 28) goodEl.textContent = "食得清爽，饮多杯水";
+      else goodEl.textContent = "好好吃饭，慢慢叹";
+    }
+    renderSourceList();
+  }
+  function applyCityBootstrap(data) {
+    CITY_STATE.groups = Array.isArray(data.groups) ? data.groups : [];
+    CITY_STATE.groupByKey = new Map(CITY_STATE.groups.map((group) => [group.key, group]));
+    CITY_STATE.areas = (Array.isArray(data.areas) ? data.areas : []).map((area) => ({ ...area, groups: Array.isArray(area.groups) ? area.groups : (Array.isArray(area.cuisine_groups) ? area.cuisine_groups : []), good_for: Array.isArray(area.good_for) ? area.good_for : [] }));
+    CITY_STATE.areaBySlug = new Map(CITY_STATE.areas.map((area) => [area.slug, area]));
+    CITY_STATE.venues = Array.isArray(data.venues) ? data.venues : [];
+    CITY_STATE.daily = Array.isArray(data.daily_dishes) ? data.daily_dishes : [];
+    CITY_STATE.worlds = Array.isArray(data.worlds) ? data.worlds : [];
+    CITY_STATE.sources = Array.isArray(data.sources) ? data.sources : [];
+    CITY_STATE.events = Array.isArray(data.events) ? data.events : [];
+    CITY_STATE.weather = data.weather || null;
+    CITY_STATE.stats = data.stats || {};
+    CITY_STATE.regionGroups = data.region_groups || {};
+    CITY_STATE.generatedAt = data.generated_at || "";
+    CITY_STATE.now = data.now || new Date().toISOString();
+    CITY_STATE.suggestedMeal = data.suggested_meal || guessMealByHour(Number(data.hour ?? new Date().getHours()));
+    CITY_STATE.api = Boolean(data.api);
+    const dailyById = new Map(CITY_STATE.daily.map((dish) => [dish.id, dish]));
+    for (const dish of MENU) {
+      const meta = dailyById.get(dish.id);
+      dish.group_key = (meta && meta.group_key) || CITY_STATE.regionGroups[dish.region] || "";
+      dish.daily = Boolean(meta);
+      dish.dailyFlags = meta ? (meta.flags || []) : [];
+      dish.priceTier = meta ? meta.price_tier : null;
+    }
+    toolDishes = CITY_STATE.daily.map((meta) => MENU[meta.id]).filter(Boolean);
+    if (!toolDishes.length) toolDishes = MENU;
+    CITY_STATE.ready = true;
+    updateCityCounts();
+    renderCityContext();
+  }
+  async function loadCityData() {
+    let data = null;
+    const staticHost = /(^|\.)github\.io$/i.test(location.hostname);
+    if (!staticHost) {
+      try {
+        const res = await fetch("api/bootstrap", { headers: { Accept: "application/json" }, credentials: "same-origin" });
+        const type = res.headers.get("content-type") || "";
+        if (res.ok && type.includes("application/json")) {
+          const payload = await res.json();
+          if (payload && payload.ok && Array.isArray(payload.areas)) { data = payload; data.api = true; }
+        }
+      } catch (_) { /* static mirrors fall back to the bundled snapshot */ }
+    }
+    if (!data) {
+      try {
+        const res = await fetch("data/guangzhou.json", { headers: { Accept: "application/json" } });
+        if (res.ok) { const payload = await res.json(); if (payload && Array.isArray(payload.areas)) data = payload; }
+      } catch (_) { data = null; }
+    }
+    if (!data) { CITY_STATE.ready = true; return false; }
+    applyCityBootstrap(data);
+    return true;
+  }
+
+  function populateCityAreaSelect() {
+    const select = $("#cityArea");
+    if (!select) return;
+    const byDistrict = new Map();
+    for (const area of CITY_STATE.areas) {
+      const district = area.district || "广州";
+      if (!byDistrict.has(district)) byDistrict.set(district, []);
+      byDistrict.get(district).push(area);
+    }
+    let html = `<option value="">全广州 · 不限片区</option>`;
+    for (const [district, areas] of byDistrict) {
+      html += `<optgroup label="${escHtml(district)}">${areas.map((area) => `<option value="${escHtml(area.slug)}">${escHtml(area.name)}</option>`).join("")}</optgroup>`;
+    }
+    select.innerHTML = html;
+    select.value = cityState.area;
+  }
+  function syncCityControls() {
+    $$("[data-city-field]", $("#cityForm")).forEach((chip) => {
+      const field = chip.dataset.cityField; const value = chip.dataset.cityValue;
+      const on = field === "budget" ? String(cityState.budget) === value : cityState[field] === value;
+      chip.setAttribute("aria-pressed", String(on));
+      chip.classList.toggle("is-active", on);
+    });
+    $$("[data-city-diet]", $("#cityForm")).forEach((chip) => {
+      const on = cityState.diets.has(chip.dataset.cityDiet);
+      chip.setAttribute("aria-pressed", String(on));
+      chip.classList.toggle("is-active", on);
+    });
+  }
+  function renderCityForm() {
+    if (!cityState.mealReady) { cityState.meal = CITY_STATE.suggestedMeal || guessMealByHour(); cityState.mealReady = true; }
+    populateCityAreaSelect();
+    syncCityControls();
+  }
+  function resetCityResult() {
+    const out = $("#cityResult");
+    if (!out) return;
+    cityState.pick = null; cityState.exclude = [];
+    out.classList.remove("is-loading", "is-ready");
+    out.innerHTML = DEFAULT_CITY_PLACEHOLDER;
+  }
+
+
+
+  function localMoodMatches(dish, mood) {
+    const group = dish.group_key; const flags = dish.flags || [];
+    if (mood === "local" || mood === "cantonese") return ["cantonese", "chaoshan", "hakka"].includes(group);
+    if (mood === "spicy") return flags.includes("spicy");
+    if (mood === "warm") return flags.includes("warm");
+    if (mood === "world") return WORLD_GROUP_KEYS.has(group);
+    if (mood === "light") return group === "light" || flags.includes("light");
+    return true;
+  }
+  function localDietMatches(dish, diets) {
+    const flags = dish.flags || [];
+    if (diets.includes("noSpicy") && flags.includes("spicy")) return false;
+    if (diets.includes("noSeafood") && flags.includes("seafood")) return false;
+    if (diets.includes("veg") && !flags.includes("veg")) return false;
+    return true;
+  }
+  function venueForLocal(dish, req, area) {
+    let list = CITY_STATE.venues.filter((venue) => venue.group_key === dish.group_key);
+    if (!list.length) return null;
+    if (area) {
+      const inArea = list.filter((venue) => venue.area_slug === area.slug);
+      if (!inArea.length) return null;
+      list = inArea;
+    } else {
+      const tagged = list.filter((venue) => (CITY_STATE.areaBySlug.get(venue.area_slug)?.groups || []).includes(venue.group_key));
+      if (tagged.length) list = tagged;
+    }
+    if (req.meal !== "any") { const mealMatch = list.filter((venue) => (venue.meals || []).includes(req.meal)); if (mealMatch.length) list = mealMatch; }
+    if (req.party && req.party !== "any" && req.party !== "solo") {
+      const allowed = req.party === "couple" ? ["couple", "date"] : [req.party];
+      const partyMatch = list.filter((venue) => (venue.good_for || []).some((value) => allowed.includes(value)));
+      if (partyMatch.length) list = partyMatch;
+    }
+    const high = list.filter((venue) => venue.confidence === "high");
+    if (high.length) list = high;
+    return pick(list);
+  }
+  function weightedPickLocal(list, weightFn) {
+    const weights = list.map((item) => Math.max(1, Math.round(weightFn(item) * 10)));
+    const total = weights.reduce((sum, value) => sum + value, 0);
+    let target = randomInt(total);
+    for (let i = 0; i < list.length; i += 1) {
+      target -= weights[i];
+      if (target < 0) return list[i];
+    }
+    return list[list.length - 1];
+  }
+  function cityWhyLocal(req, dish, venue, area) {
+    const parts = [];
+    if (req.area && area) parts.push(`在${area.name}附近`);
+    if (req.meal !== "any") parts.push(MEAL_TEXT[req.meal] || "这一顿");
+    if (req.mood !== "all") parts.push(`想吃${MOOD_TEXT[req.mood] || req.mood}`);
+    if (Number(req.budget) !== 9) parts.push(`人均控制在 ${BUDGET_TEXT[req.budget] || ""}`);
+    if (req.diets.length) parts.push(`避开${req.diets.map((key) => DIET_TEXT[key] || key).join("、")}`);
+    const lead = parts.length ? parts.join("，") : "今天不知道吃什么";
+    if (venue) return `${lead}。先从「${dish.name}」开始；同菜系门店可先去${area && area.name ? area.name + "的" : ""}${venue.name}，具体菜品与营业以门店为准。`;
+    if (area) return `${lead}。先从「${dish.name}」开始，到${area.name}一带找一家${groupLabelFor(dish.group_key)}（具体门店以地图为准）。`;
+    return `${lead}。先从「${dish.name}」开始，这是一道在广州日常吃得到的${groupLabelFor(dish.group_key)}。`;
+  }
+  function localCityPick(payload) {
+    const req = { area: payload.area || "", meal: payload.meal || "any", party: payload.party || "any", mood: payload.mood || "all", budget: Number(payload.budget) || 9, diets: Array.isArray(payload.diets) ? payload.diets : [], excludes: Array.isArray(payload.exclude) ? payload.exclude : [] };
+    const requestedArea = CITY_STATE.areaBySlug.get(req.area) || null;
+    const stageFlags = [[1,1,1,1],[1,0,1,1],[1,1,0,1],[1,0,0,1],[1,1,1,0],[1,0,1,0],[1,1,0,0],[1,0,0,0],[0,1,1,1],[0,0,1,1],[0,1,0,1],[0,0,0,1],[0,1,1,0],[0,0,1,0],[0,1,0,0],[0,0,0,0]];
+    let flags = null; let candidates = [];
+    for (const [useArea, useBudget, useMeal, useMood] of stageFlags) {
+      const list = CITY_STATE.daily.filter((dish) => {
+        if (!localDietMatches(dish, req.diets)) return false;
+        if (useArea && requestedArea && !requestedArea.groups.includes(dish.group_key)) return false;
+        if (useBudget && req.budget !== 9 && Number(dish.price_tier || 2) > req.budget) return false;
+        if (useMeal && req.meal !== "any" && !(dish.meals || []).includes(req.meal)) return false;
+        if (useMood && !localMoodMatches(dish, req.mood)) return false;
+        return true;
+      });
+      if (list.length) { flags = { useArea, useBudget, useMeal, useMood }; candidates = list; break; }
+    }
+    if (!flags) return { ok: false, message: "这个组合暂时没有合适的广州日常菜，换个条件再试试。" };
+    const { useArea, useBudget, useMeal, useMood } = flags;
+    const relaxed = [];
+    if (requestedArea && !useArea) relaxed.push("片区");
+    if (req.budget !== 9 && !useBudget) relaxed.push("预算");
+    if (req.meal !== "any" && !useMeal) relaxed.push("时段");
+    if (req.mood !== "all" && !useMood) relaxed.push("口味方向");
+    if (requestedArea && useArea) {
+      const supported = candidates.filter((dish) => venueForLocal(dish, req, requestedArea));
+      if (supported.length) candidates = supported;
+    }
+    const fresh = candidates.filter((dish) => !req.excludes.includes(dish.id));
+    const pool = fresh.length ? fresh : candidates.slice();
+    const weight = (dish) => {
+      let value = Math.max(1, Number(dish.daily_score || 1));
+      if (requestedArea && requestedArea.groups.includes(dish.group_key)) value *= 1.35;
+      if (venueForLocal(dish, req, useArea ? requestedArea : null)) value *= 1.5;
+      return value;
+    };
+    const chosen = []; const working = pool.slice();
+    while (chosen.length < 3 && working.length) {
+      const next = weightedPickLocal(working, weight);
+      chosen.push(next);
+      working.splice(working.indexOf(next), 1);
+    }
+    if (chosen.length < 3) {
+      for (const dish of candidates) { if (chosen.length >= 3) break; if (!chosen.some((item) => item.id === dish.id)) chosen.push(dish); }
+    }
+    const items = chosen.map((dish) => {
+      const venue = venueForLocal(dish, req, useArea ? requestedArea : null);
+      let area = venue ? CITY_STATE.areaBySlug.get(venue.area_slug) : (useArea ? requestedArea : null);
+      if (!area) area = CITY_STATE.areas.find((entry) => entry.groups.includes(dish.group_key)) || null;
+      return { dish, venue: venue || null, area: area || null };
+    });
+    const main = items[0];
+    main.why = cityWhyLocal(req, main.dish, main.venue, main.area);
+    for (let i = 1; i < items.length; i += 1) items[i].why = "这是同一组条件里的另一个顺路选择。";
+    return { ok: true, source: "local", request: req, dish: main.dish, venue: main.venue, area: main.area, why: main.why, relaxed, alternatives: items.slice(1) };
+  }
+  function cityPickSummaryText(req) {
+    const parts = [];
+    if (req.area) { const area = CITY_STATE.areaBySlug.get(req.area); if (area) parts.push(area.name); }
+    if (req.meal && req.meal !== "any") parts.push(MEAL_TEXT[req.meal] || req.meal);
+    if (req.mood && req.mood !== "all") parts.push(MOOD_TEXT[req.mood] || req.mood);
+    if (Number(req.budget) !== 9) parts.push(`人均 ${BUDGET_TEXT[req.budget] || ""}`);
+    return parts.join(" · ") || "全广州 · 都能吃";
+  }
+  function cityVenuePriceText(venue) {
+    if (!venue) return "";
+    const min = numberOrNull(venue.price_min); const max = numberOrNull(venue.price_max);
+    if (min !== null && max !== null) return `人均约 ¥${Math.round(min)}–${Math.round(max)}`;
+    if (min !== null) return `人均约 ¥${Math.round(min)} 起`;
+    if (max !== null) return `人均约 ¥${Math.round(max)} 内`;
+    return "人均以门店为准";
+  }
+  function amapSearchUrl(keyword) { return `https://uri.amap.com/search?keyword=${encodeURIComponent(String(keyword) + " 广州")}&city=${encodeURIComponent("广州")}`; }
+  async function runCityPick(excludeIds = []) {
+    if (cityState.loading) return;
+    if (!CITY_STATE.ready) { toast("广州数据还在路上，稍等一下再试。"); return; }
+    cityState.loading = true;
+    const go = $("#cityGo"); const out = $("#cityResult"); const form = $("#cityForm");
+    if (go) go.disabled = true;
+    if (form) form.setAttribute("aria-busy", "true");
+    if (out) { out.classList.remove("is-ready"); out.classList.add("is-loading"); out.innerHTML = `<div class="city-loading" role="status"><span class="city-spinner" aria-hidden="true"></span><span>正在按广州现实翻菜单…</span></div>`; }
+    const payload = { area: cityState.area, meal: cityState.meal, party: cityState.party, mood: cityState.mood, budget: Number(cityState.budget), diets: Array.from(cityState.diets), exclude: excludeIds };
+    let result = null; let failure = "";
+    if (CITY_STATE.api) {
+      try {
+        const res = await fetch("api/decisions/pick", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, credentials: "same-origin", body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (res.ok && data.ok) result = data; else failure = (data && data.message) || "这次没选出来，换个条件试试。";
+      } catch (_) { failure = ""; }
+    }
+    if (!result && !failure) result = localCityPick(payload);
+    cityState.loading = false;
+    if (go) go.disabled = false;
+    if (form) form.setAttribute("aria-busy", "false");
+    if (!out) return;
+    if (!result || !result.ok) {
+      out.classList.remove("is-loading");
+      out.innerHTML = `<div class="city-placeholder"><span class="city-placeholder-mark" aria-hidden="true">!</span><h3>${escHtml(failure || (result && result.message) || "这个组合暂时没选出来。")}</h3><p>换一个片区、时段或预算再试一次。开饭不会放弃你的胃。</p></div>`;
+      return;
+    }
+    const items = [{ dish: result.dish, venue: result.venue || null, area: result.area || null, why: result.why || "" }];
+    for (const alt of result.alternatives || []) items.push({ dish: alt.dish, venue: alt.venue || null, area: alt.area || null, why: alt.why || "这是同一组条件里的另一个顺路选择。" });
+    cityState.pick = { items, index: 0, relaxed: result.relaxed || [], request: result.request || payload, source: result.source || (CITY_STATE.api ? "api" : "local") };
+    cityState.exclude = excludeIds.slice();
+    renderCityPick();
+  }
+  function renderCityPick() {
+    const pk = cityState.pick; const out = $("#cityResult");
+    if (!pk || !out) return;
+    const item = pk.items[pk.index] || pk.items[0];
+    if (!item) return;
+    const dish = item.dish; const venue = item.venue; const area = item.area;
+    const accepted = Boolean(acceptedDish() && saved.accepted.id === dish.id);
+    const group = groupKeyForDish(dish);
+    const groupLabel = dish.group_label || groupLabelFor(group);
+    let placeHtml;
+    if (venue) {
+      const price = cityVenuePriceText(venue);
+      placeHtml = `<div class="pick-place"><div class="pick-place-label">去哪吃 · 同菜系参考</div><div class="pick-place-title"><strong>${escHtml(venue.name)}</strong><span>${escHtml(venue.cuisine_label || groupLabel)}${venue.area_name ? " · " + escHtml(venue.area_name) : ""}</span></div>${venue.address ? `<span class="pick-address">${escHtml(venue.address)}</span>` : ""}<div class="pick-place-meta"><span>${escHtml(price)}</span>${venue.metro ? `<span>${escHtml(venue.metro)}</span>` : ""}${venue.must_try && venue.must_try.length ? `<span>可以试：${escHtml(venue.must_try.slice(0, 2).join("、"))}</span>` : ""}</div><a class="pick-map" href="${escHtml(amapSearchUrl(venue.name))}" target="_blank" rel="noopener noreferrer">高德地图查路线 ↗</a></div>`;
+    } else {
+      placeHtml = `<div class="pick-place"><div class="pick-place-label">去哪吃 · 同菜系参考</div><div class="pick-place-title"><strong>${escHtml(area ? area.name : "广州")}一带</strong><span>${escHtml(groupLabel)}</span></div><span class="pick-address">${area && area.metro ? "地铁：" + escHtml(area.metro) : "这一带的公开门店样本还不够细，出发前请用地图确认。"}</span><a class="pick-map" href="${escHtml(amapSearchUrl(area ? area.name : "广州 " + groupLabel))}" target="_blank" rel="noopener noreferrer">高德地图搜这一带 ↗</a></div>`;
+    }
+    const altButtons = pk.items.map((entry, index) => index === pk.index ? "" : `<button class="pick-alt" type="button" data-city-alt="${index}">${escHtml(entry.dish.name)}</button>`).join("");
+    const relaxed = pk.relaxed.length ? `<p class="pick-relaxed">条件有点刁钻，开饭悄悄放宽了：${escHtml(pk.relaxed.join("、"))}。</p>` : "";
+    out.classList.remove("is-loading");
+    out.classList.add("is-ready");
+    out.innerHTML = `<div class="pick">
+      <div class="pick-head"><span class="pick-badge">开饭替你选了</span><span class="pick-request">${escHtml(cityPickSummaryText(pk.request))}</span></div>
+      <p class="pick-why">${escHtml(item.why || "")}</p>
+      <div class="pick-dish"><span class="pick-icon" aria-hidden="true">${escHtml(dish.icon || "🍽️")}</span><div class="pick-copy"><span class="pick-kicker">${escHtml(dish.region && dish.region !== (dish.group_label || groupLabel) ? dish.region + " · " + (dish.group_label || groupLabel) : (dish.region || groupLabel))}</span><h3 class="pick-name">${escHtml(dish.name)}</h3><p class="pick-desc">${escHtml(groupEmojiFor(group))} ${escHtml(groupLabel)}${dish.flags && dish.flags.includes("veg") ? " · 素食友好" : ""}${dish.flags && dish.flags.includes("spicy") ? " · 带辣" : ""}${dish.flags && dish.flags.includes("seafood") ? " · 含海鲜" : ""}</p></div></div>
+      ${placeHtml}
+      <p class="pick-note">门店按同菜系与同片区参考，不代表该店一定供应这道菜；出发前请用高德地图或电话确认。</p>
+      ${relaxed}
+      <div class="pick-actions"><button class="btn btn-primary btn-small" type="button" data-city-accept ${accepted ? "disabled" : ""}>${accepted ? "已定 ✓" : "就吃这个 " + icon("arrow")}</button><button class="btn btn-outline btn-small" type="button" data-city-again>换一个</button>${area ? `<button class="btn btn-quiet btn-small" type="button" data-jump-area="${escHtml(area.slug)}">看看这个片区</button>` : ""}</div>
+      ${altButtons ? `<div class="pick-alts"><span>备选</span>${altButtons}</div>` : ""}
+    </div>`;
+  }
+  function renderCityPlaceholderIfNeeded() {
+    const out = $("#cityResult");
+    if (out && !cityState.pick) { out.classList.remove("is-loading", "is-ready"); out.innerHTML = DEFAULT_CITY_PLACEHOLDER; }
+  }
+
+
+  const areaView = { filter: "all", showAll: false };
+  function areaMatchesFilter(area, filter) {
+    const groups = area.groups || [];
+    if (filter === "local") return groups.some((group) => LOCAL_GROUP_KEYS.has(group));
+    if (filter === "world") return groups.some((group) => WORLD_GROUP_KEYS.has(group));
+    if (filter === "night") return (area.good_for || []).includes("night");
+    if (filter === "date") return (area.good_for || []).includes("date") || (area.good_for || []).includes("friends");
+    if (filter === "budget") return Number(area.price_level) <= 2;
+    return true;
+  }
+  function areaVenuePriceText(venue) {
+    const min = numberOrNull(venue.price_min); const max = numberOrNull(venue.price_max);
+    if (min !== null && max !== null) return `人均 ¥${Math.round(min)}–${Math.round(max)}`;
+    if (min !== null) return `人均 ¥${Math.round(min)} 起`;
+    return "人均以门店为准";
+  }
+  function areaCardHTML(area) {
+    const index = CITY_STATE.areas.indexOf(area) + 1;
+    const venues = CITY_STATE.venues.filter((venue) => venue.area_slug === area.slug);
+    const groupTags = (area.groups || []).slice(0, 5).map((group) => `<span class="area-tag">${escHtml(groupLabelFor(group))}</span>`).join("");
+    let venueBlock = `<p class="area-empty-venues">这一带还没有收录具体门店样本；先用片区指南去逛，出发前用地图确认。</p>`;
+    if (venues.length) {
+      venueBlock = `<details class="area-more"><summary><span>这里可落脚的 ${venues.length} 家店</span><span class="area-more-hint">展开</span></summary><ul class="area-venues">${venues.map((venue) => {
+        const links = [`<a href="${escHtml(amapSearchUrl(venue.name))}" target="_blank" rel="noopener noreferrer">高德地图 ↗</a>`];
+        if (venue.source_url) links.push(`<a href="${escHtml(venue.source_url)}" target="_blank" rel="noopener noreferrer">资料来源 ↗</a>`);
+        links.push(`<button type="button" data-open-report="venue" data-report-ref="${escHtml(venue.slug)}" data-report-label="${escHtml(venue.name)}">信息有误</button>`);
+        return `<li class="area-venue"><div class="area-venue-head"><span class="area-venue-name">${escHtml(venue.name)}</span><span class="area-venue-price">${escHtml(areaVenuePriceText(venue))}</span></div><span class="area-venue-meta">${escHtml(venue.cuisine_label || groupLabelFor(venue.group_key))}${venue.metro ? " · " + escHtml(venue.metro) : ""}</span>${venue.address ? `<span class="area-venue-address">${escHtml(venue.address)}</span>` : ""}<div class="area-venue-links">${links.join("")}</div></li>`;
+      }).join("")}</ul></details>`;
+    }
+    return `<article class="area-card" id="area-${escHtml(area.slug)}" data-area-card="${escHtml(area.slug)}">
+      <div class="area-top"><span class="area-index">${String(index).padStart(2, "0")}</span><span class="area-district">${escHtml(area.district || "广州")}</span></div>
+      <h3 class="area-name">${escHtml(area.name)}</h3>
+      ${area.metro ? `<p class="area-metro">${icon("pin")}<span>${escHtml(area.metro)}</span></p>` : ""}
+      <p class="area-intro">${escHtml(area.intro || "")}</p>
+      <div class="area-tags">${groupTags}</div>
+      ${venueBlock}
+      <div class="area-foot"><a class="area-map-link" href="${escHtml(amapSearchUrl(area.name))}" target="_blank" rel="noopener noreferrer">高德看这一带 ↗</a><button class="area-report-link" type="button" data-open-report="area" data-report-ref="${escHtml(area.slug)}" data-report-label="${escHtml(area.name)}">信息有误</button></div>
+    </article>`;
+  }
+  function renderAreaGuide() {
+    const grid = $("#areaGrid");
+    if (!grid) return;
+    const filtered = CITY_STATE.areas.filter((area) => areaMatchesFilter(area, areaView.filter));
+    const limit = areaView.showAll ? filtered.length : 9;
+    const visible = filtered.slice(0, limit);
+    grid.innerHTML = visible.map(areaCardHTML).join("") || `<p class="area-empty-venues">这个分类暂时没有片区，换一个筛选看看。</p>`;
+    const summary = $("#areaSummary");
+    if (summary) summary.textContent = `共 ${filtered.length} 个片区 · 当前显示 ${visible.length} 个 · 点开「可落脚的店」看具体门店`;
+    $$("#areaFilters [data-area-filter]").forEach((button) => {
+      const on = button.dataset.areaFilter === areaView.filter;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", String(on));
+    });
+    const more = $("#areaMore");
+    if (more) {
+      more.hidden = filtered.length <= 9;
+      more.innerHTML = areaView.showAll ? "收起片区 <span aria-hidden=\"true\">↑</span>" : `展开全部 ${filtered.length} 个片区 <span aria-hidden="true">↓</span>`;
+    }
+    renderSourceList();
+  }
+  function focusArea(slug) {
+    if (!CITY_STATE.areaBySlug.has(slug)) return;
+    if (CITY_STATE.ready) {
+      areaView.filter = "all"; areaView.showAll = true; renderAreaGuide();
+      window.requestAnimationFrame(() => {
+        const card = document.getElementById(`area-${slug}`);
+        if (!card) return;
+        const details = card.querySelector("details");
+        if (details) details.open = true;
+        card.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+        card.classList.add("is-highlight");
+        window.setTimeout(() => card.classList.remove("is-highlight"), 3200);
+      });
+    }
+  }
+  function renderWorldGuide() {
+    const grid = $("#worldGrid");
+    if (!grid) return;
+    const worlds = CITY_STATE.worlds.length ? CITY_STATE.worlds : [];
+    grid.innerHTML = worlds.map((world) => {
+      const groupSet = new Set(world.groups || []);
+      const areaList = CITY_STATE.areas.filter((area) => (area.groups || []).some((group) => groupSet.has(group)));
+      const areaScore = (area) => CITY_STATE.venues.filter((venue) => groupSet.has(venue.group_key) && venue.area_slug === area.slug).length * 3 + (area.groups || []).filter((group) => groupSet.has(group)).length;
+      const topAreas = areaList.slice().sort((a, b) => areaScore(b) - areaScore(a)).slice(0, 4);
+      const samples = CITY_STATE.venues.filter((venue) => groupSet.has(venue.group_key)).slice(0, 4).map((venue) => venue.name);
+      return `<article class="world-card"><span class="world-emoji" aria-hidden="true">${escHtml(world.emoji || "🍽️")}</span><h3>${escHtml(world.title)}</h3><p>${escHtml(world.intro || "")}</p><div class="world-areas">${topAreas.map((area) => `<button class="world-area-btn" type="button" data-jump-area="${escHtml(area.slug)}">${escHtml(area.name)}</button>`).join("")}</div>${samples.length ? `<p class="world-samples"><strong>可以先试</strong>${escHtml(samples.join(" · "))}</p>` : ""}</article>`;
+    }).join("");
+  }
+
+
+  /* ---------- Accounts: optional cloud sync ---------- */
+  function renderAccountButton() {
+    const button = $("#accountBtn"); const label = $("#accountLabel");
+    if (!button || !label) return;
+    const user = authState.user;
+    button.classList.toggle("is-logged-in", Boolean(user));
+    label.textContent = user ? user.username : "登录";
+    button.setAttribute("aria-label", user ? `已登录 ${user.username}，打开账号` : "登录开饭，同步收藏");
+  }
+  function mergeServerFavorites(favorites) {
+    let changed = false;
+    for (const fav of favorites || []) {
+      if (fav.kind !== "dish") continue;
+      const id = Number(fav.ref);
+      if (validId(id) && !saved.wishlist.includes(id)) { saved.wishlist.push(id); changed = true; }
+    }
+    if (changed) { persist(); updateWishUI(); }
+  }
+  function applyAuthPayload(payload) {
+    authState.user = payload.user || null;
+    authState.favorites = Array.isArray(payload.favorites) ? payload.favorites : [];
+    authState.history = Array.isArray(payload.history) ? payload.history : [];
+    authState.available = Boolean(CITY_STATE.api);
+    authState.loaded = true;
+    if (authState.user) mergeServerFavorites(authState.favorites);
+    renderAccountButton();
+  }
+  async function loadAuthState() {
+    authState.available = Boolean(CITY_STATE.api);
+    if (!CITY_STATE.api) { authState.loaded = true; renderAccountButton(); return; }
+    try {
+      const res = await fetch("api/me", { headers: { Accept: "application/json" }, credentials: "same-origin" });
+      const data = await res.json();
+      if (res.ok && data.ok) applyAuthPayload(data);
+    } catch (_) { authState.loaded = true; renderAccountButton(); }
+  }
+  function historyWhen(iso) {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return "";
+    return `${String(date.getMonth() + 1).padStart(2, "0")}/${String(date.getDate()).padStart(2, "0")} ${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+  }
+  function historySourceLabel(source) {
+    return ({ city: "广州罗盘", accept: "今日推荐", site: "开饭推荐", tool: "食运工具" })[source] || "开饭推荐";
+  }
+  function accountProfileHTML() {
+    const user = authState.user;
+    if (!user) return "";
+    const history = (authState.history || []).slice(0, 6);
+    const historyHtml = history.length ? `<ul class="history-list">${history.map((item) => {
+      const dish = validId(Number(item.dish_id)) ? MENU[Number(item.dish_id)] : null;
+      const venue = item.venue_slug ? CITY_STATE.venues.find((entry) => entry.slug === item.venue_slug) : null;
+      const area = item.area_slug ? CITY_STATE.areaBySlug.get(item.area_slug) : null;
+      return `<li class="history-item"><span class="history-dot" aria-hidden="true">${escHtml(dish ? dish.icon : "🍽️")}</span><div class="history-copy"><strong>${escHtml(item.dish_name || (dish && dish.name) || "一顿好饭")}</strong><small>${escHtml(venue ? venue.name : area ? area.name : "广州")} · ${escHtml(historySourceLabel(item.source || "site"))}</small></div><span class="history-time">${escHtml(historyWhen(item.created_at))}</span></li>`;
+    }).join("")}</ul>` : `<p class="account-empty">还没有吃饭记录。去上面的广州罗盘选一顿，点「就吃这个」就会记下来。</p>`;
+    return `<div class="account-profile">
+      <p class="account-hello">你好，<strong>${escHtml(user.username)}</strong>。你的「想吃」和吃饭记录已经在这台设备上，也会同步到云端。</p>
+      <div class="account-stats"><div class="account-stat"><strong>${saved.wishlist.length}</strong><span>道想吃</span></div><div class="account-stat"><strong>${(authState.history || []).length}</strong><span>次吃饭记录</span></div></div>
+      <div><p class="form-label">最近吃过</p>${historyHtml}</div>
+      <div class="account-actions"><button class="btn btn-primary btn-small" id="accountOpenWishlist" type="button">打开想吃清单</button><button class="btn btn-outline btn-small" id="accountLogout" type="button">退出登录</button></div>
+    </div>`;
+  }
+  function renderAccountDialog(mode = "login", message = "") {
+    const title = $("#accountTitle"); const body = $("#accountBody");
+    if (!title || !body) return;
+    if (mode === "unavailable" || !CITY_STATE.api) {
+      title.textContent = "登录开饭";
+      body.innerHTML = `<div class="account-unavailable"><strong>云端账号只在阿里云版可用。</strong><br>你现在访问的是 GitHub Pages 静态镜像：附近推荐、菜单、想吃清单仍然能用，但「想吃」只保存在本机浏览器，也不会有账号和历史。想登录同步，请打开 <a href="http://8.138.98.67/" target="_blank" rel="noopener noreferrer">阿里云版开饭 ↗</a>。</div>`;
+      return;
+    }
+    if (mode === "profile") {
+      if (!authState.user) { renderAccountDialog("login"); return; }
+      title.textContent = "我的开饭";
+      body.innerHTML = accountProfileHTML();
+      return;
+    }
+    const register = mode === "register";
+    title.textContent = register ? "注册开饭" : "登录开饭";
+    body.innerHTML = `<div class="auth-tabs" role="group" aria-label="登录或注册"><button class="auth-tab${register ? "" : " is-active"}" type="button" data-auth-tab="login" aria-pressed="${!register}">登录</button><button class="auth-tab${register ? " is-active" : ""}" type="button" data-auth-tab="register" aria-pressed="${register}">注册</button></div>
+      <form class="auth-form" id="accountAuthForm" novalidate>
+        <label class="form-label" for="authUsername">用户名</label>
+        <input class="form-input" id="authUsername" name="username" autocomplete="username" maxlength="24" required placeholder="例如：广州饭搭子">
+        <label class="form-label" for="authPassword">密码</label>
+        <input class="form-input" id="authPassword" name="password" type="password" autocomplete="${register ? "new-password" : "current-password"}" maxlength="72" required placeholder="${register ? "至少 8 位" : "输入你的密码"}">
+        <p class="form-hint">${register ? "用户名 2–24 个字符，不能有空格；密码至少 8 位。不需要手机号或邮箱。" : "使用注册时的用户名和密码登录。忘记密码暂时需要重新注册一个账号。"}</p>
+        <button class="btn btn-primary" id="authSubmit" type="submit">${register ? "注册并登录" : "登录"}</button>
+        <p class="form-status${message ? " is-error" : ""}" id="authStatus" role="status">${escHtml(message)}</p>
+      </form>
+      <p class="auth-switch">${register ? "已经有账号？" : "还没有账号？"}<button type="button" data-auth-tab="${register ? "login" : "register"}">${register ? "去登录" : "注册一个"}</button></p>`;
+    const form = $("#accountAuthForm", body);
+    if (form) {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const usernameInput = $("#authUsername", form); const passwordInput = $("#authPassword", form);
+        const status = $("#authStatus", form); const submit = $("#authSubmit", form);
+        const username = usernameInput ? usernameInput.value.trim() : ""; const password = passwordInput ? passwordInput.value : "";
+        if (username.length < 2) { if (status) { status.classList.add("is-error"); status.textContent = "用户名至少 2 个字符。"; } if (usernameInput) usernameInput.focus(); return; }
+        if (password.length < 8) { if (status) { status.classList.add("is-error"); status.textContent = "密码至少 8 位。"; } if (passwordInput) passwordInput.focus(); return; }
+        if (submit) submit.disabled = true;
+        if (status) { status.classList.remove("is-error"); status.textContent = register ? "正在注册…" : "正在登录…"; }
+        try {
+          const res = await fetch(`api/auth/${register ? "register" : "login"}`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, credentials: "same-origin", body: JSON.stringify({ username, password, favorites: saved.wishlist.map((id) => ({ kind: "dish", ref: String(id) })) }) });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            if (status) { status.classList.add("is-error"); status.textContent = (data && data.error && data.error.message) || "没有成功，请稍后再试。"; }
+            if (submit) submit.disabled = false;
+            return;
+          }
+          applyAuthPayload(data);
+          renderAccountDialog("profile");
+          toast(register ? `注册成功，欢迎你，${data.user.username}。` : `欢迎回来，${data.user.username}。`);
+        } catch (_) {
+          if (status) { status.classList.add("is-error"); status.textContent = "网络开小差了，请稍后再试。"; }
+          if (submit) submit.disabled = false;
+        }
+      });
+      window.requestAnimationFrame(() => { const first = $("#authUsername", form); if (first) first.focus({ preventScroll: true }); });
+    }
+  }
+  function openAccountDialog() {
+    if (!CITY_STATE.api) { renderAccountDialog("unavailable"); openDialog(accountDialog); return; }
+    if (authState.user) renderAccountDialog("profile"); else renderAccountDialog("login");
+    openDialog(accountDialog);
+  }
+  async function logoutAccount() {
+    try { const res = await fetch("api/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: "{}" }); await res.text().catch(() => ""); } catch (_) { /* local state still clears */ }
+    authState.user = null; authState.favorites = []; authState.history = []; authState.loaded = true;
+    renderAccountButton();
+    renderAccountDialog("login", "已退出登录。本机收藏仍然保留。");
+  }
+  async function syncFavoriteToServer(kind, ref, adding) {
+    if (!CITY_STATE.api || !authState.user) return;
+    try {
+      const res = await fetch("api/favorites", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ kind, ref, action: adding ? "add" : "remove" }) });
+      if (res.ok) { const data = await res.json().catch(() => null); if (data && Array.isArray(data.favorites)) authState.favorites = data.favorites; }
+      if (res.status === 401) { authState.user = null; renderAccountButton(); }
+    } catch (_) { /* offline is fine: local wishlist already changed */ }
+  }
+  async function recordHistory(dish, context) {
+    if (!CITY_STATE.api || !authState.user) return;
+    try {
+      const res = await fetch("api/history", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ dish_id: dish.id, dish_name: dish.name, venue_slug: context && context.venueSlug || null, area_slug: context && context.areaSlug || null, source: context && context.source || "site" }) });
+      const data = await res.json().catch(() => null);
+      if (res.status === 401) { authState.user = null; renderAccountButton(); return; }
+      if (res.ok && data && data.ok) {
+        authState.history = authState.history || [];
+        authState.history.unshift({ dish_id: dish.id, dish_name: dish.name, venue_slug: context && context.venueSlug || null, area_slug: context && context.areaSlug || null, source: context && context.source || "site", created_at: new Date().toISOString() });
+        authState.history = authState.history.slice(0, 30);
+      }
+    } catch (_) { /* history is a nice-to-have */ }
+  }
+
+  /* ---------- Reports ---------- */
+  const reportState = { type: "site", ref: "", label: "" };
+  function openReportDialog(type, ref, label) {
+    reportState.type = type || "site"; reportState.ref = ref || ""; reportState.label = label || "";
+    const target = $("#reportTarget"); const message = $("#reportMessage"); const contact = $("#reportContact"); const status = $("#reportStatus"); const submit = $("#reportSubmit");
+    if (target) target.textContent = label ? `关于「${label}」：写下你发现的问题。门店关门、价格变了、地址写错，都可以告诉我们。` : "写下你发现的问题。门店关门、价格变了、地址写错，都可以告诉我们。";
+    if (message) message.value = ""; if (contact) contact.value = ""; if (status) { status.textContent = ""; status.classList.remove("is-error"); } if (submit) submit.disabled = false;
+    openDialog(reportDialog);
+    window.requestAnimationFrame(() => { if (message) message.focus({ preventScroll: true }); });
+  }
+  async function submitReport(event) {
+    event.preventDefault();
+    const message = $("#reportMessage"); const contact = $("#reportContact"); const status = $("#reportStatus"); const submit = $("#reportSubmit");
+    const text = message ? message.value.trim() : "";
+    if (text.length < 4) { if (status) { status.classList.add("is-error"); status.textContent = "请把情况写清楚一点（至少 4 个字）。"; } if (message) message.focus(); return; }
+    if (!CITY_STATE.api) { if (status) { status.classList.add("is-error"); status.textContent = "当前是 GitHub Pages 静态镜像，不能提交。请到阿里云版反馈，或直接在 GitHub 仓库提 issue。"; } return; }
+    if (submit) submit.disabled = true;
+    if (status) { status.classList.remove("is-error"); status.textContent = "正在提交…"; }
+    try {
+      const res = await fetch("api/reports", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, credentials: "same-origin", body: JSON.stringify({ target_type: reportState.type, target_ref: reportState.ref, message: text, contact: contact ? contact.value.trim() : "" }) });
+      const data = await res.json();
+      if (!res.ok || !data.ok) { if (status) { status.classList.add("is-error"); status.textContent = (data && data.error && data.error.message) || "提交失败，请稍后再试。"; } if (submit) submit.disabled = false; return; }
+      if (status) status.textContent = data.message || "收到了，谢谢你。";
+      if (message) message.value = ""; if (contact) contact.value = "";
+      toast("收到，谢谢你的纠错。");
+    } catch (_) { if (status) { status.classList.add("is-error"); status.textContent = "网络开小差了，请稍后再试。"; } }
+    if (submit) submit.disabled = false;
+  }
+
+  /* ---------- Wiring for the Guangzhou UI ---------- */
+  function bindCity() {
+    const form = $("#cityForm"); const result = $("#cityResult");
+    if (!form || !result) return;
+    form.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-city-field], [data-city-diet]");
+      if (!chip) return;
+      if (chip.dataset.cityDiet) {
+        const key = chip.dataset.cityDiet; if (cityState.diets.has(key)) cityState.diets.delete(key); else cityState.diets.add(key);
+      } else {
+        const field = chip.dataset.cityField; const value = chip.dataset.cityValue;
+        if (field === "budget") cityState.budget = value; else cityState[field] = value;
+      }
+      syncCityControls(); resetCityResult();
+    });
+    const areaSelect = $("#cityArea");
+    if (areaSelect) areaSelect.addEventListener("change", (event) => { cityState.area = event.target.value; resetCityResult(); });
+    form.addEventListener("submit", (event) => { event.preventDefault(); cityState.exclude = []; runCityPick([]); });
+    result.addEventListener("click", (event) => {
+      const accept = event.target.closest("[data-city-accept]");
+      if (accept) { const pk = cityState.pick; const item = pk && pk.items[pk.index]; if (!item) return; acceptDish(item.dish.id, { source: "city", venueSlug: item.venue && item.venue.slug || null, areaSlug: item.area && item.area.slug || null }); renderCityPick(); return; }
+      const again = event.target.closest("[data-city-again]");
+      if (again) { const pk = cityState.pick; if (!pk) return; const item = pk.items[pk.index]; const ids = [...new Set([...(cityState.exclude || []), item.dish.id])].slice(-12); runCityPick(ids); return; }
+      const alt = event.target.closest("[data-city-alt]");
+      if (alt) { const pk = cityState.pick; if (!pk) return; pk.index = Number(alt.dataset.cityAlt); cityState.exclude = []; renderCityPick(); }
+    });
+    const filters = $("#areaFilters");
+    if (filters) filters.addEventListener("click", (event) => { const button = event.target.closest("[data-area-filter]"); if (!button) return; areaView.filter = button.dataset.areaFilter; areaView.showAll = false; renderAreaGuide(); });
+    const more = $("#areaMore");
+    if (more) more.addEventListener("click", () => { areaView.showAll = !areaView.showAll; renderAreaGuide(); if (areaView.showAll) { const top = $("#areaGrid"); if (top) top.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" }); } });
+    const accountBtn = $("#accountBtn"); if (accountBtn) accountBtn.addEventListener("click", openAccountDialog);
+    const accountClose = $("#accountClose"); if (accountClose) accountClose.addEventListener("click", () => closeDialog(accountDialog));
+    const accountBody = $("#accountBody");
+    if (accountBody) accountBody.addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-auth-tab]"); if (tab) { renderAccountDialog(tab.dataset.authTab); return; }
+      if (event.target.closest("#accountLogout")) { logoutAccount(); return; }
+      if (event.target.closest("#accountOpenWishlist")) { closeDialog(accountDialog); openWishlist(); }
+    });
+    const reportClose = $("#reportClose"); if (reportClose) reportClose.addEventListener("click", () => closeDialog(reportDialog));
+    const reportCancel = $("#reportCancel"); if (reportCancel) reportCancel.addEventListener("click", () => closeDialog(reportDialog));
+    const reportForm = $("#reportForm"); if (reportForm) reportForm.addEventListener("submit", submitReport);
+    document.addEventListener("click", (event) => {
+      const jump = event.target.closest("[data-jump-area]");
+      if (jump) {
+        event.preventDefault();
+        if (dishDialog.open) closeDialog(dishDialog);
+        if (accountDialog.open) closeDialog(accountDialog);
+        if (wishlistDialog.open) closeDialog(wishlistDialog);
+        focusArea(jump.dataset.jumpArea);
+        return;
+      }
+      const trigger = event.target.closest("[data-open-report]");
+      if (trigger) { event.preventDefault(); openReportDialog(trigger.dataset.openReport, trigger.dataset.reportRef || "", trigger.dataset.reportLabel || ""); }
+    });
+  }
+
   /* ---------- Boot ---------- */
-  function init() {
+  async function init() {
     loadSaved();
+    await loadCityData();
     heroDish = chooseInitialHeroDish();
     paintHero();
     $$("[data-menu-count]").forEach((element) => { element.textContent = String(MENU.length); });
     $$("[data-region-count]").forEach((element) => { element.textContent = String(catalog.length); });
     bindChrome();
     bindMenu();
+    bindCity();
     syncFilterChips();
+    renderCityForm();
+    renderAreaGuide();
+    renderWorldGuide();
+    renderAccountButton();
     renderMenu();
     updateWishUI();
     decider.addEventListener("close", clearToolTimers);
+    await loadAuthState();
   }
   init();
 })();

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: http://8.138.98.67/sitemap.xml
 Sitemap: https://ryannliew.github.io/kaifan/sitemap.xml

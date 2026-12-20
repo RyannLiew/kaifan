@@ -1,0 +1,7417 @@
+{
+  "generated_at": "2026-12-20",
+  "city": {
+    "name": "广州",
+    "en": "GUANGZHOU",
+    "lat": 23.1291,
+    "lng": 113.2644,
+    "timezone": "Asia/Shanghai"
+  },
+  "groups": [
+    {
+      "key": "cantonese",
+      "label": "粤味日常",
+      "emoji": "🥢",
+      "intro": "早茶、烧腊、糖水、云吞面——广州人的日常底盘。"
+    },
+    {
+      "key": "chaoshan",
+      "label": "潮汕风味",
+      "emoji": "🥩",
+      "intro": "牛肉火锅、粿条汤、卤鹅与砂锅粥，广州街头最常见的邻居味道。"
+    },
+    {
+      "key": "hakka",
+      "label": "客家风味",
+      "emoji": "🍗",
+      "intro": "盐焗鸡、酿豆腐、猪肚鸡，咸香扎实，适合一家人。"
+    },
+    {
+      "key": "sichuan",
+      "label": "川渝辣味",
+      "emoji": "🌶️",
+      "intro": "小面、火锅、酸菜鱼和麻婆豆腐，广州的“辣”已经很日常。"
+    },
+    {
+      "key": "hunan",
+      "label": "湖南菜",
+      "emoji": "🌶️",
+      "intro": "现炒小炒肉、剁椒鱼头和一碗白饭，写字楼午饭的常客。"
+    },
+    {
+      "key": "yunnan",
+      "label": "云贵风味",
+      "emoji": "🍄",
+      "intro": "米线、酸汤、菌子与包浆豆腐，酸辣鲜香，夏天尤其开胃。"
+    },
+    {
+      "key": "northern",
+      "label": "南北中餐",
+      "emoji": "🥟",
+      "intro": "西北面食、东北炖菜、江浙菜与台式便当，在广州也容易找到。"
+    },
+    {
+      "key": "japanese",
+      "label": "日本料理",
+      "emoji": "🍣",
+      "intro": "拉面、寿司、居酒屋和一人定食；天河北—石牌桥与珠江新城最集中。"
+    },
+    {
+      "key": "korean",
+      "label": "韩国料理",
+      "emoji": "🥘",
+      "intro": "烤肉、豆腐锅、拌饭和炸鸡；想认真吃一顿，先去远景路韩国街。"
+    },
+    {
+      "key": "thai_viet",
+      "label": "泰越风味",
+      "emoji": "🍜",
+      "intro": "冬阴功、河粉、春卷和打抛饭，酸辣开胃，建设六马路与北京路都有。"
+    },
+    {
+      "key": "southeast_asian",
+      "label": "新马印尼",
+      "emoji": "🍛",
+      "intro": "肉骨茶、叻沙、椰浆饭和炒粿条，能从早餐一路吃到夜宵。"
+    },
+    {
+      "key": "south_asian",
+      "label": "南亚风味",
+      "emoji": "🫓",
+      "intro": "印度咖喱、烤饼、比尔亚尼和飞饼，小北与珠江新城是主要落脚点。"
+    },
+    {
+      "key": "middle_east",
+      "label": "中东风味",
+      "emoji": "🥙",
+      "intro": "土耳其烤肉、沙威玛、鹰嘴豆泥和阿拉伯烤肉，小北—环市东最集中。"
+    },
+    {
+      "key": "african",
+      "label": "非洲风味",
+      "emoji": "🍲",
+      "intro": "摩洛哥塔吉锅、埃塞英吉拉、西非炖菜与肯尼亚烤肉；专门店不多，先认准小北和三元里。"
+    },
+    {
+      "key": "european",
+      "label": "欧洲料理",
+      "emoji": "🍝",
+      "intro": "意法西德与北欧菜，选择从街角小酒馆到正式西餐厅都有。"
+    },
+    {
+      "key": "american",
+      "label": "美洲料理",
+      "emoji": "🌮",
+      "intro": "汉堡、披萨、墨西哥塔可、巴西烤肉和加勒比饭，分量普遍实在。"
+    },
+    {
+      "key": "light",
+      "label": "轻食甜品",
+      "emoji": "🥗",
+      "intro": "沙拉、酸奶、贝果、素菜和广式糖水；想吃得轻一点时的选择。"
+    }
+  ],
+  "region_groups": {
+    "粤菜·广府": "cantonese",
+    "粤菜·潮汕": "chaoshan",
+    "粤菜·客家": "hakka",
+    "粤菜·顺德": "cantonese",
+    "川菜": "sichuan",
+    "川渝江湖菜": "sichuan",
+    "湘菜": "hunan",
+    "贵州菜": "yunnan",
+    "鲁菜": "northern",
+    "苏菜": "northern",
+    "浙菜": "northern",
+    "徽菜": "northern",
+    "闽菜": "northern",
+    "湖北菜": "northern",
+    "江西菜": "northern",
+    "东北菜": "northern",
+    "京津冀": "northern",
+    "西北菜": "northern",
+    "云南菜": "yunnan",
+    "海南菜": "northern",
+    "台湾菜": "northern",
+    "素食与斋菜": "light",
+    "日本·关东": "japanese",
+    "日本·关西": "japanese",
+    "韩国料理": "korean",
+    "泰国料理": "thai_viet",
+    "越南料理": "thai_viet",
+    "新马印料理": "southeast_asian",
+    "菲律宾与中南半岛": "southeast_asian",
+    "印度北部": "south_asian",
+    "印度南部与南亚": "south_asian",
+    "土耳其与希腊": "middle_east",
+    "阿拉伯与波斯": "middle_east",
+    "北非料理": "african",
+    "西非料理": "african",
+    "东非与南非": "african",
+    "意大利": "european",
+    "法国料理": "european",
+    "西葡地中海": "european",
+    "中东欧与德国": "european",
+    "北欧料理": "european",
+    "墨西哥与中美": "american",
+    "美国与加拿大": "american",
+    "南美料理": "american",
+    "加勒比料理": "american",
+    "轻食甜品": "light"
+  },
+  "areas": [
+    {
+      "slug": "beijinglu-huifu",
+      "name": "北京路·惠福美食街",
+      "district": "越秀区",
+      "metro": "公园前站（1/2号线）、北京路站（6号线）",
+      "lat": 23.1238,
+      "lng": 113.263,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "thai_viet",
+        "southeast_asian",
+        "japanese",
+        "korean",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date",
+        "night"
+      ],
+      "intro": "北京路美食区是广州首批中西特色美食集聚区之一，千年古道旁的惠福东路—禺山路聚集粤菜、东南亚菜与各地小吃，老字号、新派广味与异国风味在此交汇。步行街与北京路站、公园前站相近，适合边逛边吃，从早茶到深夜小吃都能找到，是游客与街坊都常来的觅食地。",
+      "sources": [
+        "https://news.dayoo.com/gzrbrmt/202610/15/170614_55013232.htm",
+        "https://www.gz.gov.cn/xw/zwlb/bmdt/sswj16/content/mpost_9665922.html",
+        "https://static.nfnews.com/content/202610/16/c12906257.html"
+      ]
+    },
+    {
+      "slug": "daxiguan-yongqingfang",
+      "name": "大西关（上下九—永庆坊）",
+      "district": "荔湾区",
+      "metro": "长寿路站（1号线）、黄沙站（1/6号线）",
+      "lat": 23.1184,
+      "lng": 113.2372,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date",
+        "night"
+      ],
+      "intro": "由上下九步行街、第十甫路延伸至永庆坊的大西关片区，是“食在广州、味在西关”的代表。骑楼街巷里集中陶陶居、莲香楼、皇上皇、趣香饼家等老字号，也有新派茶饮与创意小店；永庆坊的旧城更新让传统西关味道与年轻业态并存，适合慢慢逛街、一路尝遍广式小吃。",
+      "sources": [
+        "https://news.dayoo.com/gzrbrmt/202610/15/170614_55013232.htm",
+        "https://static.nfnews.com/content/202610/16/c12906257.html",
+        "https://ycp.ycwb.com/ycpFront/activity/201707241822002051.html"
+      ]
+    },
+    {
+      "slug": "xihualu",
+      "name": "西华路美食街",
+      "district": "荔湾区",
+      "metro": "彩虹桥站（8/11号线）、西门口站（1号线）",
+      "lat": 23.1326,
+      "lng": 113.246,
+      "price_level": 1,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "intro": "西华路全长约1.6公里，是荔湾街坊日常觅食的平价美食街。肠粉、炖品、糖水、粥粉面与老字号小店沿街密布，烟火气足、价格亲民。近年东川新民坊等新项目也依托西华路的美食基因落地，老街在保留街坊味的同时，多了一处可以边逛市集边饮早茶的场景。",
+      "sources": [
+        "https://news.dayoo.com/gzrbrmt/202610/15/170614_55013232.htm",
+        "https://static.nfnews.com/content/202610/16/c12906257.html",
+        "https://huacheng.gz-cmc.com/pages/2025/08/04/SF142126515dad2b155b234084a828d5.html"
+      ]
+    },
+    {
+      "slug": "tongfulu-nanhuaxi",
+      "name": "同福路—南华西",
+      "district": "海珠区",
+      "metro": "市二宫站（2号线）、同福西站（8号线）",
+      "lat": 23.1092,
+      "lng": 113.2644,
+      "price_level": 1,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "intro": "同福路一带保留成片骑楼与老社区，是海珠区最有老广生活气的美食老街。骑楼下的小食店、炖品店和糖水铺陪伴街坊多年，巷子里还有专卖油角、煎堆、蛋散、酥角、笑口枣等传统年节小吃的老铺，适合早起吃肠粉或在傍晚寻一份家常味道。",
+      "sources": [
+        "https://www.gzyouthnews.com/view/12091"
+      ]
+    },
+    {
+      "slug": "jiangnanxi-baoyelu",
+      "name": "江南西—宝业路",
+      "district": "海珠区",
+      "metro": "江南西站（2号线）、沙园站（8号线/广佛线）",
+      "lat": 23.1,
+      "lng": 113.2686,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "hunan",
+        "sichuan",
+        "japanese",
+        "korean",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date",
+        "night"
+      ],
+      "intro": "江南西是海珠区的年轻商圈，融购物、咖啡、馆子与夜宵于一体；相邻的宝业路曾以近百家大排档被称为“宵夜第一街”，如今改造升级为宝悦坊，继续保留老广宵夜基因。这里粤菜、湘菜、川菜、日韩料理与甜品小吃选择多，适合朋友聚餐、逛街后小酌或深夜觅食。",
+      "sources": [
+        "https://huacheng.gz-cmc.com/pages/2026/12/08/a796e57a1dac49ccb9e05f3e188fd6bb.html"
+      ]
+    },
+    {
+      "slug": "fangcun",
+      "name": "芳村",
+      "district": "荔湾区",
+      "metro": "芳村站（1号线）、花地湾站（1号线）",
+      "lat": 23.1013,
+      "lng": 113.2306,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date"
+      ],
+      "intro": "芳村位于白鹅潭畔，是荔湾老城的另一面。近年老茶楼与怀旧粤菜再度走红，惠如楼等百年字号带来传统点心与功夫菜，白鹅潭、沙面一带的滨水更新也让老芳村多了新去处。这里节奏比市中心慢，适合一家人饮早茶、吃粤菜，顺路逛逛茶叶市场与江边。",
+      "sources": [
+        "https://news.qq.com/rain/a/20261005A03FIK00"
+      ]
+    },
+    {
+      "slug": "shiqiao",
+      "name": "市桥",
+      "district": "番禺区",
+      "metro": "市桥站（3号线）",
+      "lat": 22.952,
+      "lng": 113.3563,
+      "price_level": 1,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "night"
+      ],
+      "intro": "市桥是番禺老城中心，市桥河两岸保留着老字号茶楼、街坊食店与市井小吃，西坊大院等文创空间又带来咖啡、新派餐饮和夜经济地标。这里从早茶、烧腊到宵夜一应俱全，既有番禺人从小吃到大的老味道，也有年轻店铺的创意，周末适合花半天慢慢逛吃。",
+      "sources": [
+        "https://static.nfnews.com/content/202510/31/c11868794.html"
+      ]
+    },
+    {
+      "slug": "daxuecheng",
+      "name": "广州大学城",
+      "district": "番禺区",
+      "metro": "大学城北站（4号线）、大学城南站（4号线）",
+      "lat": 23.0534,
+      "lng": 113.3883,
+      "price_level": 1,
+      "groups": [
+        "cantonese",
+        "chaoshan",
+        "hunan",
+        "sichuan",
+        "northern",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "night"
+      ],
+      "intro": "广州大学城汇聚多所高校，是小谷围岛上最有学生气的美食地带。贝岗等校园商业街区里，煲仔饭、潮汕牛肉丸、重庆小面、螺蛳粉、萝卜牛杂、鸡蛋仔和烤冷面等平价小吃密集，人均十几元就能吃饱。傍晚放学后最热闹，适合学生党结伴觅食或夜宵。",
+      "sources": [
+        "https://static.nfnews.com/content/202509/13/c11721420.html"
+      ]
+    },
+    {
+      "slug": "taojin-huaishidong",
+      "name": "淘金—环市东",
+      "district": "越秀区",
+      "metro": "淘金站（5号线）、小北站（5号线）",
+      "lat": 23.1391,
+      "lng": 113.2811,
+      "price_level": 2,
+      "groups": [
+        "japanese",
+        "south_asian",
+        "thai_viet",
+        "european",
+        "light",
+        "middle_east"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "date",
+        "business",
+        "night"
+      ],
+      "intro": "环市东路是广州初代CBD，花园酒店一带长期是日资企业与日本领事馆所在，日式居酒屋、寿司店和烧鸟店众多；淘金、小北之间还能找到印度、尼泊尔与越南餐馆。近年淘金路商业体更新、环市东夜市培育，让这条老街既有异国料理的烟火，也有晚间小聚的氛围。",
+      "sources": [
+        "https://huacheng.gz-cmc.com/pages/2024/12/11/SF1305506568a70fd6bfcb4c51ae4d5b.html",
+        "http://mp.weixin.qq.com/s?__biz=MzIzMzM4MTU5NA==&mid=2247489025&idx=1&sn=af21c54678c35c06ccae9c4dae856094"
+      ]
+    },
+    {
+      "slug": "jianshe-liumalu",
+      "name": "建设六马路",
+      "district": "越秀区",
+      "metro": "淘金站（5号线）、小北站（5号线）",
+      "lat": 23.1362,
+      "lng": 113.2798,
+      "price_level": 3,
+      "groups": [
+        "european",
+        "american",
+        "middle_east",
+        "thai_viet",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "date",
+        "business",
+        "night"
+      ],
+      "intro": "建设六马路北起环市东路、南至东风东路，是广州最有国际气息的街区之一。这里既有本地小食与老牌粤菜，也聚集拉丁美洲、土耳其、越南等风味餐厅、巴西烤肉与独立咖啡店，跨国族裔的餐饮景观与老街日常交织。适合朋友晚餐、约会或夜间小酌，体验广州的多元味觉。",
+      "sources": [
+        "https://ep.ycwb.com/epaper/xkb/resfile/2022-09-22/A16/xkb20220922A16.pdf",
+        "https://scholars.whu.edu.cn/zh/publications/%E6%97%8F%E8%A3%94-%E6%96%87%E5%8C%96%E7%BB%8F%E6%B5%8E%E5%92%8C%E5%9C%B0%E6%96%B9%E5%8D%8F%E5%95%86%E5%B9%BF%E5%B7%9E%E5%BB%BA%E8%AE%BE%E5%85%AD%E9%A9%AC%E8%B7%AF%E7%9A%84%E8%B7%A8%E5%9B%BD%E9%A5%AE%E9%A3%9F%E6%B6%88%E8%B4%B9%E6%99%AF%E8%A7%82%E7%A0%94%E7%A9%B6/"
+      ]
+    },
+    {
+      "slug": "xiaobei-baohan",
+      "name": "小北—宝汉直街",
+      "district": "越秀区",
+      "metro": "小北站（5号线）",
+      "lat": 23.145,
+      "lng": 113.2693,
+      "price_level": 2,
+      "groups": [
+        "middle_east",
+        "african",
+        "south_asian",
+        "northern",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "night"
+      ],
+      "intro": "小北—宝汉直街是广州有名的国际社区与“新疆一条街”，也是宝汉直街特色美食街所在。街上有新疆烤馕、烤包子、手抓饭、烤羊肉串等西北风味，也有主打巴基斯坦、印度与非洲菜的餐厅和土耳其、也门风味，多语招牌林立，适合想一次尝遍中亚、南亚与非洲味道的食客。",
+      "sources": [
+        "https://static.nfnews.com/content/202501/09/c10418285.html",
+        "https://www.sohu.com/a/26705364_115417"
+      ]
+    },
+    {
+      "slug": "sanyuanli",
+      "name": "三元里",
+      "district": "白云区",
+      "metro": "三元里站（2号线）",
+      "lat": 23.1614,
+      "lng": 113.2517,
+      "price_level": 1,
+      "groups": [
+        "african"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "night"
+      ],
+      "intro": "三元里是广州火车站以北的商贸片区，因皮具、服装批发与非洲商人聚集而闻名。周边可见多家非洲餐厅与小吃店，主打西非、东非的炖菜、黑豆米饭、油炸香蕉等家常风味，在澎湃新闻等报道中被称为广州的“非洲菜”据点。想体验广州国际社区的一面，可以从这里的街巷开始。",
+      "sources": [
+        "https://www.thepaper.cn/newsDetail_forward_31783406"
+      ]
+    },
+    {
+      "slug": "yuanjinglu-koreatown",
+      "name": "远景路韩国街",
+      "district": "白云区",
+      "metro": "飞翔公园站（2号线）",
+      "lat": 23.175,
+      "lng": 113.2481,
+      "price_level": 2,
+      "groups": [
+        "korean",
+        "light"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "night"
+      ],
+      "intro": "远景路是白云区棠景街道约800米长的“韩国风情街”，被称为华南第一韩国街。街两侧聚集超过120家韩国特色餐饮店，仅烤肉店就有47家，中韩双语招牌、烤肉、炸鸡、汤饭与韩式超市一应俱全，夜晚尤其热闹。适合朋友聚餐、约会或想尝地道韩餐时专程前往。",
+      "sources": [
+        "https://news.qq.com/rain/a/20260114A03URJ00",
+        "https://www.sohu.com/a/975997977_161795"
+      ]
+    },
+    {
+      "slug": "tianhelu-tiyuxi",
+      "name": "天河路—体育西商圈",
+      "district": "天河区",
+      "metro": "体育西路站（1/3号线）、体育中心站（1号线）",
+      "lat": 23.1338,
+      "lng": 113.3161,
+      "price_level": 3,
+      "groups": [
+        "cantonese",
+        "japanese",
+        "korean",
+        "thai_viet",
+        "european",
+        "american",
+        "light",
+        "hakka",
+        "sichuan",
+        "hunan",
+        "northern"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date",
+        "business",
+        "night"
+      ],
+      "intro": "天河路商圈是全国首个营业额破万亿元的商圈，正佳广场、天环、天河城与体育西一带商场连片，米其林与黑珍珠餐厅云集。这里既能喝早茶、吃粤菜，也有密集的日料、韩餐、东南亚菜和欧美餐厅，选择从平价小馆到高端酒楼都有，是广州最集中、最方便的都市觅食地之一。",
+      "sources": [
+        "https://huacheng.gz-cmc.com/pages/2026/11/11/7473fbaf846145d49dd8079a67715b48.html"
+      ]
+    },
+    {
+      "slug": "zhujiangxincheng",
+      "name": "珠江新城东南核心区",
+      "district": "天河区",
+      "metro": "珠江新城站（3/5号线）、猎德站（5号线）",
+      "lat": 23.122,
+      "lng": 113.3158,
+      "price_level": 4,
+      "groups": [
+        "cantonese",
+        "japanese",
+        "korean",
+        "thai_viet",
+        "southeast_asian",
+        "south_asian",
+        "middle_east",
+        "european",
+        "american",
+        "light",
+        "yunnan"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "business",
+        "night"
+      ],
+      "intro": "珠江新城东南核心区是广州首批中西特色美食集聚区，范围东至马场路、西至冼村路、北至金穗路、南至珠江，面积约2.24平方公里。这里外国使领馆汇集，国际菜系与高端餐饮集中，日料、韩餐、东南亚、印度、中东与欧美风味不缺，适合商务宴请、约会和夜晚小聚。",
+      "sources": [
+        "https://www.gz.gov.cn/xw/zwlb/bmdt/sswj16/content/mpost_9665922.html",
+        "https://static.nfnews.com/content/202610/16/c12906257.html"
+      ]
+    },
+    {
+      "slug": "guangzhouta-pati",
+      "name": "广州塔—琶醍",
+      "district": "海珠区",
+      "metro": "广州塔站（3号线/APM线）、琶醍站（海珠有轨电车）",
+      "lat": 23.1094,
+      "lng": 113.3255,
+      "price_level": 3,
+      "groups": [
+        "cantonese",
+        "european",
+        "american",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date",
+        "business",
+        "night"
+      ],
+      "intro": "广州塔—琶醍美食集聚区沿珠江南岸展开，涵盖广州塔与珠江琶醍两大夜间消费地标。这里主打国际、现代与年轻气质，既有塔下景观餐厅与高端料理，也有琶醍啤酒文化创意区的酒吧、餐吧与江景露台，夜晚灯火和江景相伴，适合约会、朋友聚会或商务小酌。",
+      "sources": [
+        "https://www.gz.gov.cn/xw/zwlb/bmdt/sswj16/content/mpost_9665922.html"
+      ]
+    },
+    {
+      "slug": "shamian",
+      "name": "沙面",
+      "district": "荔湾区",
+      "metro": "黄沙站（1/6号线）",
+      "lat": 23.1095,
+      "lng": 113.2393,
+      "price_level": 3,
+      "groups": [
+        "european",
+        "american",
+        "light",
+        "cantonese"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date"
+      ],
+      "intro": "沙面是珠江边的欧陆风情历史街区，岛上保留大量近代洋楼与林荫道。这里的餐饮以格调西餐和异国料理见长，沙面北街的火车头法国西餐厅等老店以法式料理与火车主题环境闻名。适合在逛完骑楼和老建筑后坐下来吃一顿西餐、下午茶，或在江边散步。",
+      "sources": [
+        "https://huacheng.gz-cmc.com/pages/2026/06/09/0677b0bfa94c4bc99ae9a98ac4ecfaeb.html"
+      ]
+    },
+    {
+      "slug": "wanbo",
+      "name": "番禺万博商圈",
+      "district": "番禺区",
+      "metro": "南村万博站（7/18号线）",
+      "lat": 23.0065,
+      "lng": 113.339,
+      "price_level": 3,
+      "groups": [
+        "cantonese",
+        "japanese",
+        "korean",
+        "thai_viet",
+        "south_asian",
+        "middle_east",
+        "european",
+        "american",
+        "light",
+        "chaoshan"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "business",
+        "night"
+      ],
+      "intro": "番禺万博（长隆万博商务区）是广州南部的美食新中心，万博中心、天河城等商业体与长隆景区相邻。2026年广州国际美食节在此举行，岭南粤菜、番禺本地品牌与日韩、东南亚、印度、中东、欧美等国际风味汇聚。商场餐饮密度高、选择多元，适合家庭聚餐、朋友逛街或看完演唱会后就近吃饭。",
+      "sources": [
+        "https://huacheng.gz-cmc.com/pages/2026/12/16/5e593ea708984ace816378808e61c33e.html",
+        "https://static.nfnews.com/content/202612/16/c13089581.html",
+        "https://news.dayoo.com/gzrbrmt/202610/15/170614_55013232.htm"
+      ]
+    },
+    {
+      "slug": "conghua-wenquan",
+      "name": "从化温泉美食街",
+      "district": "从化区",
+      "metro": "从化客运站（14号线）转公交",
+      "lat": 23.6446,
+      "lng": 113.6479,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date"
+      ],
+      "intro": "从化温泉美食街位于从化温泉旅游度假区一带，是“食在广州寻味地图”收录的23条美食街区之一。这里把从化山野食材与粤式做法结合，泥焗鸡、流溪鱼、吕田焖肉等乡土菜绕不开，配合温泉酒店与乡村咖啡、果园、民宿，适合周末两天一晚的度假式觅食。",
+      "sources": [
+        "https://news.ycwb.com/ikimvjktio/content_54329071.htm",
+        "https://news.dayoo.com/gzrbrmt/202610/15/170614_55013232.htm"
+      ]
+    },
+    {
+      "slug": "zengcheng-1978",
+      "name": "增城1978文化创意园",
+      "district": "增城区",
+      "metro": "增城广场站（13号线）转公交",
+      "lat": 23.2891,
+      "lng": 113.8374,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "night"
+      ],
+      "intro": "增城1978文化创意园由原增城糖纸厂改造而成，红砖烟囱、工业厂房与电影元素构成独特场景。园区内既有正果云吞、朱村鸡饭、派潭盖仔粉、荔枝木烧鸡等增城本地风味，也有咖啡店、酒吧与创意餐饮，夜晚灯光和江景很适合拍照。适合朋友聚餐、家庭出游或周末微度假。",
+      "sources": [
+        "https://news.qq.com/rain/a/20260519A0947D00",
+        "https://news.dayoo.com/gzrbrmt/202610/15/170614_55013232.htm"
+      ]
+    },
+    {
+      "slug": "linhexi-tianhebei",
+      "name": "林和西—天河北",
+      "district": "天河区",
+      "metro": "林和西站（3号线/APM线）",
+      "lat": 23.1431,
+      "lng": 113.3175,
+      "price_level": 3,
+      "groups": [
+        "japanese",
+        "light",
+        "european"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "date",
+        "business",
+        "night"
+      ],
+      "intro": "林和西、天河北一带是广州日料最密集的区域之一，寿司、烧鸟、居酒屋、拉面与怀石料理选择丰富。随着日资企业从环市东迁至天河北及周边，这里逐渐形成日式餐饮氛围，中信广场、林和西站周边还有不少商务餐厅与咖啡馆，适合下班小酌、朋友聚会或商务用餐。",
+      "sources": [
+        "http://mp.weixin.qq.com/s?__biz=Mzg2MjI1NDU5NQ==&mid=2247623319&idx=1&sn=e2027a51835a5de02777bbba2748376a"
+      ]
+    },
+    {
+      "slug": "changshoulu-duobaolu",
+      "name": "长寿路—多宝路",
+      "district": "荔湾区",
+      "metro": "长寿路站（1号线）",
+      "lat": 23.119,
+      "lng": 113.232,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date"
+      ],
+      "intro": "长寿路到多宝路、宝源路是西关老城散步与觅食的经典路线。骑楼、西关大屋与老字号小吃店交错，多宝路一带的传统面店、糖水与鸡煲深受街坊欢迎；近年来老宅里的独立咖啡店和夜间的酒吧让小街多了年轻气息，适合边走边吃、从早茶一路逛到夜晚。",
+      "sources": [
+        "https://ep.ycwb.com/epaper/ycwb/html/2023-06/08/content_19_578682.htm",
+        "https://ycp.ycwb.com/ycpFront/activity/201707241822002051.html"
+      ]
+    },
+    {
+      "slug": "pantang-liwanhu",
+      "name": "泮塘—荔枝湾",
+      "district": "荔湾区",
+      "metro": "中山八站（5号线）",
+      "lat": 23.1268,
+      "lng": 113.2291,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date"
+      ],
+      "intro": "泮塘五约紧邻荔湾湖公园，是保留西关水乡肌理的老村落，也是广州近年热门的城市漫步去处。泮塘五秀（马蹄、莲藕、菱角等）与濑粉、马蹄糕等西关小吃是这里的味觉记忆，老屋中又开出湖景咖啡店、文创小店和手作铺。适合逛湖、拍照、吃小吃，感受慢节奏的广州。",
+      "sources": [
+        "http://mp.weixin.qq.com/s?__biz=MzYzODExNDE2NA==&mid=2247483770&idx=1&sn=beee7fec24f8b70cb32166283a14a2e5"
+      ]
+    },
+    {
+      "slug": "tangxia-chebei",
+      "name": "棠下—车陂（天河东部）",
+      "district": "天河区",
+      "metro": "科韵路站（5号线）、车陂站（4号线）、棠东站（21号线）",
+      "lat": 23.125,
+      "lng": 113.378,
+      "price_level": 2,
+      "groups": [
+        "cantonese",
+        "chaoshan",
+        "hunan",
+        "light"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "business"
+      ],
+      "intro": "天河东部的生活半径：棠下、科韵路软件园和车陂一带，工作日午晚市以街坊饭堂、潮汕卤鹅、牛肉火锅和快餐为主，适合附近上班族和居民解决一顿。",
+      "sources": [
+        "https://map.qq.com/m/detail/poi/poid=13866003734712303492#1",
+        "https://map.qq.com/m/detail/poi/poid=4754718028864538031#1",
+        "https://www.xiaohongshu.com/discovery/item/69d477e500000000230044b3#1"
+      ]
+    },
+    {
+      "slug": "panyu-jinshan",
+      "name": "番禺金山谷",
+      "district": "番禺区",
+      "metro": "市桥站（3号线）转公交或打车",
+      "lat": 22.951,
+      "lng": 113.395,
+      "price_level": 2,
+      "groups": [
+        "south_asian",
+        "light",
+        "cantonese"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date"
+      ],
+      "intro": "番禺东环街的社区商业街区，附近有印度餐厅和社区餐饮，适合在番禺一带生活或顺路觅食的人。",
+      "sources": [
+        "https://www.xiaohongshu.com/discovery/item/68299ed0000000002100331c#1"
+      ]
+    },
+    {
+      "slug": "yanjiang-haizhu",
+      "name": "沿江路—海珠广场",
+      "district": "越秀区",
+      "metro": "海珠广场站（2/6号线）",
+      "lat": 23.1156,
+      "lng": 113.263,
+      "price_level": 3,
+      "groups": [
+        "cantonese",
+        "european",
+        "american",
+        "light"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "night"
+      ],
+      "intro": "珠江边的老城沿江带，从海珠广场到沿江中路，老街、江景与西餐酒吧混在一起，晚上散步吃饭都合适。",
+      "sources": [
+        "https://baike.baidu.com/item/1920%20Restaurant%20and%20Bar%EF%BC%88%E6%B2%BF%E6%B1%9F%E4%B8%AD%E5%BA%97%EF%BC%89"
+      ]
+    }
+  ],
+  "venues": [
+    {
+      "slug": "v01",
+      "name": "广州酒家",
+      "full_name": "广州酒家（文昌总店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 早茶",
+      "area_slug": "daxiguan-yongqingfang",
+      "district": "荔湾区",
+      "address": "荔湾区文昌南路2号（近上下九步行街）",
+      "metro": "1号线长寿路站",
+      "price_min": 90,
+      "price_max": 150,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "广州文昌鸡",
+        "虾饺"
+      ],
+      "source_url": "https://www.stheadline.com/zh-hans/travel/3649487/%E5%B9%BF%E5%B7%9E%E9%A5%AE%E8%8C%B6%E5%A5%BD%E5%8E%BB%E5%A4%842026%E5%B9%BF%E5%B7%9E%EF%BC%98%E5%A4%A7%E8%80%81%E5%AD%97%E5%8F%B7%E8%8C%B6%E6%A5%BC%E6%94%BB%E7%95%A5-%E5%B9%BF%E5%B7%9E%E9%85%92%E5%AE%B62%E4%BA%BF%E8%B1%AA%E8%A3%85%E9%99%B6%E9%99%B6%E5%B1%85%E5%A4%A7%E8%99%BE%E9%A5%BA-%E5%B9%BF%E5%B7%9E%E7%B2%A4%E8%8F%9C%E7%BE%8E%E9%A3%9F%E6%8E%A8%E4%BB%8B",
+      "confidence": "high",
+      "note": "星岛头条2026广州老字号茶楼攻略：地址、人均¥113、营业08:00-14:30/17:00-21:30。price区间据人均估算；虾饺为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v02",
+      "name": "陶陶居",
+      "full_name": "陶陶居（第十甫路总店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 早茶",
+      "area_slug": "daxiguan-yongqingfang",
+      "district": "荔湾区",
+      "address": "荔湾区第十甫路20号一楼（近大同路）",
+      "metro": "1号线长寿路站",
+      "price_min": 70,
+      "price_max": 120,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "陶陶居大虾饺"
+      ],
+      "source_url": "https://tw.trip.com/moments/detail/guangzhou-152-133622043/#1",
+      "confidence": "high",
+      "note": "Trip.com 2025-07 游记：第十甫路20号一楼、08:00-21:00、人均约¥90。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v03",
+      "name": "炳胜品味",
+      "full_name": "炳胜品味（珠江新城旗舰店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 烧味",
+      "area_slug": "zhujiangxincheng",
+      "district": "天河区",
+      "address": "天河区珠江新城冼村路2号1-4楼",
+      "metro": null,
+      "price_min": 100,
+      "price_max": 170,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "脆皮叉烧",
+        "豉油皇鹅肠"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=17958261080524492450#1",
+      "confidence": "high",
+      "note": "腾讯地图：人均127元、11:00-15:00/17:00-22:00、冼村路2号1-4楼。price区间据人均估算；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v04",
+      "name": "点都德",
+      "full_name": "点都德（北京路贰店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 茶点",
+      "area_slug": "beijinglu-huifu",
+      "district": "越秀区",
+      "address": "越秀区北京路352、354号",
+      "metro": null,
+      "price_min": 60,
+      "price_max": 100,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "金沙红米肠",
+        "虾饺皇"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/11805725-dianping170070742.html#1",
+      "confidence": "high",
+      "note": "携程：北京路352、354号，人均约¥69（另注人均80元）。price区间据人均估算；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v05",
+      "name": "惠食佳",
+      "full_name": "惠食佳（滨江店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 啫啫煲",
+      "area_slug": "tongfulu-nanhuaxi",
+      "district": "海珠区",
+      "address": "海珠区滨江西路172号（近宝岗大道）",
+      "metro": null,
+      "price_min": 150,
+      "price_max": 240,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "啫啫煲",
+        "椒盐濑尿虾"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%83%A0%E9%A3%9F%E4%BD%B3%EF%BC%88%E6%BB%A8%E6%B1%9F%E5%BA%97%EF%BC%89/14276344",
+      "confidence": "high",
+      "note": "百度百科：滨江西路172号，人均182。price区间据人均估算；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v06",
+      "name": "银记肠粉店",
+      "full_name": "银记肠粉店（文昌老店）",
+      "group_key": "cantonese",
+      "cuisine_label": "广式肠粉",
+      "area_slug": "daxiguan-yongqingfang",
+      "district": "荔湾区",
+      "address": "荔湾区文昌北路345号",
+      "metro": "1号线长寿路站",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "breakfast",
+        "lunch"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "布拉肠粉",
+        "鲜虾肠粉"
+      ],
+      "source_url": "http://mp.weixin.qq.com/s?__biz=MzIxOTI3OTU5MA==&mid=2247491420&idx=1&sn=2b78a88fb99e640c15016acfd05994ee#1",
+      "confidence": "high",
+      "note": "银记肠粉官方公众号门店表：文昌老店=文昌北路345号。人均未核实故price为null；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v07",
+      "name": "陈添记",
+      "full_name": "陈添记",
+      "group_key": "cantonese",
+      "cuisine_label": "广式小吃",
+      "area_slug": "daxiguan-yongqingfang",
+      "district": "荔湾区",
+      "address": "荔湾区宝华路十五甫三巷2-2号（宝华路六福珠宝对面）",
+      "metro": "1号线长寿路站",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends"
+      ],
+      "must_try": [
+        "祖传爽鱼皮",
+        "豉油王蒸猪肠粉",
+        "传统艇仔粥"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E9%99%88%E6%B7%BB%E8%AE%B0/8423401",
+      "confidence": "high",
+      "note": "百度百科：宝华路十五甫三巷2-2号，1979年创办。人均未核实故price为null；三款招牌见来源。",
+      "is_active": true
+    },
+    {
+      "slug": "v08",
+      "name": "达扬原味炖品",
+      "full_name": "达扬原味炖品（文明路）",
+      "group_key": "cantonese",
+      "cuisine_label": "广式炖品",
+      "area_slug": "beijinglu-huifu",
+      "district": "越秀区",
+      "address": "越秀区文明路160号之一",
+      "metro": "1号线农讲所站",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "原味椰子炖竹丝鸡"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E8%BE%BE%E6%89%AC%E5%8E%9F%E5%91%B3%E7%82%96%E5%93%81%EF%BC%88%E6%96%87%E6%98%8E%E8%B7%AF%EF%BC%89/61917127",
+      "confidence": "high",
+      "note": "百度百科：文明路160号之一，1984年成立。人均未核实故price为null；椰子炖竹丝鸡为招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v09",
+      "name": "吴财记",
+      "full_name": "吴财记",
+      "group_key": "cantonese",
+      "cuisine_label": "广式云吞面",
+      "area_slug": "daxiguan-yongqingfang",
+      "district": "荔湾区",
+      "address": "荔湾区大同路和隆里20号",
+      "metro": "6号线文化公园站",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "云吞面",
+        "炸云吞"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E5%90%B4%E8%B4%A2%E8%AE%B0/14275949",
+      "confidence": "high",
+      "note": "百度百科：大同路和隆里20号，1953年创立。人均未核实故price为null；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v10",
+      "name": "玉堂春暖餐厅",
+      "full_name": "玉堂春暖餐厅（白天鹅宾馆）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 早茶",
+      "area_slug": "shamian",
+      "district": "荔湾区",
+      "address": "荔湾区沙面南街1号白天鹅宾馆3楼",
+      "metro": "1号线黄沙站",
+      "price_min": 300,
+      "price_max": 500,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "family",
+        "business",
+        "date"
+      ],
+      "must_try": [
+        "白切葵花鸡",
+        "虾饺",
+        "叉烧酥"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E7%8E%89%E5%A0%82%E6%98%A5%E6%9A%96%E9%A4%90%E5%8E%85/58311573",
+      "confidence": "high",
+      "note": "百度百科：白天鹅宾馆3楼，米其林一星，人均约388元，早茶+正餐。price区间据人均估算；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v11",
+      "name": "大鸽饭",
+      "full_name": "大鸽饭（棠下店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 鸽料理",
+      "area_slug": "tangxia-chebei",
+      "district": "天河区",
+      "address": "天河区棠下二社涌边路一横巷69号天辉大厦一楼",
+      "metro": null,
+      "price_min": 90,
+      "price_max": 140,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "红烧鸽",
+        "大鸽饭",
+        "黑松露大鸽饭"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=13866003734712303492#1",
+      "confidence": "high",
+      "note": "腾讯地图：人均108元、11:00-14:30/17:00-21:30，推荐菜含大鸽饭/红烧鸽/黑松露大鸽饭。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v12",
+      "name": "八合里潮汕鲜牛肉火锅",
+      "full_name": "八合里潮汕鲜牛肉火锅（广州诺德店）",
+      "group_key": "chaoshan",
+      "cuisine_label": "潮汕牛肉火锅",
+      "area_slug": "wanbo",
+      "district": "番禺区",
+      "address": "番禺区南村镇万博四路65号诺德天街三楼305-306号",
+      "metro": null,
+      "price_min": 65,
+      "price_max": 105,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "吊龙",
+        "匙仁",
+        "牛肉丸"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/20685385-dianping.html#1",
+      "confidence": "high",
+      "note": "携程：诺德天街三楼305-306号，人均¥79。price区间据人均估算；must_try为潮汕牛肉火锅常见部位。",
+      "is_active": true
+    },
+    {
+      "slug": "v13",
+      "name": "陈记顺和牛肉火锅馆",
+      "full_name": "陈记顺和牛肉火锅馆",
+      "group_key": "chaoshan",
+      "cuisine_label": "潮汕牛肉火锅",
+      "area_slug": "tangxia-chebei",
+      "district": "天河区",
+      "address": "天河区中山大道中447号102",
+      "metro": null,
+      "price_min": 65,
+      "price_max": 100,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "吊龙",
+        "匙柄",
+        "牛筋丸"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=4754718028864538031#1",
+      "confidence": "high",
+      "note": "腾讯地图：中山大道中447号102，人均77元、11:00-24:00。price区间据人均估算；must_try为常见部位。",
+      "is_active": true
+    },
+    {
+      "slug": "v14",
+      "name": "物只卤鹅",
+      "full_name": "物只卤鹅（天河软件园店）",
+      "group_key": "chaoshan",
+      "cuisine_label": "潮汕卤鹅",
+      "area_slug": "tangxia-chebei",
+      "district": "天河区",
+      "address": "天河区棠石路16号B003号铺",
+      "metro": null,
+      "price_min": 25,
+      "price_max": 45,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends"
+      ],
+      "must_try": [
+        "潮汕卤鹅",
+        "香卤牛肉饭"
+      ],
+      "source_url": "https://www.xiaohongshu.com/discovery/item/69d477e500000000230044b3#1",
+      "confidence": "medium",
+      "note": "小红书探店：天河软件园店地址=棠石路16号B003号铺，标题称人均约30元、潮汕卤鹅/香卤牛肉饭。单篇UGC来源，建议复核。",
+      "is_active": true
+    },
+    {
+      "slug": "v15",
+      "name": "客语客家菜",
+      "full_name": "客语客家菜（维多利店）",
+      "group_key": "hakka",
+      "cuisine_label": "客家菜",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区体育西路101号VT101维多利广场F5",
+      "metro": "1/3号线体育西路站",
+      "price_min": 60,
+      "price_max": 95,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "盐焗鸡",
+        "土猪肉汤"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=2264945767321771585#1",
+      "confidence": "high",
+      "note": "腾讯地图：人均73元，维多利广场F5，推荐菜盐焗鸡、土猪肉汤。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v16",
+      "name": "太二酸菜鱼",
+      "full_name": "太二酸菜鱼（正佳广场店）",
+      "group_key": "sichuan",
+      "cuisine_label": "川菜 · 酸菜鱼",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区天河路228号正佳广场东街3楼3A020F铺（东南门东街广州友谊商城旁）",
+      "metro": "1/3号线体育西路站",
+      "price_min": 65,
+      "price_max": 105,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "老坛子酸菜鱼"
+      ],
+      "source_url": "https://you.ctrip.com/food/152/134448735.html#1",
+      "confidence": "high",
+      "note": "携程：正佳广场东街3楼3A020F铺，人均¥79、菜系川菜。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v17",
+      "name": "大龙燚·旷野鲜火锅",
+      "full_name": "大龙燚·旷野鲜火锅（广州首店）",
+      "group_key": "sichuan",
+      "cuisine_label": "川味火锅",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区体育东路39号-45号潮流站2楼1号（正佳广场东南门对面）",
+      "metro": "1/3号线体育西路站",
+      "price_min": 100,
+      "price_max": 160,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "night"
+      ],
+      "must_try": [
+        "藤椒牛舌",
+        "紫苏牛肉",
+        "沙姜黄牛肉",
+        "九秒牛肉"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=1836370868414456796#1",
+      "confidence": "high",
+      "note": "腾讯地图：体育东路39-45号潮流站2楼1号，人均124元、11:00-02:00，推荐菜见来源。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v18",
+      "name": "费大厨辣椒炒肉",
+      "full_name": "费大厨辣椒炒肉（正佳广场店）",
+      "group_key": "hunan",
+      "cuisine_label": "湘菜",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区天河路228号正佳广场F3",
+      "metro": "1/3号线体育西路站",
+      "price_min": 65,
+      "price_max": 100,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "辣椒炒肉"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=5695029591662746603#1",
+      "confidence": "high",
+      "note": "腾讯地图：正佳广场F3，人均77元，11:00-21:00/周末至21:30，招牌辣椒炒肉。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v19",
+      "name": "云海肴云南菜",
+      "full_name": "云海肴云南菜（高德置地店）",
+      "group_key": "yunnan",
+      "cuisine_label": "云南菜",
+      "area_slug": "zhujiangxincheng",
+      "district": "天河区",
+      "address": "天河区花城大道85、87号高德置地广场·春四层401",
+      "metro": "APM线花城大道站",
+      "price_min": 75,
+      "price_max": 120,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "汽锅鸡",
+        "黑三剁洋芋焖饭"
+      ],
+      "source_url": "https://gs.ctrip.com/html5/you/foods/fooddetail/152/21426311.html",
+      "confidence": "high",
+      "note": "携程美食林：高德置地春广场4楼401，距APM花城大道站约465m，人均¥91。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v20",
+      "name": "西贝莜面村",
+      "full_name": "西贝莜面村（正佳店）",
+      "group_key": "northern",
+      "cuisine_label": "西北菜",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区天河路228号正佳广场6层",
+      "metro": "1/3号线体育西路站",
+      "price_min": 60,
+      "price_max": 95,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "莜面",
+        "羊蝎子锅",
+        "自制酸奶"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E8%A5%BF%E8%B4%9D%E8%8E%9C%E9%9D%A2%E6%9D%91%EF%BC%88%E6%AD%A3%E4%BD%B3%E5%BA%97%EF%BC%89/14293951",
+      "confidence": "high",
+      "note": "百度百科：正佳广场6层，人均约71元，特色含自制酸奶、羊蝎子锅。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v21",
+      "name": "南信牛奶甜品专家",
+      "full_name": "南信牛奶甜品专家",
+      "group_key": "light",
+      "cuisine_label": "广式甜品",
+      "area_slug": "daxiguan-yongqingfang",
+      "district": "荔湾区",
+      "address": "荔湾区第十甫路47号（近宝华路）",
+      "metro": "1号线长寿路站",
+      "price_min": 15,
+      "price_max": 30,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date"
+      ],
+      "must_try": [
+        "双皮奶",
+        "姜撞奶"
+      ],
+      "source_url": "https://wapbaike.baidu.com/item/%E5%8D%97%E4%BF%A1%E7%89%9B%E5%A5%B6%E7%94%9C%E5%93%81%E4%B8%93%E5%AE%B6/14277683",
+      "confidence": "high",
+      "note": "百度百科：第十甫路47号，人均19元，09:30-23:00。price区间据人均估算；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v22",
+      "name": "顺记冰室",
+      "full_name": "顺记冰室（宝华路店）",
+      "group_key": "light",
+      "cuisine_label": "广式冰室 · 雪糕",
+      "area_slug": "daxiguan-yongqingfang",
+      "district": "荔湾区",
+      "address": "荔湾区宝华路85号（近宝华面店）",
+      "metro": "1号线长寿路站",
+      "price_min": 20,
+      "price_max": 35,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family",
+        "date"
+      ],
+      "must_try": [
+        "椰子雪糕",
+        "榴莲雪糕",
+        "红豆冰"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=957097643409587354#1",
+      "confidence": "high",
+      "note": "腾讯地图：宝华路85号，人均27元、10:00-23:00，推荐菜椰子雪糕/榴莲雪糕/红豆冰。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v23",
+      "name": "肥豚肉骨茶",
+      "full_name": "肥豚肉骨茶（北京路总店）",
+      "group_key": "southeast_asian",
+      "cuisine_label": "新加坡/马来西亚 · 肉骨茶",
+      "area_slug": "beijinglu-huifu",
+      "district": "越秀区",
+      "address": "越秀区文明路36-48号精彩大厦1楼7-8号铺和12-20号铺",
+      "metro": null,
+      "price_min": 70,
+      "price_max": 120,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "肉骨茶"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=16129175723336842169#1",
+      "confidence": "high",
+      "note": "腾讯地图：人均88元、文明路36-48号精彩大厦1楼；招牌肉骨茶。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v24",
+      "name": "一风堂",
+      "full_name": "一风堂（天河东店）",
+      "group_key": "japanese",
+      "cuisine_label": "日式豚骨拉面",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区天河东路75号1层107商铺（近太古汇北门、三号线石牌桥地铁站C出口）",
+      "metro": "3号线石牌桥站C口",
+      "price_min": 45,
+      "price_max": 75,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends"
+      ],
+      "must_try": [
+        "豚骨拉面"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E4%B8%80%E9%A3%8E%E5%A0%82%EF%BC%88%E5%A4%A9%E6%B2%B3%E4%B8%9C%E5%BA%97%EF%BC%89/14302313",
+      "confidence": "high",
+      "note": "百度百科：天河东路75号1层107商铺，人均约56元，近石牌桥站C口。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v25",
+      "name": "博多舍楽",
+      "full_name": "博多舍楽（金利来店）",
+      "group_key": "japanese",
+      "cuisine_label": "日式豚骨拉面 · 沾面",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区体育东路138号金利来数码大厦中庭2楼",
+      "metro": null,
+      "price_min": 45,
+      "price_max": 70,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends"
+      ],
+      "must_try": [
+        "鱼介豚骨沾面",
+        "博多屋台拉面",
+        "博多炸鸡块"
+      ],
+      "source_url": "https://www.xiaohongshu.com/discovery/item/6896d133000000002501e48c#1",
+      "confidence": "high",
+      "note": "小红书笔记引用大众点评：博多舍楽（金利来店），曾用名博多屋台一幸舍；体育东路138号金利来数码大厦中庭2楼，¥52/人、11:00-21:00。",
+      "is_active": true
+    },
+    {
+      "slug": "v26",
+      "name": "摩打食堂",
+      "full_name": "摩打食堂（北京路城壹汇店）",
+      "group_key": "japanese",
+      "cuisine_label": "日式料理 · 丼饭",
+      "area_slug": "beijinglu-huifu",
+      "district": "越秀区",
+      "address": "越秀区中山四路395号城壹汇4楼403铺",
+      "metro": null,
+      "price_min": 85,
+      "price_max": 140,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "日式丼饭",
+        "刺身"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=6315308620514173405#1",
+      "confidence": "high",
+      "note": "腾讯地图：中山四路395号城壹汇4楼403铺，人均106元；营业11:00-14:30/17:00-21:30（周末至22:00）。price区间据人均估算；must_try为品类描述。",
+      "is_active": true
+    },
+    {
+      "slug": "v27",
+      "name": "寿司郎",
+      "full_name": "寿司郎（万菱汇店）",
+      "group_key": "japanese",
+      "cuisine_label": "回转寿司",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区天河路232号B101房（万菱汇B1层73-1号铺，石牌桥A出口）",
+      "metro": "3号线石牌桥站A口",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "三文鱼寿司",
+        "焦糖鹅肝寿司"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/133902013-dianping205578059.html#1",
+      "confidence": "high",
+      "note": "携程：万菱汇B1层73-1号铺，石牌桥A出口，日本料理。人均未核实故price为null；must_try为常见寿司单品。",
+      "is_active": true
+    },
+    {
+      "slug": "v28",
+      "name": "稻草屋韩国料理店",
+      "full_name": "稻草屋韩国料理店",
+      "group_key": "korean",
+      "cuisine_label": "韩国料理",
+      "area_slug": "yuanjinglu-koreatown",
+      "district": "白云区",
+      "address": "白云区棠景街棠下南街68号自编B108铺",
+      "metro": null,
+      "price_min": 45,
+      "price_max": 70,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "night"
+      ],
+      "must_try": [
+        "韩国烤肉",
+        "石锅拌饭",
+        "泡菜汤"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E7%A8%BB%E8%8D%89%E5%B1%8B%E9%9F%A9%E5%9B%BD%E6%96%99%E7%90%86%E5%BA%97",
+      "confidence": "high",
+      "note": "百度百科：远景路韩国料理一条街，棠景街棠下南街68号自编B108铺，11:30-24:00，人均约52元。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v29",
+      "name": "姜虎东白丁韩国传统烤肉店",
+      "full_name": "姜虎东白丁韩国传统烤肉店",
+      "group_key": "korean",
+      "cuisine_label": "韩式烤肉",
+      "area_slug": "zhujiangxincheng",
+      "district": "天河区",
+      "address": "天河区兴盛路11号兴盛汇3层2-2号",
+      "metro": null,
+      "price_min": 85,
+      "price_max": 140,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "night"
+      ],
+      "must_try": [
+        "烤五花肉",
+        "回忆盒饭"
+      ],
+      "source_url": "https://poi.mapbar.com/guangzhou/MAPIQETPZMTESPYATPSWC#1",
+      "confidence": "medium",
+      "note": "Mapbar：兴盛路11号兴盛汇3层2-2号，人均106元，信息更新2025-01。价格区间据人均估算；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v30",
+      "name": "广州蕉叶",
+      "full_name": "广州蕉叶（世贸店）",
+      "group_key": "thai_viet",
+      "cuisine_label": "泰国菜",
+      "area_slug": "taojin-huaishidong",
+      "district": "越秀区",
+      "address": "越秀区环市东路371号世界贸易中心大厦南塔6楼（花园酒店对面）",
+      "metro": "5号线淘金站",
+      "price_min": 90,
+      "price_max": 150,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "冬阴功汤",
+        "咖喱蟹"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E5%B9%BF%E5%B7%9E%E8%95%89%E5%8F%B6%E9%A5%AE%E9%A3%9F%E6%9C%8D%E5%8A%A1%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E4%B8%96%E8%B4%B8%E5%BA%97",
+      "confidence": "high",
+      "note": "百度百科：环市东路371号世贸中心南塔6楼；城市惠称其为广州最老泰国餐厅（1995年创办）、人均约114元。",
+      "is_active": true
+    },
+    {
+      "slug": "v31",
+      "name": "尚莲·越南泰国料理",
+      "full_name": "尚莲·越南泰国料理（太古汇店）",
+      "group_key": "thai_viet",
+      "cuisine_label": "泰越料理",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区天河路383号太古汇广场3楼天台03号（近地铁石牌桥站）",
+      "metro": "3号线石牌桥站",
+      "price_min": 130,
+      "price_max": 210,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "冬阴功汤",
+        "越式火车头河粉"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E5%B0%9A%E8%8E%B2%C2%B7%E8%B6%8A%E5%8D%97%E6%B3%B0%E5%9B%BD%E6%96%99%E7%90%86/14347480",
+      "confidence": "high",
+      "note": "百度百科引大众点评（2025-03）：太古汇3楼天台03号，评分4.3、人均¥159，近石牌桥站。城市惠称人均约189。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v32",
+      "name": "越茗苑",
+      "full_name": "越茗苑（建设六马路店）",
+      "group_key": "thai_viet",
+      "cuisine_label": "越南菜",
+      "area_slug": "jianshe-liumalu",
+      "district": "越秀区",
+      "address": "越秀区建设六马路11号1层",
+      "metro": null,
+      "price_min": 50,
+      "price_max": 80,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date"
+      ],
+      "must_try": [
+        "咖喱牛腩",
+        "越南春卷"
+      ],
+      "source_url": "https://www.cnpp100.com/shop/16048.html#1",
+      "confidence": "high",
+      "note": "品牌100网：建设六马路11号1层，电话020-83753600，人均¥59；与大头虾同老板。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v33",
+      "name": "大头虾越式风味餐厅",
+      "full_name": "大头虾越式风味餐厅（惠福东路店）",
+      "group_key": "thai_viet",
+      "cuisine_label": "越南菜",
+      "area_slug": "beijinglu-huifu",
+      "district": "越秀区",
+      "address": "越秀区惠福东路548号",
+      "metro": null,
+      "price_min": 80,
+      "price_max": 130,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date"
+      ],
+      "must_try": [
+        "越式春卷",
+        "咖喱虾",
+        "火车头河粉"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E5%A4%A7%E5%A4%B4%E8%99%BE%E8%B6%8A%E5%BC%8F%E9%A3%8E%E5%91%B3%E9%A4%90%E5%8E%85%E6%83%A0%E7%A6%8F%E4%B8%9C%E8%B7%AF%E5%BA%97/14324379",
+      "confidence": "high",
+      "note": "百度百科：惠福东路548号，人均100元，营业涵盖午餐、晚餐、宵夜。price区间据人均估算；must_try为常见招牌。",
+      "is_active": true
+    },
+    {
+      "slug": "v34",
+      "name": "SUKH MAHAL 苏赫玛哈印度餐厅",
+      "full_name": "SUKH MAHAL 苏赫玛哈印度餐厅",
+      "group_key": "south_asian",
+      "cuisine_label": "印度菜",
+      "area_slug": "xiaobei-baohan",
+      "district": "越秀区",
+      "address": "越秀区麓景路黄田直街1号越洋商贸城B区3楼318号",
+      "metro": "5号线小北站",
+      "price_min": 55,
+      "price_max": 85,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "印度咖喱",
+        "印度烤饼"
+      ],
+      "source_url": "https://www.xiaohongshu.com/discovery/item/68a1959f000000001c037e4b#1",
+      "confidence": "medium",
+      "note": "小红书探店：越洋商贸城B区3楼318号，9:00-23:30，晚市18:30起有自助；另一笔记称人均约65元、5号线小北站步行550米。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v35",
+      "name": "Rangoli印度餐厅",
+      "full_name": "Rangoli印度餐厅（谷里库里商业街店）",
+      "group_key": "south_asian",
+      "cuisine_label": "印度菜",
+      "area_slug": "panyu-jinshan",
+      "district": "番禺区",
+      "address": "番禺区东环街金山谷创意七街10号80栋204铺",
+      "metro": null,
+      "price_min": 65,
+      "price_max": 110,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "咖喱鸡",
+        "印度烤饼"
+      ],
+      "source_url": "https://www.xiaohongshu.com/discovery/item/68299ed0000000002100331c#1",
+      "confidence": "medium",
+      "note": "小红书探店+携程：番禺区东环街金山谷创意七街10号80栋204铺，10:30-22:30，人均约¥81。位置较偏，建议复核营业状态。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v36",
+      "name": "Bab Alyemen 亚曼都尔餐厅",
+      "full_name": "Bab Alyemen 亚曼都尔餐厅（Bab烤肉）",
+      "group_key": "middle_east",
+      "cuisine_label": "也门/中东菜 · 烤肉",
+      "area_slug": "xiaobei-baohan",
+      "district": "越秀区",
+      "address": "越秀区环市中路315号（小北地铁站C口步行约70米）",
+      "metro": "5号线小北站C口",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "中东烤肉"
+      ],
+      "source_url": "http://mp.weixin.qq.com/s?__biz=MzU5NTg1Njg3Ng==&mid=2247487505&idx=1&sn=6b213aaa3082e7ac63716aec53a45cf8#1",
+      "confidence": "medium",
+      "note": "微信公众号探店：店名Bab Alyemen Restaurant 亚曼都尔餐厅（Bab烤肉），环市中路315号、小北站C口约70米、08:00-24:00。人均未核实故price为null。",
+      "is_active": true
+    },
+    {
+      "slug": "v37",
+      "name": "Bosphorus 铂斯西餐厅·土耳其烧烤",
+      "full_name": "Bosphorus 铂斯西餐厅·土耳其烧烤（环市中路店）",
+      "group_key": "middle_east",
+      "cuisine_label": "土耳其菜 · 旋转烤肉",
+      "area_slug": "xiaobei-baohan",
+      "district": "越秀区",
+      "address": "越秀区洪桥街道环市中路304号肇庆大厦1楼9号铺（近小北地铁站）",
+      "metro": "5号线小北站",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date"
+      ],
+      "must_try": [
+        "大气球面包",
+        "Mixed doner 混合旋转烤肉"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/5324796-dianping218432502.html#1",
+      "confidence": "high",
+      "note": "携程：环市中路304号肇庆大厦1楼9号铺，近小北站，10:00-01:00；点评提到大气球面包、Mixed doner。人均未核实故price为null。",
+      "is_active": true
+    },
+    {
+      "slug": "v38",
+      "name": "托普卡皮土耳其烧烤餐厅",
+      "full_name": "托普卡皮土耳其烧烤餐厅",
+      "group_key": "middle_east",
+      "cuisine_label": "土耳其菜 · 烧烤",
+      "area_slug": "taojin-huaishidong",
+      "district": "越秀区",
+      "address": "越秀区环市东路367号白云宾馆（近世贸大厦）",
+      "metro": "5号线淘金站",
+      "price_min": 75,
+      "price_max": 120,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date"
+      ],
+      "must_try": [
+        "土耳其烤肉"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%89%98%E6%99%AE%E5%8D%A1%E7%9A%AE%E5%9C%9F%E8%80%B3%E5%85%B6%E7%83%A7%E7%83%A4%E9%A4%90%E5%8E%85/14275254",
+      "confidence": "high",
+      "note": "百度百科：环市东路367号白云宾馆内，人均90元、10:00-01:00，淘金站约192米。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v39",
+      "name": "Madam Bah 玛迪芭西餐厅",
+      "full_name": "Madam Bah 玛迪芭西餐厅（广园西路店）",
+      "group_key": "african",
+      "cuisine_label": "非洲菜（几内亚/尼日利亚）",
+      "area_slug": "sanyuanli",
+      "district": "越秀区",
+      "address": "越秀区广园西路89号一楼（玖玖天恩商贸城旁）",
+      "metro": "2号线三元里站D口",
+      "price_min": 60,
+      "price_max": 110,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "night"
+      ],
+      "must_try": [
+        "Fufu",
+        "苦叶汤",
+        "红薯叶炖牛肉",
+        "Egusi汤"
+      ],
+      "source_url": "http://mp.weixin.qq.com/s?__biz=MzU5NTg1Njg3Ng==&mid=2247487726&idx=1&sn=be5db4b66bff4d829155bbfb5b3ef3cd#1",
+      "confidence": "high",
+      "note": "微信公众号：广园西路89号一楼（玖玖天恩商贸城旁），距2号线三元里站D口约850米，10:30-01:00；小红书称人均60-75元。部分攻略写白云三元里，地址以越秀区广园西路89号为准。price区间据UGC估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v40",
+      "name": "1920 Restaurant and Bar",
+      "full_name": "1920 Restaurant and Bar（沿江中店）",
+      "group_key": "european",
+      "cuisine_label": "德国菜 · 西餐",
+      "area_slug": "yanjiang-haizhu",
+      "district": "越秀区",
+      "address": "越秀区沿江中路183号（近海珠广场）",
+      "metro": "2/6号线海珠广场站",
+      "price_min": 50,
+      "price_max": 90,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "date",
+        "night"
+      ],
+      "must_try": [
+        "德国咸猪手"
+      ],
+      "source_url": "https://baike.baidu.com/item/1920%20Restaurant%20and%20Bar%EF%BC%88%E6%B2%BF%E6%B1%9F%E4%B8%AD%E5%BA%97%EF%BC%89",
+      "confidence": "high",
+      "note": "百度百科：沿江中路183号，德国风味，人均约60元、11:00-03:30，招牌德国咸猪手。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v41",
+      "name": "Brez'n 宝隆纳德国餐厅",
+      "full_name": "Brez'n 宝隆纳德国餐厅（侨鑫国际）",
+      "group_key": "european",
+      "cuisine_label": "德国菜 · 啤酒",
+      "area_slug": "zhujiangxincheng",
+      "district": "天河区",
+      "address": "天河区金穗路62号侨鑫国际商业楼首层09单元",
+      "metro": null,
+      "price_min": 100,
+      "price_max": 150,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "香烤脆皮猪肘",
+        "香肠拼盘",
+        "德国碱水面包普雷结"
+      ],
+      "source_url": "http://mp.weixin.qq.com/s?__biz=MzI4MTY0NTEzNg==&mid=2247505685&idx=1&sn=e276dd882f337f15becce2c7aad29ba0#1",
+      "confidence": "high",
+      "note": "宝隆纳官方公众号：金穗路62号侨鑫国际商业楼首层09单元；OpenRice显示人均¥101-150，推荐香烤脆皮猪肘、香肠拼盘等。price为OpenRice价位段。",
+      "is_active": true
+    },
+    {
+      "slug": "v42",
+      "name": "意畔意大利餐厅",
+      "full_name": "意畔意大利餐厅（新天希尔顿店）",
+      "group_key": "european",
+      "cuisine_label": "意大利菜",
+      "area_slug": "linhexi-tianhebei",
+      "district": "天河区",
+      "address": "天河区林和西横路215号新天希尔顿酒店2楼",
+      "metro": null,
+      "price_min": 100,
+      "price_max": 170,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "family",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "帕尔马生火腿",
+        "生切牛肉",
+        "杂芝士薄饼"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%84%8F%E7%95%94%E6%84%8F%E5%A4%A7%E5%88%A9%E9%A4%90%E5%8E%85",
+      "confidence": "high",
+      "note": "百度百科：新天希尔顿酒店2楼，人均约127元；周二至周日11:30-14:30/18:00-22:00。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v43",
+      "name": "The Happy Monk",
+      "full_name": "The Happy Monk（建五店）",
+      "group_key": "american",
+      "cuisine_label": "英式餐吧 · 西餐",
+      "area_slug": "jianshe-liumalu",
+      "district": "越秀区",
+      "address": "越秀区建设五马路29号107-110铺（宜安广场后侧）",
+      "metro": null,
+      "price_min": 85,
+      "price_max": 140,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "date",
+        "night"
+      ],
+      "must_try": [
+        "英式炸鱼薯条",
+        "烟肉芝士意粉",
+        "和风莫吉托"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=11867578960408592924#1",
+      "confidence": "high",
+      "note": "腾讯地图：建设五马路29号107-110铺，人均104元，10:00-03:00，推荐菜见来源。price区间据人均估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v44",
+      "name": "BURGER BAR",
+      "full_name": "BURGER BAR",
+      "group_key": "american",
+      "cuisine_label": "美式汉堡",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区黄埔大道西107号（人民日报广州分社公交站旁）",
+      "metro": "APM线黄埔大道站A口",
+      "price_min": null,
+      "price_max": null,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "美式汉堡"
+      ],
+      "source_url": "https://baike.baidu.com/item/BURGER%20BAR/12630046",
+      "confidence": "medium",
+      "note": "百度百科：源自洛杉矶/拉斯维加斯的美式汉堡店，广州店在黄埔大道西107号，APM黄埔大道站A口步行约540米。人均未核实故price为null；营业状态建议复核。",
+      "is_active": true
+    },
+    {
+      "slug": "v45",
+      "name": "BANDIDOS 莫大班·墨西哥餐厅",
+      "full_name": "BANDIDOS 莫大班·墨西哥餐厅（华讯街店）",
+      "group_key": "american",
+      "cuisine_label": "墨西哥菜 · 拉美",
+      "area_slug": "zhujiangxincheng",
+      "district": "天河区",
+      "address": "天河区华讯街2号105-106房",
+      "metro": "3/5号线珠江新城站",
+      "price_min": 90,
+      "price_max": 150,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "date",
+        "night"
+      ],
+      "must_try": [
+        "塔可",
+        "墨西哥卷饼"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/22593849-dianping.html#1",
+      "confidence": "high",
+      "note": "携程：华讯街2号105-106房，人均约¥110，电话020-38038557；华讯街属天河区，邻近珠江新城站。price区间据人均估算；must_try为品类常见菜。",
+      "is_active": true
+    },
+    {
+      "slug": "v46",
+      "name": "Latin BBQ 拉丁餐厅",
+      "full_name": "Latin BBQ 拉丁餐厅",
+      "group_key": "american",
+      "cuisine_label": "拉美烤肉 · 巴西烤肉",
+      "area_slug": "tianhelu-tiyuxi",
+      "district": "天河区",
+      "address": "天河区天河路299号时尚天河广场DC005室",
+      "metro": null,
+      "price_min": 100,
+      "price_max": 160,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "拉丁烤肉"
+      ],
+      "source_url": "https://baike.baidu.com/item/Latin%20BBQ%20%E6%8B%89%E4%B8%81%E9%A4%90%E5%8E%85/14317564",
+      "confidence": "medium",
+      "note": "百度百科：天河路299号时尚天河广场DC005室，人均120元、11:00-21:30。price区间据人均估算；较早期资料，营业状态建议复核。",
+      "is_active": true
+    }
+  ],
+  "daily_dishes": [
+    {
+      "id": 0,
+      "name": "白切鸡",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 1,
+      "name": "豉油鸡",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 2,
+      "name": "蜜汁叉烧",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "烧鹅",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 4,
+      "name": "烧肉",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 5,
+      "name": "老火靓汤",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "虾饺皇",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "veg",
+        "seafood",
+        "warm"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "干炒牛河",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 8,
+      "name": "广式肠粉",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "煲仔饭",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "云吞面",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "艇仔粥",
+      "region": "粤菜·广府",
+      "icon": "🥢",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "顺德双皮奶",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "陈村粉",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "伦教糕",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "均安蒸猪",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "拆鱼羹",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "大良炒鲜奶",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "顺德粥底火锅",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "桑拿鸡",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 44,
+      "name": "煎焗鱼嘴",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 47,
+      "name": "鱼腐",
+      "region": "粤菜·顺德",
+      "icon": "🐟",
+      "group_key": "cantonese",
+      "group_label": "粤味日常",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "潮汕牛肉火锅",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "牛肉丸粿条汤",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "砂锅粥",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "蚝烙",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "卤水拼盘",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 17,
+      "name": "潮汕卤鹅",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 18,
+      "name": "粿汁",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 21,
+      "name": "普宁豆干",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 22,
+      "name": "潮州打冷",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 19,
+      "name": "反沙芋头",
+      "region": "粤菜·潮汕",
+      "icon": "🦪",
+      "group_key": "chaoshan",
+      "group_label": "潮汕风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "客家盐焗鸡",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 25,
+      "name": "酿豆腐",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 26,
+      "name": "梅菜扣肉",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 27,
+      "name": "客家盆菜",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 28,
+      "name": "猪肚鸡",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 31,
+      "name": "薯叶煲",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "腌面",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "三杯鸭",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 32,
+      "name": "客家黄酒鸡",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 33,
+      "name": "仙人粄",
+      "region": "粤菜·客家",
+      "icon": "🍗",
+      "group_key": "hakka",
+      "group_label": "客家风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 48,
+      "name": "麻婆豆腐",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "回锅肉",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "宫保鸡丁",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "酸菜鱼",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "水煮牛肉",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "辣子鸡",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "鱼香肉丝",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 61,
+      "name": "重庆小面",
+      "region": "川渝江湖菜",
+      "icon": "🔥",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 60,
+      "name": "重庆火锅",
+      "region": "川渝江湖菜",
+      "icon": "🔥",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 67,
+      "name": "麻辣香锅",
+      "region": "川渝江湖菜",
+      "icon": "🔥",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 69,
+      "name": "钵钵鸡",
+      "region": "川渝江湖菜",
+      "icon": "🔥",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 68,
+      "name": "口水鸡",
+      "region": "川渝江湖菜",
+      "icon": "🔥",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 57,
+      "name": "担担面",
+      "region": "川菜",
+      "icon": "🌶️",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 66,
+      "name": "万州烤鱼",
+      "region": "川渝江湖菜",
+      "icon": "🔥",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 71,
+      "name": "冰粉",
+      "region": "川渝江湖菜",
+      "icon": "🔥",
+      "group_key": "sichuan",
+      "group_label": "川渝辣味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 75,
+      "name": "辣椒炒肉",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "小炒黄牛肉",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 72,
+      "name": "剁椒鱼头",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 74,
+      "name": "农家一碗香",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 76,
+      "name": "湘西外婆菜",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 77,
+      "name": "腊味合蒸",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "口味虾",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 83,
+      "name": "糖油粑粑",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "米粉肉",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 82,
+      "name": "猪血丸子",
+      "region": "湘菜",
+      "icon": "🌶️",
+      "group_key": "hunan",
+      "group_label": "湖南菜",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 216,
+      "name": "过桥米线",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 226,
+      "name": "小锅米线",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 84,
+      "name": "贵州酸汤鱼",
+      "region": "贵州菜",
+      "icon": "🍲",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "seafood",
+        "warm"
+      ]
+    },
+    {
+      "id": 86,
+      "name": "凯里酸汤牛肉",
+      "region": "贵州菜",
+      "icon": "🍲",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 87,
+      "name": "丝娃娃",
+      "region": "贵州菜",
+      "icon": "🍲",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 91,
+      "name": "豆腐圆子",
+      "region": "贵州菜",
+      "icon": "🍲",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 93,
+      "name": "洋芋粑",
+      "region": "贵州菜",
+      "icon": "🍲",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 88,
+      "name": "肠旺面",
+      "region": "贵州菜",
+      "icon": "🍲",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 95,
+      "name": "羊肉粉",
+      "region": "贵州菜",
+      "icon": "🍲",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 217,
+      "name": "汽锅鸡",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 221,
+      "name": "包浆豆腐",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 224,
+      "name": "建水烧豆腐",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 222,
+      "name": "饵丝",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 220,
+      "name": "傣味酸笋鱼",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 223,
+      "name": "鲜花饼",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 227,
+      "name": "凉米线",
+      "region": "云南菜",
+      "icon": "🍄",
+      "group_key": "yunnan",
+      "group_label": "云贵风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 209,
+      "name": "兰州牛肉面",
+      "region": "西北菜",
+      "icon": "🐑",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 205,
+      "name": "肉夹馍",
+      "region": "西北菜",
+      "icon": "🐑",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 204,
+      "name": "羊肉泡馍",
+      "region": "西北菜",
+      "icon": "🐑",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 192,
+      "name": "北京烤鸭",
+      "region": "京津冀",
+      "icon": "🥞",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 201,
+      "name": "煎饼果子",
+      "region": "京津冀",
+      "icon": "🥞",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 180,
+      "name": "锅包肉",
+      "region": "东北菜",
+      "icon": "❄️",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 181,
+      "name": "小鸡炖蘑菇",
+      "region": "东北菜",
+      "icon": "❄️",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 183,
+      "name": "地三鲜",
+      "region": "东北菜",
+      "icon": "❄️",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 158,
+      "name": "热干面",
+      "region": "湖北菜",
+      "icon": "🐟",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 164,
+      "name": "三鲜豆皮",
+      "region": "湖北菜",
+      "icon": "🐟",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 114,
+      "name": "扬州炒饭",
+      "region": "苏菜",
+      "icon": "🦆",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 115,
+      "name": "鸭血粉丝汤",
+      "region": "苏菜",
+      "icon": "🦆",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 170,
+      "name": "瓦罐汤",
+      "region": "江西菜",
+      "icon": "🥘",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 212,
+      "name": "大盘鸡",
+      "region": "西北菜",
+      "icon": "🐑",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 147,
+      "name": "沙茶面",
+      "region": "闽菜",
+      "icon": "🦪",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 242,
+      "name": "蚵仔煎",
+      "region": "台湾菜",
+      "icon": "🍱",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 240,
+      "name": "卤肉饭",
+      "region": "台湾菜",
+      "icon": "🍱",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 229,
+      "name": "海南鸡饭",
+      "region": "海南菜",
+      "icon": "🥥",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 230,
+      "name": "椰子鸡",
+      "region": "海南菜",
+      "icon": "🥥",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 243,
+      "name": "牛肉面",
+      "region": "台湾菜",
+      "icon": "🍱",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 202,
+      "name": "锅巴菜",
+      "region": "京津冀",
+      "icon": "🥞",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 127,
+      "name": "片儿川",
+      "region": "浙菜",
+      "icon": "🦐",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 103,
+      "name": "鲅鱼水饺",
+      "region": "鲁菜",
+      "icon": "🐠",
+      "group_key": "northern",
+      "group_label": "南北中餐",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood",
+        "warm"
+      ]
+    },
+    {
+      "id": 265,
+      "name": "豚骨拉面",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 266,
+      "name": "酱油拉面",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 269,
+      "name": "日式咖喱饭",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 271,
+      "name": "牛丼",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 270,
+      "name": "亲子丼",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 268,
+      "name": "鳗鱼饭",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 267,
+      "name": "天妇罗",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 276,
+      "name": "大阪烧",
+      "region": "日本·关西",
+      "icon": "🍢",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 277,
+      "name": "章鱼烧",
+      "region": "日本·关西",
+      "icon": "🍢",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 272,
+      "name": "寿喜烧",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 274,
+      "name": "荞麦面",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 278,
+      "name": "京都汤豆腐",
+      "region": "日本·关西",
+      "icon": "🍢",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 287,
+      "name": "味噌煮鲭鱼",
+      "region": "日本·关西",
+      "icon": "🍢",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood",
+        "warm"
+      ]
+    },
+    {
+      "id": 285,
+      "name": "日式烧鸟",
+      "region": "日本·关西",
+      "icon": "🍢",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 264,
+      "name": "江户前寿司",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 275,
+      "name": "和果子",
+      "region": "日本·关东",
+      "icon": "🍣",
+      "group_key": "japanese",
+      "group_label": "日本料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 289,
+      "name": "石锅拌饭",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 291,
+      "name": "泡菜锅",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 292,
+      "name": "部队锅",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 293,
+      "name": "韩式炸鸡",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 294,
+      "name": "冷面",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 295,
+      "name": "辣炒年糕",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "sweet"
+      ]
+    },
+    {
+      "id": 299,
+      "name": "紫菜包饭",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 290,
+      "name": "参鸡汤",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 288,
+      "name": "韩式烤肉",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 297,
+      "name": "雪浓汤",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 298,
+      "name": "海鲜煎饼",
+      "region": "韩国料理",
+      "icon": "🥩",
+      "group_key": "korean",
+      "group_label": "韩国料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 302,
+      "name": "泰式炒河粉",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 300,
+      "name": "冬阴功汤",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 301,
+      "name": "绿咖喱",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 304,
+      "name": "打抛猪肉饭",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 303,
+      "name": "芒果糯米饭",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 305,
+      "name": "泰北咖喱面",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "warm"
+      ]
+    },
+    {
+      "id": 306,
+      "name": "青木瓜沙拉",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 310,
+      "name": "泰式船面",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 309,
+      "name": "黄咖喱蟹",
+      "region": "泰国料理",
+      "icon": "🍜",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 312,
+      "name": "牛肉河粉",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 313,
+      "name": "越南春卷",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 314,
+      "name": "法棍三明治",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 317,
+      "name": "顺化牛肉粉",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 318,
+      "name": "滴漏咖啡",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 319,
+      "name": "越南烤肉米线",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 316,
+      "name": "越南煎饼",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 322,
+      "name": "椰子咖喱",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 323,
+      "name": "香蕉糯米",
+      "region": "越南料理",
+      "icon": "🌿",
+      "group_key": "thai_viet",
+      "group_label": "泰越风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 324,
+      "name": "肉骨茶",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 325,
+      "name": "叻沙",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 326,
+      "name": "椰浆饭",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 327,
+      "name": "海南咖椰吐司",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 328,
+      "name": "炒粿条",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 329,
+      "name": "辣椒蟹",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 330,
+      "name": "亚参鱼",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 331,
+      "name": "沙嗲",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 332,
+      "name": "仁当牛肉",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 333,
+      "name": "印尼炒饭",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 334,
+      "name": "爪哇炒面",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 335,
+      "name": "炸香蕉",
+      "region": "新马印料理",
+      "icon": "🍛",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "sweet"
+      ]
+    },
+    {
+      "id": 339,
+      "name": "老挝肉末沙拉",
+      "region": "菲律宾与中南半岛",
+      "icon": "🍍",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "light"
+      ]
+    },
+    {
+      "id": 344,
+      "name": "缅甸掸面",
+      "region": "菲律宾与中南半岛",
+      "icon": "🍍",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 342,
+      "name": "老挝糯米饭",
+      "region": "菲律宾与中南半岛",
+      "icon": "🍍",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 337,
+      "name": "阿多波鸡",
+      "region": "菲律宾与中南半岛",
+      "icon": "🍍",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 336,
+      "name": "菲律宾烤乳猪",
+      "region": "菲律宾与中南半岛",
+      "icon": "🍍",
+      "group_key": "southeast_asian",
+      "group_label": "新马印尼",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 348,
+      "name": "黄油鸡咖喱",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 349,
+      "name": "坦都里烤鸡",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 350,
+      "name": "羊肉比尔亚尼",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 351,
+      "name": "印度飞饼",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 353,
+      "name": "马沙拉咖喱",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "light"
+      ]
+    },
+    {
+      "id": 354,
+      "name": "萨莫萨角",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 355,
+      "name": "烤饼配鹰嘴豆",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 356,
+      "name": "奶油扁豆",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 358,
+      "name": "拉西",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 359,
+      "name": "印度奶茶",
+      "region": "印度北部",
+      "icon": "🫓",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 360,
+      "name": "玛莎拉薄饼",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 362,
+      "name": "桑巴汤",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "warm"
+      ]
+    },
+    {
+      "id": 363,
+      "name": "喀拉拉鱼咖喱",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 366,
+      "name": "尼泊尔饺子",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 369,
+      "name": "巴基斯坦烤肉",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 365,
+      "name": "斯里兰卡蟹咖喱",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 370,
+      "name": "马尔代夫金枪鱼咖喱",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy",
+        "seafood"
+      ]
+    },
+    {
+      "id": 371,
+      "name": "科图炒饼",
+      "region": "印度南部与南亚",
+      "icon": "🍚",
+      "group_key": "south_asian",
+      "group_label": "南亚风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 372,
+      "name": "土耳其烤肉",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 373,
+      "name": "土耳其披萨",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 374,
+      "name": "烤肉卷",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 385,
+      "name": "沙威玛",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 376,
+      "name": "土耳其早餐",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 384,
+      "name": "鹰嘴豆泥",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 386,
+      "name": "法拉费",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 387,
+      "name": "阿拉伯烤肉",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 388,
+      "name": "库纳法",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 375,
+      "name": "巴克拉瓦",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 390,
+      "name": "波斯烤羊肉",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 391,
+      "name": "藏红花米饭",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 394,
+      "name": "海湾羊肉抓饭",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 379,
+      "name": "希腊沙拉",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 377,
+      "name": "希腊烤肉卷",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 382,
+      "name": "土耳其咖啡",
+      "region": "土耳其与希腊",
+      "icon": "🫔",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 395,
+      "name": "椰枣甜品",
+      "region": "阿拉伯与波斯",
+      "icon": "🧆",
+      "group_key": "middle_east",
+      "group_label": "中东风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 396,
+      "name": "摩洛哥塔吉锅",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm",
+        "sweet"
+      ]
+    },
+    {
+      "id": 397,
+      "name": "蒸粗麦",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 399,
+      "name": "埃及库沙利",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 401,
+      "name": "阿尔及利亚沙克舒卡",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "spicy"
+      ]
+    },
+    {
+      "id": 405,
+      "name": "埃及蚕豆泥",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 403,
+      "name": "摩洛哥薄荷茶",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 408,
+      "name": "尼日利亚乔洛夫饭",
+      "region": "西非料理",
+      "icon": "🍚",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 410,
+      "name": "加纳花生汤",
+      "region": "西非料理",
+      "icon": "🍚",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 415,
+      "name": "多哥烤鸡",
+      "region": "西非料理",
+      "icon": "🍚",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 422,
+      "name": "肯尼亚烤肉",
+      "region": "东非与南非",
+      "icon": "🍖",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 420,
+      "name": "埃塞俄比亚英吉拉",
+      "region": "东非与南非",
+      "icon": "🍖",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 421,
+      "name": "多罗炖鸡",
+      "region": "东非与南非",
+      "icon": "🍖",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 426,
+      "name": "南非烤肉",
+      "region": "东非与南非",
+      "icon": "🍖",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 430,
+      "name": "毛里求斯咖喱",
+      "region": "东非与南非",
+      "icon": "🍖",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 423,
+      "name": "乌干达蒸香蕉",
+      "region": "东非与南非",
+      "icon": "🍖",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "warm"
+      ]
+    },
+    {
+      "id": 418,
+      "name": "西非炸大蕉",
+      "region": "西非料理",
+      "icon": "🍚",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "sweet"
+      ]
+    },
+    {
+      "id": 428,
+      "name": "南非肉干",
+      "region": "东非与南非",
+      "icon": "🍖",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 407,
+      "name": "摩洛哥炖羊肉",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 400,
+      "name": "埃及烤鸽子",
+      "region": "北非料理",
+      "icon": "🫙",
+      "group_key": "african",
+      "group_label": "非洲风味",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 432,
+      "name": "玛格丽特披萨",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 434,
+      "name": "肉酱意面",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 436,
+      "name": "意式烩饭",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 440,
+      "name": "卡博纳拉",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 433,
+      "name": "提拉米苏",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 438,
+      "name": "佛卡夏",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 439,
+      "name": "意式海鲜汤",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood",
+        "warm"
+      ]
+    },
+    {
+      "id": 460,
+      "name": "葡式蛋挞",
+      "region": "西葡地中海",
+      "icon": "🥘",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 456,
+      "name": "西班牙海鲜饭",
+      "region": "西葡地中海",
+      "icon": "🥘",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 446,
+      "name": "法式洋葱汤",
+      "region": "法国料理",
+      "icon": "🥐",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 453,
+      "name": "法棍奶酪",
+      "region": "法国料理",
+      "icon": "🥐",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 454,
+      "name": "焦糖布丁",
+      "region": "法国料理",
+      "icon": "🥐",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 450,
+      "name": "马赛鱼汤",
+      "region": "法国料理",
+      "icon": "🥐",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood",
+        "warm"
+      ]
+    },
+    {
+      "id": 451,
+      "name": "洛林咸派",
+      "region": "法国料理",
+      "icon": "🥐",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 468,
+      "name": "德式烤猪肘",
+      "region": "中东欧与德国",
+      "icon": "🥨",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 469,
+      "name": "德国香肠",
+      "region": "中东欧与德国",
+      "icon": "🥨",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 472,
+      "name": "匈牙利炖牛肉",
+      "region": "中东欧与德国",
+      "icon": "🥨",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 473,
+      "name": "波兰饺子",
+      "region": "中东欧与德国",
+      "icon": "🥨",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 477,
+      "name": "俄罗斯红菜汤",
+      "region": "中东欧与德国",
+      "icon": "🥨",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 480,
+      "name": "瑞典肉丸",
+      "region": "北欧料理",
+      "icon": "🐟",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 481,
+      "name": "丹麦开放三明治",
+      "region": "北欧料理",
+      "icon": "🐟",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 482,
+      "name": "挪威三文鱼",
+      "region": "北欧料理",
+      "icon": "🐟",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 441,
+      "name": "意大利冰淇淋",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 443,
+      "name": "帕尔马火腿",
+      "region": "意大利",
+      "icon": "🍝",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 457,
+      "name": "西班牙火腿",
+      "region": "西葡地中海",
+      "icon": "🥘",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 459,
+      "name": "塔帕斯",
+      "region": "西葡地中海",
+      "icon": "🥘",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 479,
+      "name": "格鲁吉亚奶酪饼",
+      "region": "中东欧与德国",
+      "icon": "🥨",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 452,
+      "name": "舒芙蕾",
+      "region": "法国料理",
+      "icon": "🥐",
+      "group_key": "european",
+      "group_label": "欧洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 504,
+      "name": "纽约汉堡",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 505,
+      "name": "美式烟熏牛胸",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 506,
+      "name": "南方炸鸡",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 507,
+      "name": "芝加哥深盘披萨",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 508,
+      "name": "纽约贝果",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "seafood"
+      ]
+    },
+    {
+      "id": 509,
+      "name": "缅因龙虾卷",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 510,
+      "name": "德州烤肉",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 512,
+      "name": "加拿大肉汁薯条",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 513,
+      "name": "蒙特利尔熏肉",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 514,
+      "name": "纳什维尔辣鸡",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "spicy"
+      ]
+    },
+    {
+      "id": 515,
+      "name": "苹果派",
+      "region": "美国与加拿大",
+      "icon": "🍔",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "sweet"
+      ]
+    },
+    {
+      "id": 492,
+      "name": "墨西哥塔可",
+      "region": "墨西哥与中美",
+      "icon": "🌮",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "sweet"
+      ]
+    },
+    {
+      "id": 494,
+      "name": "墨西哥卷饼",
+      "region": "墨西哥与中美",
+      "icon": "🌮",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "light"
+      ]
+    },
+    {
+      "id": 493,
+      "name": "玉米片配莎莎",
+      "region": "墨西哥与中美",
+      "icon": "🌮",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg"
+      ]
+    },
+    {
+      "id": 495,
+      "name": "玉米粽",
+      "region": "墨西哥与中美",
+      "icon": "🌮",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 517,
+      "name": "秘鲁酸橘汁腌鱼",
+      "region": "南美料理",
+      "icon": "🥩",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "seafood"
+      ]
+    },
+    {
+      "id": 516,
+      "name": "巴西烤肉",
+      "region": "南美料理",
+      "icon": "🥩",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 518,
+      "name": "阿根廷烤牛肉",
+      "region": "南美料理",
+      "icon": "🥩",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 4,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 538,
+      "name": "古巴三明治",
+      "region": "加勒比料理",
+      "icon": "🍹",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 528,
+      "name": "牙买加烤鸡",
+      "region": "加勒比料理",
+      "icon": "🍹",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": []
+    },
+    {
+      "id": 539,
+      "name": "加勒比椰子饭",
+      "region": "加勒比料理",
+      "icon": "🍹",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": []
+    },
+    {
+      "id": 530,
+      "name": "波多黎各炖饭",
+      "region": "加勒比料理",
+      "icon": "🍹",
+      "group_key": "american",
+      "group_label": "美洲料理",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "warm"
+      ]
+    },
+    {
+      "id": 540,
+      "name": "地中海沙拉碗",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 541,
+      "name": "夏威夷波奇饭",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "light"
+      ]
+    },
+    {
+      "id": 542,
+      "name": "藜麦能量碗",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 543,
+      "name": "牛油果吐司",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 544,
+      "name": "烟熏三文鱼贝果",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "seafood",
+        "light"
+      ]
+    },
+    {
+      "id": 545,
+      "name": "希腊酸奶碗",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "sweet",
+        "light"
+      ]
+    },
+    {
+      "id": 546,
+      "name": "法式可丽饼",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "sweet",
+        "light"
+      ]
+    },
+    {
+      "id": 547,
+      "name": "巴斯克蛋糕",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "sweet",
+        "light"
+      ]
+    },
+    {
+      "id": 548,
+      "name": "芝士拼盘",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "light"
+      ]
+    },
+    {
+      "id": 549,
+      "name": "鲜果酸奶杯",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "sweet",
+        "light"
+      ]
+    },
+    {
+      "id": 550,
+      "name": "巴西莓碗",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 551,
+      "name": "素食卷饼",
+      "region": "轻食甜品",
+      "icon": "🥗",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 252,
+      "name": "罗汉斋",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 253,
+      "name": "素佛跳墙",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 3,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 254,
+      "name": "素鸭",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 255,
+      "name": "素烧鹅",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 256,
+      "name": "菌菇炖饭",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "warm",
+        "light"
+      ]
+    },
+    {
+      "id": 257,
+      "name": "豆腐宴",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 258,
+      "name": "蔬菜天妇罗",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 259,
+      "name": "纯素汉堡",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 260,
+      "name": "藜麦沙拉",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    },
+    {
+      "id": 261,
+      "name": "素麻辣烫",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "veg",
+        "spicy",
+        "warm",
+        "light"
+      ]
+    },
+    {
+      "id": 262,
+      "name": "素火锅",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 2,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "flags": [
+        "veg",
+        "warm",
+        "light"
+      ]
+    },
+    {
+      "id": 263,
+      "name": "凉拌木耳",
+      "region": "素食与斋菜",
+      "icon": "🥬",
+      "group_key": "light",
+      "group_label": "轻食甜品",
+      "daily_score": 3,
+      "price_tier": 1,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "flags": [
+        "veg",
+        "light"
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "key": "jpkr",
+      "title": "日韩料理",
+      "emoji": "🍣",
+      "groups": [
+        "japanese",
+        "korean"
+      ],
+      "intro": "日料看林和西—天河北、天河路—体育西和珠江新城；韩料先去远景路韩国街，再回市区吃烤肉。"
+    },
+    {
+      "key": "sea",
+      "title": "东南亚",
+      "emoji": "🍜",
+      "groups": [
+        "thai_viet",
+        "southeast_asian"
+      ],
+      "intro": "泰越、新马印尼从建设六马路、淘金—环市东到北京路惠福东，选择密、价位也宽。"
+    },
+    {
+      "key": "sam",
+      "title": "南亚与中东",
+      "emoji": "🥙",
+      "groups": [
+        "south_asian",
+        "middle_east"
+      ],
+      "intro": "小北—宝汉直街是阿拉伯、波斯、土耳其和南亚风味的聚集地；淘金—环市东也有土耳其烧烤与印度菜。"
+    },
+    {
+      "key": "africa",
+      "title": "非洲料理",
+      "emoji": "🍲",
+      "groups": [
+        "african"
+      ],
+      "intro": "小北—宝汉直街与三元里—广园西路一带能吃到东非、西非和北非家常菜；专门门店不多，出发前先确认营业。"
+    },
+    {
+      "key": "west",
+      "title": "欧美与拉美",
+      "emoji": "🍝",
+      "groups": [
+        "european",
+        "american"
+      ],
+      "intro": "建设六马路、珠江新城、沙面和天河路—体育西是西餐、墨西哥菜和拉美烤肉的集中区。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "广州市人民政府：第140届广交会音乐美食节“食在广州”嘉年华启幕",
+      "url": "https://www.gz.gov.cn/zt/zzyyzq/wlzx/content/post_11052027.html"
+    },
+    {
+      "title": "广州日报：连吃7天，2026年广州国际美食节今天开幕",
+      "url": "https://huacheng.gz-cmc.com/pages/2026/12/16/5e593ea708984ace816378808e61c33e.html"
+    },
+    {
+      "title": "广州日报大洋网：“食在广州寻味地图”",
+      "url": "https://news.dayoo.com/gzrbrmt/202610/15/170614_55013232.htm"
+    },
+    {
+      "title": "广州市人民政府：广州打造中西特色美食集聚区",
+      "url": "https://www.gz.gov.cn/xw/zwlb/bmdt/sswj16/content/mpost_9665922.html"
+    },
+    {
+      "title": "南方+：“食在广州寻味地图”报道",
+      "url": "https://static.nfnews.com/content/202610/16/c12906257.html"
+    },
+    {
+      "title": "OpenStreetMap / Photon：片区坐标近似点",
+      "url": "https://www.openstreetmap.org/"
+    },
+    {
+      "title": "Open-Meteo：广州实时天气（服务端缓存）",
+      "url": "https://open-meteo.com/"
+    }
+  ],
+  "events": [
+    {
+      "title": "2026广州国际美食节",
+      "venue": "番禺·长隆万博商务区 万博中心",
+      "start_date": "2026-12-16",
+      "end_date": "2026-12-22",
+      "time_note": "11:00–21:00",
+      "description": "主会场设 8 大展区、91 个展位，国际美食区有 MiCasa 墨西哥餐厅、SweetLife 土耳其餐厅、金金顺韩国料理、马哈里印度咖喱小馆等。",
+      "source_url": "https://huacheng.gz-cmc.com/pages/2026/12/16/5e593ea708984ace816378808e61c33e.html"
+    }
+  ]
+}

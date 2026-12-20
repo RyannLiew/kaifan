@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>开饭 KAI FAN｜今天吃什么，别纠结了</title>
-  <meta name="description" content="开饭是一个替你做吃饭决定的小网站：552 道菜、46 个风味、8 种解法。不知道今天吃什么？让开饭替你选。">
-  <link rel="canonical" href="https://ryannliew.github.io/kaifan/">
+  <title>开饭 KAI FAN｜广州今天吃什么，按现实选一顿</title>
+  <meta name="description" content="开饭是广州本地的吃饭决定器：按你的片区、预算和场合，从 552 道风味里选出日常吃得到、也有广州现实门店的一顿。26 个觅食片区、46 家门店样本，还有国际饭地图和可选账号同步。">
+  <link rel="canonical" href="http://8.138.98.67/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="开饭 KAI FAN">
-  <meta property="og:title" content="开饭 KAI FAN｜今天吃什么，别纠结了">
-  <meta property="og:description" content="552 道菜、46 个风味、8 种解法。把「随便」变成一道好菜。">
-  <meta property="og:url" content="https://ryannliew.github.io/kaifan/">
+  <meta property="og:title" content="开饭 KAI FAN｜广州今天吃什么，按现实选一顿">
+  <meta property="og:description" content="广州吃饭决定器：按片区、预算和场合，从 552 道风味里选一顿能落地到店的饭。26 个片区、46 家门店，还有广州国际饭地图。">
+  <meta property="og:url" content="http://8.138.98.67/">
   <meta property="og:image" content="https://ryannliew.github.io/kaifan/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="开饭：今天吃什么？别纠结了，先开饭。">
+  <meta property="og:image:alt" content="开饭：在广州，今天吃什么？别纠结了，先开饭。">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="开饭 KAI FAN｜今天吃什么，别纠结了">
-  <meta name="twitter:description" content="552 道菜、46 个风味、8 种解法。把「随便」变成一道好菜。">
+  <meta name="twitter:title" content="开饭 KAI FAN｜广州今天吃什么，按现实选一顿">
+  <meta name="twitter:description" content="广州吃饭决定器：按片区、预算和场合，从 552 道风味里选一顿能落地到店的饭。">
   <meta name="twitter:image" content="https://ryannliew.github.io/kaifan/og.png">
   <meta name="theme-color" content="#F5EFE3">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,6 +27,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/serif-sc.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-city.css">
   <script src="catalog.js" defer></script>
   <script src="app.js" defer></script>
 </head>
@@ -44,6 +45,8 @@
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
     <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M6 3v7a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 3-2 6 0 8v10M17 3c2 3 2 6 0 8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4.1 3.3-7 7.5-7s7.5 2.9 7.5 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   </svg>
 
   <header class="site-header" id="siteHeader">
@@ -53,48 +56,57 @@
         <span class="brand-name">开饭<small>KAI FAN</small></span>
       </a>
       <nav class="desktop-nav" aria-label="主要导航">
-        <a href="#tools">食运工具箱</a>
-        <a href="#menu">菜单图鉴</a>
-        <a href="#about">关于开饭</a>
+        <a href="#city">广州罗盘</a>
+        <a href="#areas">觅食地图</a>
+        <a href="#world">国际饭</a>
+        <a href="#menu">风味图鉴</a>
+        <a href="#tools">工具箱</a>
       </nav>
       <div class="header-actions">
+        <button class="account-btn" id="accountBtn" type="button" aria-label="登录开饭，同步收藏">
+          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+          <span class="account-word" id="accountLabel">登录</span>
+        </button>
         <button class="wishlist-btn" id="openWishlist" type="button" aria-label="想吃 0，打开我的想吃清单">
           <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
           <span class="wishlist-word">想吃</span>
           <span class="wish-count" id="wishCount">0</span>
         </button>
-        <button class="btn btn-small btn-dark header-cta" id="headerQuick" type="button">替我选 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn-small btn-dark header-cta" id="headerQuick" href="#city">去选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="打开导航菜单">
           <span></span><span></span>
         </button>
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
-      <a href="#tools">食运工具箱 <span>01</span></a>
-      <a href="#menu">菜单图鉴 <span>02</span></a>
-      <a href="#about">关于开饭 <span>03</span></a>
-      <button class="btn btn-primary btn-block" type="button" data-open-quick>替我选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <a href="#city">广州吃饭罗盘 <span>01</span></a>
+      <a href="#areas">广州觅食地图 <span>02</span></a>
+      <a href="#world">国际饭地图 <span>03</span></a>
+      <a href="#menu">风味图鉴 <span>04</span></a>
+      <a href="#tools">食运工具箱 <span>05</span></a>
+      <a href="#about">关于开饭 <span>06</span></a>
+      <a class="btn btn-primary btn-block" href="#city">去选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero wrap" id="today" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>KAI FAN · 你的日常吃饭决定器</p>
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>GUANGZHOU · 广州吃饭决定器</p>
         <h1 id="heroTitle">
           <span class="h1-question">今天吃什么？</span>
-          <span class="h1-answer">别纠结了，<em>先开饭。</em></span>
+          <span class="h1-answer">在广州，<em>先开饭。</em></span>
         </h1>
-        <p class="hero-lede">不用再问「随便」是哪家的随便。告诉我们一点此刻的胃口，剩下的交给开饭——从 <span data-menu-count>552</span> 道菜里，选一道刚刚好的。</p>
+        <p class="hero-lede">别纠结了。选一下你在广州的片区、预算和这顿饭的场合——开饭从广州日常吃得到、也有现实去处的风味里，给你一个今天就能出发的答案。</p>
         <div class="hero-actions">
-          <button class="btn btn-primary btn-large" type="button" data-open-quick>替我选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button class="btn btn-quiet btn-large" id="heroCombo" type="button">来份一餐搭子 <span aria-hidden="true">✦</span></button>
+          <a class="btn btn-primary btn-large" href="#city">按广州现实选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-quiet btn-large" href="#world">先看广州国际饭地图 <span aria-hidden="true">✦</span></a>
         </div>
-        <ul class="hero-facts" aria-label="开饭的数据">
-          <li><strong data-menu-count>552</strong><span>道菜</span></li>
-          <li><strong data-region-count>46</strong><span>个风味</span></li>
-          <li><strong>8</strong><span>种解法</span></li>
-          <li><strong>0</strong><span>次注册</span></li>
+        <ul class="hero-facts" aria-label="开饭的广州数据">
+          <li><strong data-menu-count>552</strong><span>道风味</span></li>
+          <li><strong data-area-count>26</strong><span>个觅食片区</span></li>
+          <li><strong data-venue-count>46</strong><span>家现实门店</span></li>
+          <li><strong data-district-count>8</strong><span>个广州城区</span></li>
         </ul>
       </div>
 
@@ -173,23 +185,156 @@
       </div>
     </section>
 
-    <section class="almanac" aria-label="开饭黄历">
+    <section class="almanac" aria-label="广州吃饭黄历">
       <div class="wrap almanac-row">
-        <div class="almanac-item"><span>今日宜</span><strong>吃顿热乎的</strong></div>
+        <div class="almanac-item"><span>广州此刻</span><strong id="almanacWeather">加载中…</strong></div>
+        <span class="almanac-star" aria-hidden="true">✦</span>
+        <div class="almanac-item"><span>今日宜</span><strong id="almanacGood">饮啖热汤，慢慢叹</strong></div>
         <span class="almanac-star" aria-hidden="true">✦</span>
         <div class="almanac-item"><span>今日忌</span><strong>空着肚子纠结</strong></div>
-        <span class="almanac-star" aria-hidden="true">✦</span>
-        <div class="almanac-item"><span>开饭指数</span><strong class="almanac-stars" aria-label="五星">★★★★★</strong></div>
       </div>
+    </section>
+
+    <!-- 广州吃饭罗盘：先问现实条件，再给一顿饭的答案 -->
+    <section class="section wrap city-section" id="city" aria-labelledby="cityTitle">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-num">01</span> 广州吃饭罗盘 <span class="eyebrow-rule" aria-hidden="true"></span></p>
+          <h2 id="cityTitle">按广州的现实，<br>选一顿<em>今天能吃的。</em></h2>
+        </div>
+        <p class="section-copy">不再从 552 道菜里抽盲盒。<br>先选你所在的片区、这顿饭的场合和预算，开饭再给你一条能落地到店的方向。</p>
+      </header>
+
+      <div class="city-layout">
+        <form class="city-form" id="cityForm" novalidate>
+          <div class="city-field city-field-area">
+            <div class="city-field-head"><span class="city-step">01</span><div><label class="city-label" for="cityArea">在哪一带吃？</label><p class="city-help">不熟也没关系，可以选「全广州」。</p></div></div>
+            <div class="select-wrap">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <select id="cityArea" name="area"><option value="">全广州 · 不限片区</option></select>
+              <svg class="icon icon-chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </div>
+          </div>
+          <div class="city-field">
+            <div class="city-field-head"><span class="city-step">02</span><div><span class="city-label" id="cityMealLabel">是哪一顿？</span></div></div>
+            <div class="chip-row" id="cityMeals" role="group" aria-labelledby="cityMealLabel">
+              <button class="chip" type="button" data-city-field="meal" data-city-value="breakfast" aria-pressed="false">早餐 / 早茶</button>
+              <button class="chip" type="button" data-city-field="meal" data-city-value="lunch" aria-pressed="false">午餐</button>
+              <button class="chip" type="button" data-city-field="meal" data-city-value="tea" aria-pressed="false">下午茶</button>
+              <button class="chip" type="button" data-city-field="meal" data-city-value="dinner" aria-pressed="false">晚餐</button>
+              <button class="chip" type="button" data-city-field="meal" data-city-value="late" aria-pressed="false">夜宵</button>
+            </div>
+          </div>
+          <div class="city-field">
+            <div class="city-field-head"><span class="city-step">03</span><div><span class="city-label" id="cityPartyLabel">和谁吃？</span></div></div>
+            <div class="chip-row" id="cityParties" role="group" aria-labelledby="cityPartyLabel">
+              <button class="chip" type="button" data-city-field="party" data-city-value="solo" aria-pressed="true">一个人</button>
+              <button class="chip" type="button" data-city-field="party" data-city-value="couple" aria-pressed="false">两个人</button>
+              <button class="chip" type="button" data-city-field="party" data-city-value="friends" aria-pressed="false">朋友聚餐</button>
+              <button class="chip" type="button" data-city-field="party" data-city-value="family" aria-pressed="false">家人</button>
+              <button class="chip" type="button" data-city-field="party" data-city-value="date" aria-pressed="false">约会</button>
+              <button class="chip" type="button" data-city-field="party" data-city-value="business" aria-pressed="false">商务</button>
+            </div>
+          </div>
+          <div class="city-field">
+            <div class="city-field-head"><span class="city-step">04</span><div><span class="city-label" id="cityMoodLabel">今天想吃哪一类？</span></div></div>
+            <div class="chip-row" id="cityMoods" role="group" aria-labelledby="cityMoodLabel">
+              <button class="chip" type="button" data-city-field="mood" data-city-value="all" aria-pressed="true">都能吃</button>
+              <button class="chip" type="button" data-city-field="mood" data-city-value="local" aria-pressed="false">老广日常</button>
+              <button class="chip" type="button" data-city-field="mood" data-city-value="spicy" aria-pressed="false">辣一点</button>
+              <button class="chip" type="button" data-city-field="mood" data-city-value="warm" aria-pressed="false">暖胃热乎</button>
+              <button class="chip" type="button" data-city-field="mood" data-city-value="world" aria-pressed="false">异国风味</button>
+              <button class="chip" type="button" data-city-field="mood" data-city-value="light" aria-pressed="false">轻食咖啡</button>
+            </div>
+          </div>
+          <div class="city-field">
+            <div class="city-field-head"><span class="city-step">05</span><div><span class="city-label" id="cityBudgetLabel">人均预算</span></div></div>
+            <div class="chip-row" id="cityBudgets" role="group" aria-labelledby="cityBudgetLabel">
+              <button class="chip" type="button" data-city-field="budget" data-city-value="1" aria-pressed="false">¥30 内</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="2" aria-pressed="false">¥30–60</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="3" aria-pressed="false">¥60–100</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="4" aria-pressed="false">¥100–200</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="5" aria-pressed="false">¥200+</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="9" aria-pressed="true">不限</button>
+            </div>
+          </div>
+          <fieldset class="city-field city-field-diet">
+            <legend><span class="city-step">06</span><span class="city-label">有忌口吗？</span><small>可多选，不选就是都能吃</small></legend>
+            <div class="chip-row" id="cityDiets">
+              <button class="chip" type="button" data-city-diet="noSpicy" aria-pressed="false">不吃辣</button>
+              <button class="chip" type="button" data-city-diet="noSeafood" aria-pressed="false">不吃海鲜</button>
+              <button class="chip" type="button" data-city-diet="veg" aria-pressed="false">素食</button>
+            </div>
+          </fieldset>
+          <button class="btn btn-primary btn-large btn-block city-go" id="cityGo" type="submit">按广州现实帮我选 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="city-form-note">候选只来自广州日常吃得到、且有落脚片区的风味。餐厅信息会变，出发前请用地图确认。</p>
+        </form>
+
+        <div class="city-result-wrap">
+          <div class="city-result" id="cityResult" aria-live="polite">
+            <div class="city-placeholder">
+              <span class="city-placeholder-mark" aria-hidden="true">?</span>
+              <h3>选好上面几项，<br>今天这一顿就有方向了。</h3>
+              <p>开饭会先看你的片区，再看时段和胃口，最后给出一道在广州能吃到、也有明确去处的菜。</p>
+            </div>
+          </div>
+          <div class="city-context" id="cityContext">
+            <span class="city-context-dot" aria-hidden="true"></span>
+            <span id="cityContextText">正在读取广州此刻的天气…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 广州觅食片区 -->
+    <section class="section wrap" id="areas" aria-labelledby="areasTitle">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-num">02</span> 广州觅食地图 <span class="eyebrow-rule" aria-hidden="true"></span></p>
+          <h2 id="areasTitle">先选地方，<br><em>再选味道。</em></h2>
+        </div>
+        <p class="section-copy">从西关的老街到珠江新城的写字楼，从远景路的韩国街到小北的宝汉直街。<br>每个片区只写它真正常吃、常去的方向。</p>
+      </header>
+      <div class="area-toolbar">
+        <div class="chip-row area-filters" id="areaFilters" role="group" aria-label="筛选觅食片区">
+          <button class="chip is-active" type="button" data-area-filter="all" aria-pressed="true">全部片区</button>
+          <button class="chip" type="button" data-area-filter="local" aria-pressed="false">老广日常</button>
+          <button class="chip" type="button" data-area-filter="world" aria-pressed="false">异国料理</button>
+          <button class="chip" type="button" data-area-filter="night" aria-pressed="false">夜宵 / 夜生活</button>
+          <button class="chip" type="button" data-area-filter="date" aria-pressed="false">约会 / 聚餐</button>
+          <button class="chip" type="button" data-area-filter="budget" aria-pressed="false">平价 / 学生</button>
+        </div>
+        <p class="area-summary" id="areaSummary"></p>
+      </div>
+      <div class="area-grid" id="areaGrid"></div>
+      <div class="area-more-row"><button class="btn btn-outline" id="areaMore" type="button">展开全部片区 <span aria-hidden="true">↓</span></button></div>
+      <details class="data-note" id="dataNote">
+        <summary>这些数据和来源靠谱吗？</summary>
+        <p>片区依据广州市政府、广州日报等公开报道与地图资料整理；门店为公开信息样本，不是广告，也不保证仍在营业或价格不变。出发前请用高德地图确认。</p>
+        <ul id="sourceList"></ul>
+      </details>
+    </section>
+
+    <!-- 广州国际饭地图 -->
+    <section class="section wrap world-section" id="world" aria-labelledby="worldTitle">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-num">03</span> 广州国际饭地图 <span class="eyebrow-rule" aria-hidden="true"></span></p>
+          <h2 id="worldTitle">在广州，<br><em>吃遍世界。</em></h2>
+        </div>
+        <p class="section-copy">广州的「世界食堂」不是一句口号。<br>按菜系和片区，把国际料理真正吃进日常。</p>
+      </header>
+      <div class="world-grid" id="worldGrid"></div>
+      <p class="world-footnote">* 店名、地址来自公开资料，具体营业与价格以门店为准。片区指南看的是「去哪一带」，不是「全城只有这一家」。</p>
     </section>
 
     <section class="section wrap" id="tools" aria-labelledby="toolsTitle">
       <header class="section-head">
         <div>
-          <p class="eyebrow"><span class="eyebrow-num">01</span> 食运工具箱 <span class="eyebrow-rule" aria-hidden="true"></span></p>
-          <h2 id="toolsTitle">八种解法，<br>专治「<em>随便</em>」。</h2>
+          <p class="eyebrow"><span class="eyebrow-num">04</span> 广州小工具 <span class="eyebrow-rule" aria-hidden="true"></span></p>
+          <h2 id="toolsTitle">八种小工具，<br>治一治「<em>随便</em>」。</h2>
         </div>
-        <p class="section-copy">有时要科学排除，有时只需要一点不讲道理的运气。<br>挑一个顺手的，把选择交给开饭。</p>
+        <p class="section-copy">还是选不出来？转盘、骰子、食签都还在。<br>它们的候选只从广州日常吃得到的那部分菜里出。</p>
       </header>
 
       <div class="tool-grid">
@@ -255,10 +400,10 @@
     <section class="section menu-section wrap" id="menu" aria-labelledby="menuTitle">
       <header class="section-head">
         <div>
-          <p class="eyebrow"><span class="eyebrow-num">02</span> 菜单图鉴 <span class="eyebrow-rule" aria-hidden="true"></span></p>
-          <h2 id="menuTitle"><span data-menu-count>552</span> 道菜，<br>慢慢挑，<em>不着急。</em></h2>
+          <p class="eyebrow"><span class="eyebrow-num">05</span> 世界风味图鉴 <span class="eyebrow-rule" aria-hidden="true"></span></p>
+          <h2 id="menuTitle"><span data-menu-count>552</span> 道风味，<br>先认识，<em>再出发。</em></h2>
         </div>
-        <p class="section-copy">从巷口的一碗面，到地球另一端的晚餐。<br>搜一搜，或者随便翻翻，说不定就遇见了。</p>
+        <p class="section-copy">图鉴负责把世界摊开给你看，日常吃什么交给上面的罗盘。<br>搜一道菜，看它在广州能落到哪片街区。</p>
       </header>
 
       <div class="menu-toolbar">
@@ -305,19 +450,19 @@
 
   <footer class="site-footer" id="about">
     <div class="wrap footer-hero">
-      <div><p class="eyebrow"><span class="eyebrow-num">03</span> 最后一题 <span class="eyebrow-rule" aria-hidden="true"></span></p><h2>下一顿，<em>还是交给开饭。</em></h2></div>
-      <button class="btn btn-primary btn-large" type="button" data-open-quick>替我选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <div><p class="eyebrow"><span class="eyebrow-num">06</span> 最后一题 <span class="eyebrow-rule" aria-hidden="true"></span></p><h2>下一顿，<em>还是交给广州开饭。</em></h2></div>
+      <a class="btn btn-primary btn-large" href="#city">按广州现实选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="wrap footer-main">
       <div class="footer-about">
         <a class="brand brand-light" href="#today"><span class="brand-seal" aria-hidden="true">开</span><span class="brand-name">开饭<small>KAI FAN</small></span></a>
-        <p>开饭，是一个只想帮你少纠结五分钟的小网站。所有选择都在你的浏览器里完成；不用登录，也不会上传你的口味。</p>
+        <p>开饭，是一个广州本地的吃饭决定器：把 <span data-menu-count>552</span> 道风味、真实觅食片区和藏在广州的异国料理放在一起。不登录也能用；登录后，「想吃」和吃饭记录会同步到云端。</p>
       </div>
-      <div class="footer-col"><h3>逛一逛</h3><a href="#today">今日推荐</a><a href="#tools">食运工具箱</a><a href="#menu">菜单图鉴</a></div>
-      <div class="footer-col"><h3>小原则</h3><span>不登录 · 不追踪 · 无广告</span><span>你的收藏只存在本机</span><span>好好吃饭，比什么都重要</span></div>
-      <div class="footer-col"><h3>找到我</h3><a href="https://github.com/RyannLiew/kaifan" target="_blank" rel="noopener noreferrer">GitHub 源码 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span>纯静态 · 原生 JavaScript</span><span>免费托管于 GitHub Pages</span></div>
+      <div class="footer-col"><h3>逛一逛</h3><a href="#city">广州吃饭罗盘</a><a href="#areas">广州觅食地图</a><a href="#world">广州国际饭</a><a href="#menu">世界风味图鉴</a></div>
+      <div class="footer-col"><h3>数据与纠错</h3><button class="footer-link" type="button" data-open-report="site">发现信息有误？告诉我们</button><a href="#dataNote">数据来源说明</a><span id="footUpdated">数据更新于 2026.12.20</span><span>只推荐广州吃得到的饭</span></div>
+      <div class="footer-col"><h3>关于开饭</h3><a href="https://github.com/RyannLiew/kaifan" target="_blank" rel="noopener noreferrer">GitHub 源码 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span>阿里云后端 + GitHub Pages</span><span>不登录也能用 · 登录可同步</span></div>
     </div>
-    <div class="wrap footer-bottom"><span>© 2026 开饭 KAI FAN</span><span class="footer-motto">好好吃饭，就是今天最要紧的小事。</span><a href="#today">回到顶部 ↑</a></div>
+    <div class="wrap footer-bottom"><span>© 2026 开饭 KAI FAN · 广州</span><span class="footer-motto">好好吃饭，就是今天最要紧的小事。</span><a href="#today">回到顶部 ↑</a></div>
   </footer>
 
   <!-- 决策台 -->
@@ -340,6 +485,7 @@
       <h2 id="dishDialogTitle">一道好菜</h2>
       <p class="dish-detail-text" id="dishDetailText"></p>
       <div class="tag-row" id="dishDetailTags"></div>
+      <div class="dish-local" id="dishDetailLocal"></div>
       <div class="dish-detail-actions">
         <button class="btn btn-primary" id="dishAccept" type="button">就吃它 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <button class="btn btn-outline" id="dishSaveToggle" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>加入想吃</span></button>
@@ -352,6 +498,41 @@
     <div class="dialog-panel wishlist-panel">
       <header class="wishlist-head"><div><p class="eyebrow">SAVED FOR LATER</p><h2 id="wishlistTitle">我的想吃清单</h2></div><button class="icon-btn" id="wishlistClose" type="button" aria-label="关闭想吃清单"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
       <div id="wishlistBody"></div>
+    </div>
+  </dialog>
+
+
+  <!-- 账号 / 云端同步 -->
+  <dialog class="dialog account-dialog" id="accountDialog" aria-labelledby="accountTitle">
+    <div class="dialog-panel account-panel">
+      <header class="account-head">
+        <div><p class="eyebrow">YOUR KAI FAN</p><h2 id="accountTitle">登录开饭</h2></div>
+        <button class="icon-btn" id="accountClose" type="button" aria-label="关闭账号窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div id="accountBody"></div>
+      <p class="account-note">账号只用来同步「想吃」和吃饭记录，不需要手机号或邮箱。GitHub Pages 静态镜像仅支持本机记录，云端账号请用阿里云版。</p>
+    </div>
+  </dialog>
+
+  <!-- 信息纠错 -->
+  <dialog class="dialog report-dialog" id="reportDialog" aria-labelledby="reportTitle">
+    <div class="dialog-panel report-panel">
+      <header class="report-head">
+        <div><p class="eyebrow">HELP US KEEP IT REAL</p><h2 id="reportTitle">告诉开饭，哪里不准？</h2></div>
+        <button class="icon-btn" id="reportClose" type="button" aria-label="关闭纠错窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <p class="report-context" id="reportTarget">写下你发现的问题。门店关门、价格变了、地址写错，都可以告诉我们。</p>
+      <form id="reportForm" novalidate>
+        <label class="form-label" for="reportMessage">具体情况 <span aria-hidden="true">*</span></label>
+        <textarea class="form-input form-textarea" id="reportMessage" maxlength="1000" minlength="4" required placeholder="例如：某某店已经搬走了，新的地址是……"></textarea>
+        <label class="form-label" for="reportContact">联系方式（可选，方便我们核实）</label>
+        <input class="form-input" id="reportContact" maxlength="120" autocomplete="off" placeholder="微信 / 邮箱，想留再留">
+        <div class="form-actions">
+          <button class="btn btn-primary" id="reportSubmit" type="submit">提交纠错</button>
+          <button class="btn btn-outline" id="reportCancel" type="button">先不说了</button>
+        </div>
+        <p class="form-status" id="reportStatus" role="status"></p>
+      </form>
     </div>
   </dialog>
 

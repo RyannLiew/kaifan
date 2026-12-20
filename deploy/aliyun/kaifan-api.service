@@ -1,0 +1,34 @@
+[Unit]
+Description=Kaifan Guangzhou food API (Python stdlib + SQLite)
+Documentation=https://github.com/RyannLiew/kaifan
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kaifan
+Group=kaifan
+WorkingDirectory=/opt/kaifan/server
+Environment=KAIFAN_DB=/var/lib/kaifan/kaifan.db
+Environment=KAIFAN_HOST=127.0.0.1
+Environment=KAIFAN_PORT=8090
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/kaifan/server/app.py
+Restart=always
+RestartSec=2
+TimeoutStopSec=8
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/kaifan
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
