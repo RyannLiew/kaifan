@@ -20,7 +20,7 @@ DIET_LABELS = {"noSpicy": "不吃辣", "noSeafood": "不吃海鲜", "veg": "素�
 WORLD_GROUPS = {"japanese", "korean", "thai_viet", "southeast_asian", "south_asian", "middle_east", "african", "european", "american"}
 CANTONESE_GROUPS = {"cantonese", "chaoshan", "hakka"}
 SPICY_GROUPS = {"sichuan", "hunan", "yunnan"}
-DESSERT_RE = re.compile(r"双皮奶|姜撞奶|伦教糕|炒鲜奶|反沙芋头|仙人粄|冰粉|糍粑|糖油粑粑|鲜花饼|糖葫芦|和果子|炸香蕉|炸大蕉|拉西|奶茶|咖啡|库纳法|巴克拉瓦|米布丁|冰淇淋|提拉米苏|蛋挞|焦糖布丁|舒芙蕾|泡芙|丹麦酥|公主蛋糕|苹果派|蛋糕|布丁|奶昔|慕斯|班戟|铜锣烧|鲷鱼烧|汤圆|芋圆|糖水|甜汤|可丽饼|椰枣甜品")
+DESSERT_RE = re.compile(r"双皮奶|姜撞奶|伦教糕|炒鲜奶|反沙芋头|仙人粄|冰粉|糍粑|糖油粑粑|鲜花饼|糖葫芦|和果子|炸香蕉|炸大蕉|拉西|奶茶|咖啡|库纳法|巴克拉瓦|米布丁|冰淇淋|提拉米苏|蛋挞|焦糖布丁|舒芙蕾|泡芙|丹麦酥|公主蛋糕|苹果派|蛋糕|布丁|奶昔|慕斯|班戟|铜锣烧|鲷鱼烧|汤圆|芋圆|糖水|甜汤|可丽饼|椰枣甜品|拿铁|芒果糯米饭")
 
 
 def _int(value, default=None):
