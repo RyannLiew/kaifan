@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>开饭 KAI FAN｜广州今天吃什么，按现实选一顿</title>
-  <meta name="description" content="开饭是广州本地的吃饭决定器：按你的片区、预算和场合，从 552 道风味里选出日常吃得到、也有广州现实门店的一顿。26 个觅食片区、66 家门店样本，还有国际饭地图和可选账号同步。">
+  <meta name="description" content="开饭是广州本地的吃饭决定器：按你的片区、人数、预算和场景，从 736 道风味里选出日常吃得到、也有广州现实门店的一顿。26 个觅食片区、66 家门店样本，还有国际饭地图和可选账号同步。">
   <link rel="canonical" href="http://8.138.98.67/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="开饭 KAI FAN">
   <meta property="og:title" content="开饭 KAI FAN｜广州今天吃什么，按现实选一顿">
-  <meta property="og:description" content="广州吃饭决定器：按片区、预算和场合，从 552 道风味里选一顿能落地到店的饭。26 个片区、66 家门店，还有广州国际饭地图。">
+  <meta property="og:description" content="广州吃饭决定器：按片区、人数、预算和场景，从 736 道风味里选一顿能落地到店的饭。26 个片区、66 家门店，还有广州国际饭地图。">
   <meta property="og:url" content="http://8.138.98.67/">
   <meta property="og:image" content="https://ryannliew.github.io/kaifan/og.png">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="开饭：在广州，今天吃什么？别纠结了，先开饭。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="开饭 KAI FAN｜广州今天吃什么，按现实选一顿">
-  <meta name="twitter:description" content="广州吃饭决定器：按片区、预算和场合，从 552 道风味里选一顿能落地到店的饭。">
+  <meta name="twitter:description" content="广州吃饭决定器：按片区、预算和场合，从 736 道风味里选一顿能落地到店的饭。">
   <meta name="twitter:image" content="https://ryannliew.github.io/kaifan/og.png">
   <meta name="theme-color" content="#F1F6F1">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -30,19 +30,20 @@
     (function () {
       var isPages = /(^|\.)github\.io$/i.test(location.hostname);
       var wantsStatic = /[?&]static=1(?:&|$)/.test(location.search);
-      if (isPages && !wantsStatic) location.replace("http://8.138.98.67/?v=20261220c" + (location.hash || ""));
+      if (isPages && !wantsStatic) location.replace("http://8.138.98.67/?v=20261220d" + (location.hash || ""));
     })();
   </script>
   <noscript><meta http-equiv="refresh" content="0;url=http://8.138.98.67/"></noscript>
-  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=20261220c" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261220c">
-  <link rel="stylesheet" href="styles-city.css?v=20261220c">
-  <link rel="stylesheet" href="styles-retheme.css?v=20261220c">
-  <script src="catalog.js?v=20261220c" defer></script>
-  <script src="app.js?v=20261220c" defer></script>
+  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=20261220d" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261220d">
+  <link rel="stylesheet" href="styles-city.css?v=20261220d">
+  <link rel="stylesheet" href="styles-retheme.css?v=20261220d">
+  <script src="catalog.js?v=20261220d" defer></script>
+  <script src="app.js?v=20261220d" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 
   <div class="script-warning" id="scriptWarning" role="alert" hidden>页面脚本没有加载成功，可能是浏览器缓存了旧版本。<button type="button" id="reloadPageBtn">刷新重试</button></div>
 
@@ -109,13 +110,13 @@
           <span class="h1-question">今天吃什么？</span>
           <span class="h1-answer">在广州，<em>先开饭。</em></span>
         </h1>
-        <p class="hero-lede">别纠结了。选一下你在广州的片区、预算和这顿饭的场合——开饭从广州日常吃得到、也有现实去处的风味里，给你一个今天就能出发的答案。</p>
+        <p class="hero-lede">别纠结了。选一下你在广州的片区、几个人、预算和这一顿是什么局——开饭从广州日常吃得到、也有现实去处的风味里，给你一个今天就能出发的答案。</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-large" href="#city">按广州现实选一顿 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-quiet btn-large" href="#world">先看广州国际饭地图 <span aria-hidden="true">✦</span></a>
         </div>
         <ul class="hero-facts" aria-label="开饭的广州数据">
-          <li><strong data-menu-count>552</strong><span>道风味</span></li>
+          <li><strong data-menu-count>736</strong><span>道风味</span></li>
           <li><strong data-area-count>26</strong><span>个觅食片区</span></li>
           <li><strong data-venue-count>46</strong><span>家现实门店</span></li>
           <li><strong data-district-count>8</strong><span>个广州城区</span></li>
@@ -191,6 +192,13 @@
       </div>
     </section>
 
+    <div class="food-ticker" aria-hidden="true">
+      <div class="food-ticker-track">
+        <span>食在广州</span><b>✦</b><span>得闲饮茶</span><b>✦</b><span>一盅两件，慢慢叹</span><b>✦</b><span>26 个片区 · 66 家店 · 736 道风味</span><b>✦</b><span>早茶 · 糖水 · 打边炉</span><b>✦</b><span>今日也要好好吃饭</span><b>✦</b>
+        <span>食在广州</span><b>✦</b><span>得闲饮茶</span><b>✦</b><span>一盅两件，慢慢叹</span><b>✦</b><span>26 个片区 · 66 家店 · 736 道风味</span><b>✦</b><span>早茶 · 糖水 · 打边炉</span><b>✦</b><span>今日也要好好吃饭</span><b>✦</b>
+      </div>
+    </div>
+
     <!-- 广州吃饭罗盘：先问现实条件，再给一顿饭的答案 -->
     <section class="section wrap city-section" id="city" aria-labelledby="cityTitle">
       <header class="section-head">
@@ -198,7 +206,7 @@
           <p class="eyebrow"><span class="eyebrow-num">01</span> 广州吃饭罗盘 <span class="eyebrow-rule" aria-hidden="true"></span></p>
           <h2 id="cityTitle">按广州的现实，<br>选一顿<em>今天能吃的。</em></h2>
         </div>
-        <p class="section-copy">不再从 552 道菜里抽盲盒。<br>先选你所在的片区、这顿饭的场合和预算，开饭再给你一条能落地到店的方向。</p>
+        <p class="section-copy">不再从 736 道菜里抽盲盒。<br>先选片区、人数、场合和预算；不登录也能选，登录后可以把常用选择存成「我的口味档案」。</p>
       </header>
 
       <div class="city-layout">
@@ -222,18 +230,30 @@
             </div>
           </div>
           <div class="city-field">
-            <div class="city-field-head"><span class="city-step">03</span><div><span class="city-label" id="cityPartyLabel">和谁吃？</span></div></div>
+            <div class="city-field-head"><span class="city-step">03</span><div><span class="city-label" id="cityPartyLabel">这一顿是什么局？</span><p class="city-help">不挑场合就是日常吃；约会 / 朋友 / 家人 / 商务会用来匹配门店。</p></div></div>
             <div class="chip-row" id="cityParties" role="group" aria-labelledby="cityPartyLabel">
-              <button class="chip" type="button" data-city-field="party" data-city-value="solo" aria-pressed="true">一个人</button>
-              <button class="chip" type="button" data-city-field="party" data-city-value="couple" aria-pressed="false">两个人</button>
+              <button class="chip" type="button" data-city-field="party" data-city-value="any" aria-pressed="true">不挑场合</button>
+              <button class="chip" type="button" data-city-field="party" data-city-value="date" aria-pressed="false">约会</button>
               <button class="chip" type="button" data-city-field="party" data-city-value="friends" aria-pressed="false">朋友聚餐</button>
               <button class="chip" type="button" data-city-field="party" data-city-value="family" aria-pressed="false">家人</button>
-              <button class="chip" type="button" data-city-field="party" data-city-value="date" aria-pressed="false">约会</button>
               <button class="chip" type="button" data-city-field="party" data-city-value="business" aria-pressed="false">商务</button>
             </div>
           </div>
           <div class="city-field">
-            <div class="city-field-head"><span class="city-step">04</span><div><span class="city-label" id="cityMoodLabel">今天想吃哪一类？</span></div></div>
+            <div class="city-field-head"><span class="city-step">04</span><div><span class="city-label" id="cityPeopleLabel">一共几位？</span><p class="city-help">按人数匹配适合的店，并估算参考总价。</p></div></div>
+            <div class="chip-row city-people-row" id="cityPeoples" role="group" aria-labelledby="cityPeopleLabel">
+              <button class="chip" type="button" data-city-field="people" data-city-value="1" aria-pressed="true">1 人</button>
+              <button class="chip" type="button" data-city-field="people" data-city-value="2" aria-pressed="false">2 人</button>
+              <button class="chip" type="button" data-city-field="people" data-city-value="3" aria-pressed="false">3 人</button>
+              <button class="chip" type="button" data-city-field="people" data-city-value="4" aria-pressed="false">4 人</button>
+              <button class="chip" type="button" data-city-field="people" data-city-value="5" aria-pressed="false">5 人</button>
+              <button class="chip" type="button" data-city-field="people" data-city-value="6" aria-pressed="false">6 人</button>
+              <button class="chip" type="button" data-city-field="people" data-city-value="7" aria-pressed="false">7 人</button>
+              <button class="chip" type="button" data-city-field="people" data-city-value="8" aria-pressed="false">8 人以上</button>
+            </div>
+          </div>
+          <div class="city-field">
+            <div class="city-field-head"><span class="city-step">05</span><div><span class="city-label" id="cityMoodLabel">今天想吃哪一类？</span></div></div>
             <div class="chip-row" id="cityMoods" role="group" aria-labelledby="cityMoodLabel">
               <button class="chip" type="button" data-city-field="mood" data-city-value="all" aria-pressed="true">都能吃</button>
               <button class="chip" type="button" data-city-field="mood" data-city-value="local" aria-pressed="false">老广日常</button>
@@ -244,18 +264,17 @@
             </div>
           </div>
           <div class="city-field">
-            <div class="city-field-head"><span class="city-step">05</span><div><span class="city-label" id="cityBudgetLabel">人均预算</span></div></div>
+            <div class="city-field-head"><span class="city-step">06</span><div><span class="city-label" id="cityBudgetLabel">人均预算上限</span><p class="city-help">会同时约束菜价和门店人均：不够就提示“预算已放宽”，不会硬说在预算内。</p></div></div>
             <div class="chip-row" id="cityBudgets" role="group" aria-labelledby="cityBudgetLabel">
               <button class="chip" type="button" data-city-field="budget" data-city-value="1" aria-pressed="false">¥30 内</button>
-              <button class="chip" type="button" data-city-field="budget" data-city-value="2" aria-pressed="false">¥30–60</button>
-              <button class="chip" type="button" data-city-field="budget" data-city-value="3" aria-pressed="false">¥60–100</button>
-              <button class="chip" type="button" data-city-field="budget" data-city-value="4" aria-pressed="false">¥100–200</button>
-              <button class="chip" type="button" data-city-field="budget" data-city-value="5" aria-pressed="false">¥200+</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="2" aria-pressed="false">¥60 内</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="3" aria-pressed="false">¥100 内</button>
+              <button class="chip" type="button" data-city-field="budget" data-city-value="4" aria-pressed="false">¥200 内</button>
               <button class="chip" type="button" data-city-field="budget" data-city-value="9" aria-pressed="true">不限</button>
             </div>
           </div>
           <fieldset class="city-field city-field-diet">
-            <legend><span class="city-step">06</span><span class="city-label">有忌口吗？</span><small>可多选，不选就是都能吃</small></legend>
+            <legend><span class="city-step">07</span><span class="city-label">有忌口吗？</span><small>可多选，不选就是都能吃</small></legend>
             <div class="chip-row" id="cityDiets">
               <button class="chip" type="button" data-city-diet="noSpicy" aria-pressed="false">不吃辣</button>
               <button class="chip" type="button" data-city-diet="noSeafood" aria-pressed="false">不吃海鲜</button>
@@ -397,7 +416,7 @@
       <header class="section-head">
         <div>
           <p class="eyebrow"><span class="eyebrow-num">05</span> 世界风味图鉴 <span class="eyebrow-rule" aria-hidden="true"></span></p>
-          <h2 id="menuTitle"><span data-menu-count>552</span> 道风味，<br>先认识，<em>再出发。</em></h2>
+          <h2 id="menuTitle"><span data-menu-count>736</span> 道风味，<br>先认识，<em>再出发。</em></h2>
         </div>
         <p class="section-copy">图鉴负责把世界摊开给你看，日常吃什么交给上面的罗盘。<br>搜一道菜，看它在广州能落到哪片街区。</p>
       </header>
@@ -422,7 +441,7 @@
       </div>
 
       <div class="menu-subbar">
-        <p class="menu-summary" id="menuSummary" aria-live="polite">552 道菜 · 46 个风味</p>
+        <p class="menu-summary" id="menuSummary" aria-live="polite">736 道菜 · 46 个风味</p>
         <div class="search-tries" aria-label="试试这些搜索">
           <span>试试</span>
           <button type="button" data-suggest="潮汕">潮汕</button>
@@ -452,11 +471,11 @@
     <div class="wrap footer-main">
       <div class="footer-about">
         <a class="brand brand-light" href="#today"><span class="brand-seal" aria-hidden="true">开</span><span class="brand-name">开饭<small>KAI FAN</small></span></a>
-        <p>开饭，是一个广州本地的吃饭决定器：把 <span data-menu-count>552</span> 道风味、真实觅食片区和藏在广州的异国料理放在一起。不登录也能用；登录后，「想吃」和吃饭记录会同步到云端。</p>
+        <p>开饭，是一个广州本地的吃饭决定器：把 <span data-menu-count>736</span> 道风味、真实觅食片区和藏在广州的异国料理放在一起。不登录也能用全部核心功能；登录后多一个「我的开饭」，想吃清单、饭历评分和口味档案会跟着账号走。</p>
       </div>
       <div class="footer-col"><h3>逛一逛</h3><a href="#city">广州吃饭罗盘</a><a href="#areas">广州觅食地图</a><a href="#world">广州国际饭</a><a href="#menu">世界风味图鉴</a></div>
       <div class="footer-col"><h3>数据与纠错</h3><button class="footer-link" type="button" data-open-report="site">发现信息有误？告诉我们</button><a href="#dataNote">数据来源说明</a><span id="footUpdated">数据更新于 2026.12.20</span><span>只推荐广州吃得到的饭</span></div>
-      <div class="footer-col"><h3>关于开饭</h3><a href="https://github.com/RyannLiew/kaifan" target="_blank" rel="noopener noreferrer">GitHub 源码 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span>阿里云后端 + GitHub Pages</span><span>不登录也能用 · 登录可同步</span></div>
+      <div class="footer-col"><h3>关于开饭</h3><button class="footer-link" type="button" data-open-account>我的开饭 / 登录注册</button><a href="https://github.com/RyannLiew/kaifan" target="_blank" rel="noopener noreferrer">GitHub 源码 <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a><span>阿里云后端 + GitHub Pages</span><span>不用登录也能用 · 登录后多一个我的开饭</span></div>
     </div>
     <div class="wrap footer-bottom"><span>© 2026 开饭 KAI FAN · 广州</span><span class="footer-motto">好好吃饭，就是今天最要紧的小事。</span><a href="#today">回到顶部 ↑</a></div>
   </footer>
@@ -506,7 +525,7 @@
         <button class="icon-btn" id="accountClose" type="button" aria-label="关闭账号窗口"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </header>
       <div id="accountBody"></div>
-      <p class="account-note">账号只用来同步「想吃」和吃饭记录，不需要手机号或邮箱。GitHub Pages 静态镜像仅支持本机记录，云端账号请用阿里云版。</p>
+      <p class="account-note">账号只用来保存「想吃」、饭历和口味档案，不需要手机号或邮箱。广州罗盘、地图、图鉴和八种工具不登录也能用；登录后多一个跨设备的「我的开饭」。GitHub Pages 静态镜像仅支持本机记录，云端账号请用阿里云版。</p>
     </div>
   </dialog>
 

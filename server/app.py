@@ -147,10 +147,34 @@ def _favorites_list(conn: sqlite3.Connection, user_id: int) -> list[dict]:
 
 def _history_list(conn: sqlite3.Connection, user_id: int, limit: int = 20) -> list[dict]:
     rows = conn.execute(
-        "SELECT id, dish_id, dish_name, venue_slug, area_slug, source, created_at FROM history WHERE user_id = ? ORDER BY id DESC LIMIT ?",
+        "SELECT id, dish_id, dish_name, venue_slug, area_slug, source, rating, rated_at, created_at FROM history WHERE user_id = ? ORDER BY id DESC LIMIT ?",
         (user_id, max(1, min(limit, 100))),
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+def _history_one(conn: sqlite3.Connection, history_id: int, user_id: int):
+    row = conn.execute(
+        "SELECT id, dish_id, dish_name, venue_slug, area_slug, source, rating, rated_at, created_at FROM history WHERE id = ? AND user_id = ?",
+        (history_id, user_id),
+    ).fetchone()
+    return dict(row) if row else None
+
+
+def _preferences_get(conn: sqlite3.Connection, user_id: int):
+    row = conn.execute("SELECT * FROM preferences WHERE user_id = ?", (user_id,)).fetchone()
+    if not row:
+        return None
+    return {
+        "area": row["default_area"] or "",
+        "meal": row["default_meal"] or "dinner",
+        "party": row["default_party"] or "any",
+        "people": int(row["default_people"] or 1),
+        "mood": row["default_mood"] or "all",
+        "budget": int(row["default_budget"] or 9),
+        "diets": parse_list(row["default_diets"]),
+        "updated_at": row["updated_at"],
+    }
 
 
 def _session_user(conn: sqlite3.Connection, token: str | None):
@@ -190,6 +214,7 @@ def _auth_payload(conn: sqlite3.Connection, user: dict, token: str | None = None
         "user": user,
         "favorites": _favorites_list(conn, user["id"]),
         "history": _history_list(conn, user["id"]),
+        "preferences": _preferences_get(conn, user["id"]),
     }
     return payload
 
@@ -598,7 +623,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                                (user["id"], dish_id, dish_name, venue_slug, area_slug, source, now_iso()))
             conn.execute("DELETE FROM history WHERE user_id=? AND id NOT IN (SELECT id FROM history WHERE user_id=? ORDER BY id DESC LIMIT 200)", (user["id"], user["id"]))
             conn.commit()
-            self.send_json(201, {"ok": True, "id": cur.lastrowid})
+            self.send_json(201, {"ok": True, "id": cur.lastrowid, "record": _history_one(conn, cur.lastrowid, user["id"])})
             return
         if method == "GET" and path == "/api/history":
             user = _session_user(conn, self._cookie_token())
@@ -606,6 +631,61 @@ class ApiHandler(BaseHTTPRequestHandler):
                 self.send_json(200, {"ok": True, "user": None, "history": []})
                 return
             self.send_json(200, {"ok": True, "user": user, "history": _history_list(conn, user["id"], 50)})
+            return
+        if method == "POST" and path == "/api/history/rate":
+            user = _session_user(conn, self._cookie_token())
+            if not user:
+                self.send_error_json(401, "login_required", "登录后才能给饭历打分。")
+                return
+            body = self._json_body()
+            try:
+                hid = int(body.get("id"))
+            except (TypeError, ValueError):
+                hid = None
+            if hid is None or hid <= 0:
+                self.send_error_json(422, "invalid_history", "缺少饭历记录 id。")
+                return
+            if _history_one(conn, hid, user["id"]) is None:
+                self.send_error_json(404, "history_not_found", "找不到这条吃饭记录。")
+                return
+            rating = body.get("rating")
+            if rating is not None:
+                try:
+                    rating = int(rating)
+                except (TypeError, ValueError):
+                    rating = 99
+                if rating not in (-1, 0, 1):
+                    self.send_error_json(422, "invalid_rating", "rating 只能是 -1、0、1 或 null。")
+                    return
+            conn.execute("UPDATE history SET rating=?, rated_at=? WHERE id=? AND user_id=?",
+                         (rating, now_iso() if rating is not None else None, hid, user["id"]))
+            conn.commit()
+            self.send_json(200, {"ok": True, "id": hid, "rating": rating})
+            return
+        if method == "POST" and path == "/api/preferences":
+            user = _session_user(conn, self._cookie_token())
+            if not user:
+                self.send_error_json(401, "login_required", "登录后才能保存口味档案。")
+                return
+            body = self._json_body()
+            req = recommend.clean_request(body)
+            if req["area"] and not conn.execute("SELECT 1 FROM areas WHERE slug = ?", (req["area"],)).fetchone():
+                self.send_error_json(422, "invalid_area", "找不到这个片区。")
+                return
+            conn.execute(
+                """INSERT INTO preferences(user_id,default_area,default_meal,default_party,default_people,
+                                           default_mood,default_budget,default_diets,updated_at)
+                   VALUES(?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(user_id) DO UPDATE SET
+                     default_area=excluded.default_area, default_meal=excluded.default_meal,
+                     default_party=excluded.default_party, default_people=excluded.default_people,
+                     default_mood=excluded.default_mood, default_budget=excluded.default_budget,
+                     default_diets=excluded.default_diets, updated_at=excluded.updated_at""",
+                (user["id"], req["area"], req["meal"], req["party"], req["people"], req["mood"],
+                 req["budget"], json_dump(req["diets"]), now_iso()),
+            )
+            conn.commit()
+            self.send_json(200, {"ok": True, "preferences": _preferences_get(conn, user["id"])})
             return
         if method == "POST" and path == "/api/reports":
             body = self._json_body()

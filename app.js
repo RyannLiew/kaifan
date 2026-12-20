@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const BUILD = "20261220c";
+  const BUILD = "20261220d";
   window.__KAIFAN_BUILD__ = BUILD;
   window.__KAIFAN_STARTED__ = true;
 
@@ -66,7 +66,7 @@
   const HARDY_RE = /肉|鸡|鸭|鹅|牛|羊|猪|鱼|虾|蟹|海鲜|排骨|火腿|培根|香肠|腊|肚|腰|肝|肺|血|骨|蹄|兔|鹿|鸽|海参|鲍|螺|蚝|蚵|蛎|鱿|章鱼|牛蛙|田螺|大肠|狮子头|肉骨茶|盆菜|火锅|烤全|烤乳|烤羊|烤牛|烧烤/;
   const SEAFOOD_RE = /鱼|虾|蟹|贝|螺|蚝|蚵|蛎|鱿|章鱼|海参|鲍|蛤|蚌|海蜇|海鲜|海胆|鲈|鳜|鲭|鲅|鳝|鳗|鳕|鲱|沙丁鱼|金枪鱼|龙虾|龙利|鱼子/;
   const SPICY_RE = /辣|麻婆|口水|钵钵|剁椒|酸汤|毛血旺|水煮|烤鱼|麻辣|香锅|辣子田螺|泡椒|牛蛙|口味虾|冬阴|咖喱|打抛|泡菜|部队锅|辣炒|哈里萨|沙克舒卡|纳什维尔|辣椒蟹|湘西|红油|担担面|钟水饺|甜水面|藤椒|椒麻|鸭血|血旺/;
-  const SWEET_RE = /提拉米苏|冰淇淋|蛋糕|布丁|双皮奶|焦糖|舒芙蕾|蛋挞|巴斯克|和果子|年糕|汤圆|芋圆|冰粉|糖油粑粑|甜醅|凤梨酥|奶黄包|马拉糕|驴打滚|艾窝窝|豌豆黄|定胜糕|雪衣豆沙|拔丝|糖水|冰沙|刨冰|奶茶|咖啡|拉西|酸奶|椰枣|巴克拉瓦|库纳法|炸香蕉|苹果派|可丽饼|铜锣烧|鲷鱼烧|伦教糕|熟梨糕|桂花糕|粘豆包|鲜花饼|炒鲜奶|仙人粄|反沙芋头|芋泥|清补凉|糯米糍|麻薯|麻糬|班戟|慕斯|奶昔|甜汤|甜点|甜品/;
+  const SWEET_RE = /提拉米苏|冰淇淋|蛋糕|布丁|双皮奶|焦糖|舒芙蕾|蛋挞|巴斯克|和果子|年糕|汤圆|芋圆|冰粉|糖油粑粑|甜醅|凤梨酥|奶黄包|马拉糕|驴打滚|艾窝窝|豌豆黄|定胜糕|雪衣豆沙|拔丝|糖水|冰沙|刨冰|奶茶|咖啡|拉西|酸奶|椰枣|巴克拉瓦|库纳法|炸香蕉|苹果派|可丽饼|铜锣烧|鲷鱼烧|伦教糕|熟梨糕|桂花糕|粘豆包|鲜花饼|炒鲜奶|仙人粄|反沙芋头|芋泥|清补凉|糯米糍|麻薯|麻糬|班戟|慕斯|奶昔|甜汤|甜点|甜品|姜撞奶|炸鲜奶|糍粑|糖葫芦|拿铁|泡芙|米布丁|丹麦酥|公主蛋糕/;
   const STAPLE_RE = /饭|炒饭|烩饭|煲仔饭|抓饭|焖饭|盖饭|盖浇|丼|寿司|饭团|粽|年糕|米糕|粿|糍粑|粥|面|粉|米线|河粉|粿条|馄饨|水饺|饺子|包子|烧麦|锅贴|烧饼|煎饼|馍|披萨|意面|乌冬|荞麦|凉皮|粉丝|春卷|卷饼|塔可|三明治|贝果|吐司|法棍|馕|面包|华夫|锅巴|面窝|煎包|油条/;
   const NON_STAPLE_RE = /粉蒸肉|米粉肉|粉条/;
   const SOUP_RE = /汤|羹|粥|豆花|豆腐脑|糊|汆/;
@@ -124,10 +124,16 @@
   }
 
   const MENU = [];
+  // 原 552 道的 id 0–551 保持不变；新增 more 从 552 起追加，旧收藏不会串菜。
+  const menuRecords = [];
   for (const region of catalog) {
-    for (const name of region.dishes) {
-      MENU.push({ id: MENU.length, name, region: region.region, icon: region.icon, kind: region.kind, area: region.area || "light" });
-    }
+    for (const name of region.dishes) menuRecords.push([region, name]);
+  }
+  for (const region of catalog) {
+    for (const name of region.more || []) menuRecords.push([region, name]);
+  }
+  for (const [region, name] of menuRecords) {
+    MENU.push({ id: MENU.length, name, region: region.region, icon: region.icon, kind: region.kind, area: region.area || "light" });
   }
   /* Mix areas and regions so the first page feels like a world menu, not one province. */
   const AREA_SEQUENCE = ["chinese", "asia", "europe", "mea", "americas", "light"];
@@ -146,9 +152,11 @@
   }
   const discoveryRank = new Map();
   let discoveryCounter = 0;
-  for (let round = 0; round < 12; round += 1) {
+  const longestRegion = Math.max(12, ...catalog.map((region) => region.dishes.length + (region.more || []).length));
+  for (let round = 0; round < longestRegion; round += 1) {
     for (const region of interleavedRegions) {
-      const dishName = region.dishes[round];
+      const allNames = region.dishes.concat(region.more || []);
+      const dishName = allNames[round];
       if (!dishName) continue;
       const dish = MENU.find((item) => item.region === region.region && item.name === dishName);
       if (dish) discoveryRank.set(dish.id, discoveryCounter++);
@@ -163,8 +171,8 @@
   let toolDishes = MENU;
   let CITY = null;
   const CITY_STATE = { areas: [], venues: [], groups: [], daily: [], worlds: [], sources: [], events: [], weather: null, stats: {}, regionGroups: {}, areaBySlug: new Map(), groupByKey: new Map(), api: false, ready: false };
-  const authState = { user: null, favorites: [], history: [], available: false, loaded: false };
-  const cityState = { area: "", meal: "dinner", party: "solo", mood: "all", budget: "9", diets: new Set(), loading: false, lastPick: null, alternateIndex: 0 };
+  const authState = { user: null, favorites: [], history: [], preferences: null, available: false, loaded: false };
+  const cityState = { area: "", meal: "dinner", party: "any", people: "1", mood: "all", budget: "9", diets: new Set(), loading: false, lastPick: null, alternateIndex: 0 };
 
   /* ---------- Local-only state ---------- */
   const saved = { wishlist: [], accepted: null };
@@ -506,8 +514,17 @@
     });
     window.addEventListener("resize", () => { if (window.innerWidth > 1080 && !mobileNav.hidden) closeMobileNav(); });
     document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !mobileNav.hidden) closeMobileNav(); });
-    window.addEventListener("scroll", () => header.classList.toggle("is-scrolled", window.scrollY > 8), { passive: true });
+    const progressBar = $("#scrollProgressBar");
+    const updateProgress = () => {
+      if (!progressBar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    };
+    window.addEventListener("scroll", () => { header.classList.toggle("is-scrolled", window.scrollY > 8); updateProgress(); }, { passive: true });
+    window.addEventListener("resize", updateProgress);
     header.classList.toggle("is-scrolled", window.scrollY > 8);
+    updateProgress();
 
     $("#openWishlist").addEventListener("click", openWishlist);
     $("#wishlistClose").addEventListener("click", () => closeDialog(wishlistDialog));
@@ -1476,7 +1493,8 @@
   const PARTY_TEXT = { any: "不挑场合", solo: "一个人", couple: "两个人", friends: "朋友聚餐", family: "家人", date: "约会", business: "商务" };
   const MOOD_TEXT = { all: "都能吃", local: "老广日常", cantonese: "老广日常", spicy: "辣一点", warm: "暖胃热乎", world: "异国风味", light: "轻食咖啡" };
   const DIET_TEXT = { noSpicy: "不吃辣", noSeafood: "不吃海鲜", veg: "素食" };
-  const BUDGET_TEXT = { 1: "¥30 内", 2: "¥30–60", 3: "¥60–100", 4: "¥100–200", 5: "¥200+", 9: "不限" };
+  const BUDGET_TEXT = { 1: "¥30 内", 2: "¥60 内", 3: "¥100 内", 4: "¥200 内", 5: "¥200 以上", 9: "不限" };
+  const BUDGET_CAPS = { 1: 30, 2: 60, 3: 100, 4: 200 };
   const WORLD_GROUP_KEYS = new Set(["japanese", "korean", "thai_viet", "southeast_asian", "south_asian", "middle_east", "african", "european", "american"]);
   const LOCAL_GROUP_KEYS = new Set(["cantonese", "chaoshan", "hakka", "hunan", "sichuan", "yunnan", "northern"]);
   const GOOD_FOR_TEXT = { solo: "一个人", couple: "两个人", friends: "朋友", family: "家人", date: "约会", business: "商务", night: "夜宵" };
@@ -1711,7 +1729,43 @@
     if (diets.includes("veg") && !flags.includes("veg")) return false;
     return true;
   }
-  function venueForLocal(dish, req, area) {
+  function budgetCapFor(value) { return BUDGET_CAPS[Number(value)] || null; }
+  function venuePriceMid(venue) {
+    const min = numberOrNull(venue && venue.price_min); const max = numberOrNull(venue && venue.price_max);
+    if (min === null && max === null) return null;
+    if (min === null) return max;
+    if (max === null) return min;
+    return (min + max) / 2;
+  }
+  function groupHasVenueLocal(group, areaSlug, cap) {
+    return CITY_STATE.venues.some((venue) => {
+      if (venue.group_key !== group) return false;
+      if (areaSlug && venue.area_slug !== areaSlug) return false;
+      if (cap !== null) { const mid = venuePriceMid(venue); return mid !== null && mid <= cap; }
+      return true;
+    });
+  }
+  function localSceneAllowed(req) {
+    let party = req.party || "any";
+    const people = Math.max(1, Number(req.people) || 1);
+    if (party === "solo" && people > 1) party = "any";
+    if (party === "couple") return ["date", "couple"];
+    if (party === "date") return ["date"];
+    if (["friends", "family", "business"].includes(party)) return [party];
+    return [];
+  }
+  function localGroupHasFit(group, areaSlug, allowed, cap = null) {
+    return CITY_STATE.venues.some((venue) => venue.group_key === group && (!areaSlug || venue.area_slug === areaSlug) && (venue.good_for || []).some((value) => allowed.includes(value)) && (cap === null || (venuePriceMid(venue) !== null && venuePriceMid(venue) <= cap)));
+  }
+  function peoplePartyText(req) {
+    const n = Math.max(1, Number(req.people) || 1);
+    const party = req.party || "any";
+    if (party === "solo") return "一个人";
+    if (party === "couple" && n === 2) return "两个人";
+    if (party === "any") return n === 1 ? "一个人" : n + " 人";
+    return n + " 人，" + (PARTY_TEXT[party] || party);
+  }
+  function venueForLocal(dish, req, area, cap = null) {
     let list = CITY_STATE.venues.filter((venue) => venue.group_key === dish.group_key);
     if (!list.length) return null;
     if (area) {
@@ -1722,11 +1776,29 @@
       const tagged = list.filter((venue) => (CITY_STATE.areaBySlug.get(venue.area_slug)?.groups || []).includes(venue.group_key));
       if (tagged.length) list = tagged;
     }
+    if (cap !== null) {
+      const fits = list.filter((venue) => { const mid = venuePriceMid(venue); return mid !== null && mid <= cap; });
+      if (!fits.length) return null;
+      list = fits;
+    }
     if (req.meal !== "any") { const mealMatch = list.filter((venue) => (venue.meals || []).includes(req.meal)); if (mealMatch.length) list = mealMatch; }
-    if (req.party && req.party !== "any" && req.party !== "solo") {
-      const allowed = req.party === "couple" ? ["couple", "date"] : [req.party];
+    let party = req.party || "any";
+    const people = Math.max(1, Number(req.people) || 1);
+    if (party === "solo" && people > 1) party = "any";
+    let allowed = null;
+    if (party === "couple") allowed = ["couple", "date"];
+    else if (party === "date") allowed = ["date"];
+    else if (["friends", "family", "business"].includes(party)) allowed = [party];
+    if (allowed) {
       const partyMatch = list.filter((venue) => (venue.good_for || []).some((value) => allowed.includes(value)));
       if (partyMatch.length) list = partyMatch;
+    }
+    if (people >= 5 && ["any", "friends", "family", "business"].includes(party)) {
+      const groupFriendly = list.filter((venue) => (venue.good_for || []).some((value) => ["friends", "family", "business"].includes(value)));
+      if (groupFriendly.length) list = groupFriendly;
+    } else if (people === 1 && ["any", "solo"].includes(party)) {
+      const soloFriendly = list.filter((venue) => (venue.good_for || []).includes("solo"));
+      if (soloFriendly.length) list = soloFriendly;
     }
     const high = list.filter((venue) => venue.confidence === "high");
     if (high.length) list = high;
@@ -1742,28 +1814,39 @@
     }
     return list[list.length - 1];
   }
-  function cityWhyLocal(req, dish, venue, area) {
+  function cityWhyLocal(req, dish, venue, area, flags = null) {
     const parts = [];
-    if (req.area && area) parts.push(`在${area.name}附近`);
-    if (req.meal !== "any") parts.push(MEAL_TEXT[req.meal] || "这一顿");
-    if (req.mood !== "all") parts.push(`想吃${MOOD_TEXT[req.mood] || req.mood}`);
-    if (Number(req.budget) !== 9) parts.push(`人均控制在 ${BUDGET_TEXT[req.budget] || ""}`);
-    if (req.diets.length) parts.push(`避开${req.diets.map((key) => DIET_TEXT[key] || key).join("、")}`);
+    const mealOk = !flags || flags.useMeal; const moodOk = !flags || flags.useMood; const budgetOk = !flags || flags.useBudget;
+    if (req.area && area) parts.push("在" + area.name + "附近");
+    if (req.meal !== "any") parts.push(mealOk ? (MEAL_TEXT[req.meal] || "这一顿") : "时段先不设限");
+    parts.push(peoplePartyText(req));
+    if (req.mood !== "all") parts.push(moodOk ? ("想吃" + (MOOD_TEXT[req.mood] || req.mood)) : "口味方向先不设限");
+    if (Number(req.budget) !== 9) parts.push(budgetOk ? ("人均控制在 " + (BUDGET_TEXT[req.budget] || "")) : "预算先不设限");
+    if (req.diets.length) parts.push("避开" + req.diets.map((key) => DIET_TEXT[key] || key).join("、"));
     const lead = parts.length ? parts.join("，") : "今天不知道吃什么";
-    if (venue) return `${lead}。先从「${dish.name}」开始；同菜系门店可先去${area && area.name ? area.name + "的" : ""}${venue.name}，具体菜品与营业以门店为准。`;
-    if (area) return `${lead}。先从「${dish.name}」开始，到${area.name}一带找一家${groupLabelFor(dish.group_key)}（具体门店以地图为准）。`;
-    return `${lead}。先从「${dish.name}」开始，这是一道在广州日常吃得到的${groupLabelFor(dish.group_key)}。`;
+    if (venue) return lead + "。先从「" + dish.name + "」开始；同菜系门店可先去" + (area && area.name ? area.name + "的" : "") + venue.name + "，具体菜品与营业以门店为准。";
+    if (area) return lead + "。先从「" + dish.name + "」开始，到" + area.name + "一带找一家" + groupLabelFor(dish.group_key) + "（具体门店以地图为准）。";
+    return lead + "。先从「" + dish.name + "」开始，这是一道在广州日常吃得到的" + groupLabelFor(dish.group_key) + "。";
   }
   function localCityPick(payload) {
-    const req = { area: payload.area || "", meal: payload.meal || "any", party: payload.party || "any", mood: payload.mood || "all", budget: Number(payload.budget) || 9, diets: Array.isArray(payload.diets) ? payload.diets : [], excludes: Array.isArray(payload.exclude) ? payload.exclude : [] };
+    const req = { area: payload.area || "", meal: payload.meal || "any", party: payload.party || "any", people: Math.max(1, Math.min(20, Number(payload.people) || 1)), mood: payload.mood || "all", budget: Number(payload.budget) || 9, diets: Array.isArray(payload.diets) ? payload.diets : [], excludes: Array.isArray(payload.exclude) ? payload.exclude : [] };
     const requestedArea = CITY_STATE.areaBySlug.get(req.area) || null;
+    const sceneAllowed = localSceneAllowed(req);
+    const sceneRequired = sceneAllowed.length > 0 && CITY_STATE.venues.some((venue) => (venue.good_for || []).some((value) => sceneAllowed.includes(value)));
+    const groupPeopleAllowed = req.people >= 5 && ["any", "friends", "family", "business"].includes(req.party) ? ["friends", "family", "business"] : [];
+    const groupPeopleRequired = groupPeopleAllowed.length > 0 && CITY_STATE.venues.some((venue) => (venue.good_for || []).some((value) => groupPeopleAllowed.includes(value)));
     const stageFlags = [[1,1,1,1],[1,0,1,1],[1,1,0,1],[1,0,0,1],[1,1,1,0],[1,0,1,0],[1,1,0,0],[1,0,0,0],[0,1,1,1],[0,0,1,1],[0,1,0,1],[0,0,0,1],[0,1,1,0],[0,0,1,0],[0,1,0,0],[0,0,0,0]];
     let flags = null; let candidates = [];
     for (const [useArea, useBudget, useMeal, useMood] of stageFlags) {
+      const areaSlug = useArea && requestedArea ? requestedArea.slug : null;
+      const cap = useBudget ? budgetCapFor(req.budget) : null;
       const list = CITY_STATE.daily.filter((dish) => {
         if (!localDietMatches(dish, req.diets)) return false;
-        if (useArea && requestedArea && !requestedArea.groups.includes(dish.group_key)) return false;
+        if (areaSlug && !requestedArea.groups.includes(dish.group_key)) return false;
         if (useBudget && req.budget !== 9 && Number(dish.price_tier || 2) > req.budget) return false;
+        if (areaSlug || cap !== null) { if (!groupHasVenueLocal(dish.group_key, areaSlug, cap)) return false; }
+        if (sceneRequired && !localGroupHasFit(dish.group_key, areaSlug, sceneAllowed, cap)) return false;
+        if (groupPeopleRequired && !localGroupHasFit(dish.group_key, areaSlug, groupPeopleAllowed, cap)) return false;
         if (useMeal && req.meal !== "any" && !(dish.meals || []).includes(req.meal)) return false;
         if (useMood && !localMoodMatches(dish, req.mood)) return false;
         return true;
@@ -1777,16 +1860,21 @@
     if (req.budget !== 9 && !useBudget) relaxed.push("预算");
     if (req.meal !== "any" && !useMeal) relaxed.push("时段");
     if (req.mood !== "all" && !useMood) relaxed.push("口味方向");
-    if (requestedArea && useArea) {
-      const supported = candidates.filter((dish) => venueForLocal(dish, req, requestedArea));
+    const cap = useBudget ? budgetCapFor(req.budget) : null;
+    const outArea = useArea ? requestedArea : null;
+    if (outArea || cap !== null) {
+      const supported = candidates.filter((dish) => venueForLocal(dish, req, outArea, cap));
       if (supported.length) candidates = supported;
     }
+    if (["lunch", "dinner", "late"].includes(req.meal)) { const nonSweet = candidates.filter((dish) => roleOf(dish) !== "sweet"); if (nonSweet.length) candidates = nonSweet; }
     const fresh = candidates.filter((dish) => !req.excludes.includes(dish.id));
     const pool = fresh.length ? fresh : candidates.slice();
     const weight = (dish) => {
       let value = Math.max(1, Number(dish.daily_score || 1));
-      if (requestedArea && requestedArea.groups.includes(dish.group_key)) value *= 1.35;
-      if (venueForLocal(dish, req, useArea ? requestedArea : null)) value *= 1.5;
+      if (outArea && outArea.groups.includes(dish.group_key)) value *= 1.35;
+      if (venueForLocal(dish, req, outArea, cap)) value *= 1.5;
+      if (req.budget !== 9 && !useBudget) value *= Math.max(0.35, 1 - (Number(dish.price_tier || 2) - 1) * 0.18);
+      if (["lunch", "dinner", "late"].includes(req.meal) && roleOf(dish) === "sweet") value *= 0.35;
       return value;
     };
     const chosen = []; const working = pool.slice();
@@ -1799,13 +1887,15 @@
       for (const dish of candidates) { if (chosen.length >= 3) break; if (!chosen.some((item) => item.id === dish.id)) chosen.push(dish); }
     }
     const items = chosen.map((dish) => {
-      const venue = venueForLocal(dish, req, useArea ? requestedArea : null);
+      const venue = venueForLocal(dish, req, outArea, cap);
       let area = venue ? CITY_STATE.areaBySlug.get(venue.area_slug) : (useArea ? requestedArea : null);
       if (!area) area = CITY_STATE.areas.find((entry) => entry.groups.includes(dish.group_key)) || null;
       return { dish, venue: venue || null, area: area || null };
     });
     const main = items[0];
-    main.why = cityWhyLocal(req, main.dish, main.venue, main.area);
+    if (sceneAllowed.length && main.venue && !(main.venue.good_for || []).some((value) => sceneAllowed.includes(value)) && !relaxed.includes("场景")) relaxed.push("场景");
+    if (groupPeopleRequired && main.venue && !(main.venue.good_for || []).some((value) => groupPeopleAllowed.includes(value)) && !relaxed.includes("人数")) relaxed.push("人数");
+    main.why = cityWhyLocal(req, main.dish, main.venue, main.area, flags);
     for (let i = 1; i < items.length; i += 1) items[i].why = "这是同一组条件里的另一个顺路选择。";
     return { ok: true, source: "local", request: req, dish: main.dish, venue: main.venue, area: main.area, why: main.why, relaxed, alternatives: items.slice(1) };
   }
@@ -1813,9 +1903,25 @@
     const parts = [];
     if (req.area) { const area = CITY_STATE.areaBySlug.get(req.area); if (area) parts.push(area.name); }
     if (req.meal && req.meal !== "any") parts.push(MEAL_TEXT[req.meal] || req.meal);
+    parts.push(peoplePartyText(req));
     if (req.mood && req.mood !== "all") parts.push(MOOD_TEXT[req.mood] || req.mood);
-    if (Number(req.budget) !== 9) parts.push(`人均 ${BUDGET_TEXT[req.budget] || ""}`);
+    if (Number(req.budget) !== 9) parts.push("人均 " + (BUDGET_TEXT[req.budget] || ""));
+    if (Array.isArray(req.diets) && req.diets.length) parts.push(req.diets.map((key) => DIET_TEXT[key] || key).join("、"));
     return parts.join(" · ") || "全广州 · 都能吃";
+  }
+  function cityBillText(venue, people) {
+    if (!venue) return "";
+    const n = Math.max(1, Number(people) || 1);
+    const min = numberOrNull(venue.price_min); const max = numberOrNull(venue.price_max);
+    if (min !== null && max !== null) return "按 " + n + " 人参考 ¥" + Math.round(min * n) + "–" + Math.round(max * n);
+    if (min !== null) return "按 " + n + " 人参考 ¥" + Math.round(min * n) + " 起";
+    if (max !== null) return "按 " + n + " 人参考 ¥" + Math.round(max * n) + " 内";
+    return "按 " + n + " 人 · 人均以门店为准";
+  }
+  function cityFitText(venue) {
+    const list = Array.isArray(venue && venue.good_for) ? venue.good_for : [];
+    if (!list.length) return "";
+    return "适合：" + list.slice(0, 4).map((key) => GOOD_FOR_TEXT[key] || key).join(" / ");
   }
   function cityVenuePriceText(venue) {
     if (!venue) return "";
@@ -1834,7 +1940,7 @@
     if (go) go.disabled = true;
     if (form) form.setAttribute("aria-busy", "true");
     if (out) { out.classList.remove("is-ready"); out.classList.add("is-loading"); out.innerHTML = `<div class="city-loading" role="status"><span class="city-spinner" aria-hidden="true"></span><span>正在按广州现实翻菜单…</span></div>`; }
-    const payload = { area: cityState.area, meal: cityState.meal, party: cityState.party, mood: cityState.mood, budget: Number(cityState.budget), diets: Array.from(cityState.diets), exclude: excludeIds };
+    const payload = { area: cityState.area, meal: cityState.meal, party: cityState.party, people: Number(cityState.people) || 1, mood: cityState.mood, budget: Number(cityState.budget), diets: Array.from(cityState.diets), exclude: excludeIds };
     let result = null; let failure = "";
     if (CITY_STATE.api) {
       try {
@@ -1871,7 +1977,9 @@
     let placeHtml;
     if (venue) {
       const price = cityVenuePriceText(venue);
-      placeHtml = `<div class="pick-place"><div class="pick-place-label">去哪吃 · 同菜系参考</div><div class="pick-place-title"><strong>${escHtml(venue.name)}</strong><span>${escHtml(venue.cuisine_label || groupLabel)}${venue.area_name ? " · " + escHtml(venue.area_name) : ""}</span></div>${venue.address ? `<span class="pick-address">${escHtml(venue.address)}</span>` : ""}<div class="pick-place-meta"><span>${escHtml(price)}</span>${venue.metro ? `<span>${escHtml(venue.metro)}</span>` : ""}${venue.must_try && venue.must_try.length ? `<span>可以试：${escHtml(venue.must_try.slice(0, 2).join("、"))}</span>` : ""}</div><a class="pick-map" href="${escHtml(amapSearchUrl(venue.name))}" target="_blank" rel="noopener noreferrer">高德地图查路线 ↗</a></div>`;
+      const pickPeople = Math.max(1, Number(pk.request && pk.request.people) || Number(cityState.people) || 1);
+      const bill = cityBillText(venue, pickPeople); const fit = cityFitText(venue);
+      placeHtml = `<div class="pick-place"><div class="pick-place-label">去哪吃 · 同菜系参考</div><div class="pick-place-title"><strong>${escHtml(venue.name)}</strong><span>${escHtml(venue.cuisine_label || groupLabel)}${venue.area_name ? " · " + escHtml(venue.area_name) : ""}</span></div>${venue.address ? `<span class="pick-address">${escHtml(venue.address)}</span>` : ""}<div class="pick-place-meta"><span>${escHtml(price)}</span><span class="pick-bill">${escHtml(bill)}</span>${fit ? `<span class="pick-fit">${escHtml(fit)}</span>` : ""}${venue.metro ? `<span>${escHtml(venue.metro)}</span>` : ""}${venue.must_try && venue.must_try.length ? `<span>可以试：${escHtml(venue.must_try.slice(0, 2).join("、"))}</span>` : ""}</div><a class="pick-map" href="${escHtml(amapSearchUrl(venue.name))}" target="_blank" rel="noopener noreferrer">高德地图查路线 ↗</a></div>`;
     } else {
       placeHtml = `<div class="pick-place"><div class="pick-place-label">去哪吃 · 同菜系参考</div><div class="pick-place-title"><strong>${escHtml(area ? area.name : "广州")}一带</strong><span>${escHtml(groupLabel)}</span></div><span class="pick-address">${area && area.metro ? "地铁：" + escHtml(area.metro) : "这一带的公开门店样本还不够细，出发前请用地图确认。"}</span><a class="pick-map" href="${escHtml(amapSearchUrl(area ? area.name : "广州 " + groupLabel))}" target="_blank" rel="noopener noreferrer">高德地图搜这一带 ↗</a></div>`;
     }
@@ -1986,14 +2094,14 @@
   }
 
 
-  /* ---------- Accounts: optional cloud sync ---------- */
+  /* ---------- Accounts: optional cloud sync + personal center ---------- */
   function renderAccountButton() {
     const button = $("#accountBtn"); const label = $("#accountLabel");
     if (!button || !label) return;
     const user = authState.user;
     button.classList.toggle("is-logged-in", Boolean(user));
-    label.textContent = user ? user.username : "登录";
-    button.setAttribute("aria-label", user ? `已登录 ${user.username}，打开账号` : "登录开饭，同步收藏");
+    label.textContent = user ? "我的开饭" : "登录 / 注册";
+    button.setAttribute("aria-label", user ? `已登录 ${user.username}，打开我的开饭` : "登录 / 注册：同步想吃、饭历和口味档案");
   }
   function mergeServerFavorites(favorites) {
     let changed = false;
@@ -2008,9 +2116,13 @@
     authState.user = payload.user || null;
     authState.favorites = Array.isArray(payload.favorites) ? payload.favorites : [];
     authState.history = Array.isArray(payload.history) ? payload.history : [];
+    authState.preferences = payload.preferences || null;
     authState.available = Boolean(CITY_STATE.api);
     authState.loaded = true;
-    if (authState.user) mergeServerFavorites(authState.favorites);
+    if (authState.user) {
+      mergeServerFavorites(authState.favorites);
+      if (authState.preferences) applyPreferencesToCity(authState.preferences);
+    }
     renderAccountButton();
   }
   async function loadAuthState() {
@@ -2030,40 +2142,144 @@
   function historySourceLabel(source) {
     return ({ city: "广州罗盘", accept: "今日推荐", site: "开饭推荐", tool: "食运工具" })[source] || "开饭推荐";
   }
+  function prefAllowedParty(party) { return ["any", "date", "friends", "family", "business"].includes(party) ? party : "any"; }
+  function prefFormState() {
+    const p = authState.preferences;
+    if (p) return { area: p.area || "", meal: p.meal || "dinner", party: prefAllowedParty(p.party), people: Math.max(1, Math.min(8, Number(p.people) || 1)), mood: p.mood || "all", budget: Number(p.budget) || 9, diets: Array.isArray(p.diets) ? p.diets : [] };
+    return { area: cityState.area || "", meal: ["breakfast", "lunch", "tea", "dinner", "late"].includes(cityState.meal) ? cityState.meal : "dinner", party: prefAllowedParty(cityState.party), people: Math.max(1, Math.min(8, Number(cityState.people) || 1)), mood: cityState.mood || "all", budget: Number(cityState.budget) || 9, diets: Array.from(cityState.diets) };
+  }
+  function prefSummaryText(prefs = authState.preferences) {
+    if (!prefs) return "还没有保存口味档案。保存后，下次登录会自动带入广州罗盘。";
+    const area = prefs.area ? CITY_STATE.areaBySlug.get(prefs.area) : null;
+    const parts = [area ? area.name : "全广州", MEAL_TEXT[prefs.meal] || "晚餐", peoplePartyText({ party: prefAllowedParty(prefs.party), people: prefs.people || 1 }), "人均 " + (BUDGET_TEXT[prefs.budget] || "不限")];
+    if (Array.isArray(prefs.diets) && prefs.diets.length) parts.push(prefs.diets.map((key) => DIET_TEXT[key] || key).join("、"));
+    return parts.join(" · ");
+  }
+  function prefAreaOptionsHTML(selected) {
+    const byDistrict = new Map();
+    for (const area of CITY_STATE.areas) { const district = area.district || "广州"; if (!byDistrict.has(district)) byDistrict.set(district, []); byDistrict.get(district).push(area); }
+    let html = "<option value=\"\">全广州 · 不限片区</option>";
+    for (const [district, areas] of byDistrict) {
+      html += `<optgroup label="${escHtml(district)}">${areas.map((area) => `<option value="${escHtml(area.slug)}"${area.slug === selected ? " selected" : ""}>${escHtml(area.name)}</option>`).join("")}</optgroup>`;
+    }
+    return html;
+  }
+  function prefOptionsHTML(map, selected) {
+    return Object.entries(map).map(([value, label]) => `<option value="${escHtml(value)}"${String(value) === String(selected) ? " selected" : ""}>${escHtml(label)}</option>`).join("");
+  }
+  function prefFormHTML(p) {
+    const meals = { breakfast: MEAL_TEXT.breakfast, lunch: MEAL_TEXT.lunch, tea: MEAL_TEXT.tea, dinner: MEAL_TEXT.dinner, late: MEAL_TEXT.late };
+    const parties = { any: PARTY_TEXT.any, date: PARTY_TEXT.date, friends: PARTY_TEXT.friends, family: PARTY_TEXT.family, business: PARTY_TEXT.business };
+    const moods = { all: MOOD_TEXT.all, local: MOOD_TEXT.local, spicy: MOOD_TEXT.spicy, warm: MOOD_TEXT.warm, world: MOOD_TEXT.world, light: MOOD_TEXT.light };
+    const budgets = { 1: BUDGET_TEXT[1], 2: BUDGET_TEXT[2], 3: BUDGET_TEXT[3], 4: BUDGET_TEXT[4], 9: BUDGET_TEXT[9] };
+    const peoples = {}; for (let i = 1; i <= 8; i += 1) peoples[i] = i === 8 ? "8 人以上" : i + " 人";
+    return `<form class="pref-form" id="prefForm" novalidate>
+      <p class="pref-intro">这份档案保存在账号里。登录状态下会自动带入上面的广州罗盘；换一台设备登录也能用回来。</p>
+      <div class="pref-grid">
+        <label class="pref-field"><span>默认片区</span><select class="form-input" id="prefArea">${prefAreaOptionsHTML(p.area)}</select></label>
+        <label class="pref-field"><span>默认人数</span><select class="form-input" id="prefPeople">${prefOptionsHTML(peoples, p.people)}</select></label>
+        <label class="pref-field"><span>默认时段</span><select class="form-input" id="prefMeal">${prefOptionsHTML(meals, p.meal)}</select></label>
+        <label class="pref-field"><span>默认场景</span><select class="form-input" id="prefParty">${prefOptionsHTML(parties, p.party)}</select></label>
+        <label class="pref-field"><span>默认口味</span><select class="form-input" id="prefMood">${prefOptionsHTML(moods, p.mood)}</select></label>
+        <label class="pref-field"><span>默认预算上限</span><select class="form-input" id="prefBudget">${prefOptionsHTML(budgets, p.budget)}</select></label>
+      </div>
+      <fieldset class="pref-diets"><legend>默认忌口 <small>可多选，不选就是都能吃</small></legend><div class="chip-row">${Object.entries(DIET_TEXT).map(([key, label]) => `<label class="check-chip"><input type="checkbox" name="prefDiet" value="${key}"${p.diets.includes(key) ? " checked" : ""}><span>${label}</span></label>`).join("")}</div></fieldset>
+      <div class="pref-actions"><button class="btn btn-primary btn-small" id="prefSave" type="submit">保存口味档案</button><button class="btn btn-outline btn-small" id="prefApply" type="button">用这份档案去选一顿</button><span class="form-status" id="prefStatus" role="status"></span></div>
+    </form>`;
+  }
+  function historyRatingHTML(item) {
+    if (item.id === undefined || item.id === null) return "";
+    const rating = item.rating === null || item.rating === undefined ? null : Number(item.rating);
+    const labels = [[1, "好吃"], [0, "一般"], [-1, "踩雷"]];
+    return `<div class="history-rate" role="group" aria-label="给这顿饭打分">${labels.map(([value, label]) => `<button class="history-rate-btn" type="button" data-rate="${value}" aria-pressed="${rating === value}" aria-label="这顿${label}">${label}</button>`).join("")}</div>`;
+  }
   function accountProfileHTML() {
     const user = authState.user;
     if (!user) return "";
-    const history = (authState.history || []).slice(0, 6);
+    const history = (authState.history || []).slice(0, 8);
     const historyHtml = history.length ? `<ul class="history-list">${history.map((item) => {
       const dish = validId(Number(item.dish_id)) ? MENU[Number(item.dish_id)] : null;
       const venue = item.venue_slug ? CITY_STATE.venues.find((entry) => entry.slug === item.venue_slug) : null;
       const area = item.area_slug ? CITY_STATE.areaBySlug.get(item.area_slug) : null;
-      return `<li class="history-item"><span class="history-dot" aria-hidden="true">${escHtml(dish ? dish.icon : "🍽️")}</span><div class="history-copy"><strong>${escHtml(item.dish_name || (dish && dish.name) || "一顿好饭")}</strong><small>${escHtml(venue ? venue.name : area ? area.name : "广州")} · ${escHtml(historySourceLabel(item.source || "site"))}</small></div><span class="history-time">${escHtml(historyWhen(item.created_at))}</span></li>`;
-    }).join("")}</ul>` : `<p class="account-empty">还没有吃饭记录。去上面的广州罗盘选一顿，点「就吃这个」就会记下来。</p>`;
+      return `<li class="history-item" data-history-id="${item.id === undefined || item.id === null ? "" : escHtml(item.id)}"><span class="history-dot" aria-hidden="true">${escHtml(dish ? dish.icon : "🍽️")}</span><div class="history-copy"><strong>${escHtml(item.dish_name || (dish && dish.name) || "一顿好饭")}</strong><small>${escHtml(venue ? venue.name : area ? area.name : "广州")} · ${escHtml(historySourceLabel(item.source || "site"))}</small></div><span class="history-time">${escHtml(historyWhen(item.created_at))}</span>${historyRatingHTML(item)}</li>`;
+    }).join("")}</ul>` : `<p class="account-empty">还没有吃饭记录。去广州罗盘选一顿，点「就吃这个」就会记下来；之后可以在这里给它打分。</p>`;
+    const pref = prefFormState();
     return `<div class="account-profile">
-      <p class="account-hello">你好，<strong>${escHtml(user.username)}</strong>。你的「想吃」和吃饭记录已经在这台设备上，也会同步到云端。</p>
-      <div class="account-stats"><div class="account-stat"><strong>${saved.wishlist.length}</strong><span>道想吃</span></div><div class="account-stat"><strong>${(authState.history || []).length}</strong><span>次吃饭记录</span></div></div>
-      <div><p class="form-label">最近吃过</p>${historyHtml}</div>
+      <div class="account-banner"><span class="account-banner-kicker">已登录 · 登录专属</span><strong>这里是登录后多出来的「我的开饭」</strong><p>广州罗盘、觅食地图、国际饭地图、736 道图鉴和 8 种工具，<b>不登录也能直接用</b>。<br>登录后新增：想吃清单云端同步、饭历与评分、口味档案（片区 / 人数 / 预算 / 忌口），换设备也还在。</p></div>
+      <p class="account-hello">你好，<strong>${escHtml(user.username)}</strong>。这些数据已经跟着账号走，不只是这台设备。</p>
+      <div class="account-stats"><div class="account-stat"><strong>${saved.wishlist.length}</strong><span>道想吃 · 云端同步</span></div><div class="account-stat"><strong>${(authState.history || []).length}</strong><span>条饭历记录</span></div><div class="account-stat"><strong>${authState.preferences ? "已存" : "未设"}</strong><span>我的口味档案</span></div></div>
+      <section class="account-section"><div class="account-section-head"><div><h3>我的口味档案</h3><p class="pref-summary">${escHtml(prefSummaryText(authState.preferences))}</p></div></div>${prefFormHTML(pref)}</section>
+      <section class="account-section"><div class="account-section-head"><div><h3>最近饭历</h3><p>吃完点一下「好吃 / 一般 / 踩雷」；以后再按我的档案选，会参考你的口味。</p></div></div>${historyHtml}</section>
       <div class="account-actions"><button class="btn btn-primary btn-small" id="accountOpenWishlist" type="button">打开想吃清单</button><button class="btn btn-outline btn-small" id="accountLogout" type="button">退出登录</button></div>
     </div>`;
+  }
+  function collectPrefForm(form) {
+    const val = (selector) => { const el = form ? form.querySelector(selector) : null; return el ? el.value : ""; };
+    return { area: val("#prefArea"), meal: val("#prefMeal") || "dinner", party: prefAllowedParty(val("#prefParty")), people: Math.max(1, Math.min(20, Number(val("#prefPeople")) || 1)), mood: val("#prefMood") || "all", budget: Number(val("#prefBudget")) || 9, diets: form ? Array.from(form.querySelectorAll("input[name=prefDiet]:checked")).map((input) => input.value) : [] };
+  }
+  function applyPreferencesToCity(prefs) {
+    if (!prefs) return;
+    cityState.area = prefs.area && CITY_STATE.areaBySlug.has(prefs.area) ? prefs.area : "";
+    if (["breakfast", "lunch", "tea", "dinner", "late"].includes(prefs.meal)) cityState.meal = prefs.meal;
+    cityState.party = prefAllowedParty(prefs.party);
+    cityState.people = String(Math.max(1, Math.min(8, Number(prefs.people) || 1)));
+    if (["all", "local", "spicy", "warm", "world", "light"].includes(prefs.mood)) cityState.mood = prefs.mood;
+    cityState.budget = String([1, 2, 3, 4, 9].includes(Number(prefs.budget)) ? Number(prefs.budget) : 9);
+    cityState.diets = new Set((prefs.diets || []).filter((key) => DIET_TEXT[key]));
+    const areaSelect = $("#cityArea"); if (areaSelect) areaSelect.value = cityState.area;
+    syncCityControls();
+    resetCityResult();
+  }
+  function bindAccountProfile() {
+    const form = $("#prefForm");
+    if (form) {
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const status = $("#prefStatus"); const submit = $("#prefSave");
+        if (!authState.user || !CITY_STATE.api) return;
+        if (submit) submit.disabled = true;
+        if (status) { status.classList.remove("is-error"); status.textContent = "正在保存…"; }
+        try {
+          const res = await fetch("api/preferences", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, credentials: "same-origin", body: JSON.stringify(collectPrefForm(form)) });
+          const data = await res.json();
+          if (!res.ok || !data.ok) { if (status) { status.classList.add("is-error"); status.textContent = (data && data.error && data.error.message) || "保存失败，请稍后再试。"; } if (submit) submit.disabled = false; return; }
+          authState.preferences = data.preferences;
+          applyPreferencesToCity(data.preferences);
+          toast("口味档案已保存，广州罗盘已自动带入。");
+          const panel = accountDialog.querySelector(".dialog-panel"); const top = panel ? panel.scrollTop : 0;
+          renderAccountDialog("profile");
+          const nextPanel = accountDialog.querySelector(".dialog-panel"); if (nextPanel) nextPanel.scrollTop = top;
+        } catch (_) { if (status) { status.classList.add("is-error"); status.textContent = "网络开小差了，请稍后再试。"; } if (submit) submit.disabled = false; }
+      });
+    }
+    const applyButton = $("#prefApply");
+    if (applyButton) applyButton.addEventListener("click", () => {
+      const formNow = $("#prefForm"); if (!formNow) return;
+      applyPreferencesToCity(collectPrefForm(formNow));
+      closeDialog(accountDialog);
+      const city = $("#city"); if (city) city.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      window.setTimeout(() => runCityPick([]), 350);
+    });
   }
   function renderAccountDialog(mode = "login", message = "") {
     const title = $("#accountTitle"); const body = $("#accountBody");
     if (!title || !body) return;
     if (mode === "unavailable" || !CITY_STATE.api) {
       title.textContent = "登录开饭";
-      body.innerHTML = `<div class="account-unavailable"><strong>云端账号只在阿里云版可用。</strong><br>你现在访问的是 GitHub Pages 静态镜像：附近推荐、菜单、想吃清单仍然能用，但「想吃」只保存在本机浏览器，也不会有账号和历史。想登录同步，请打开 <a href="http://8.138.98.67/" target="_blank" rel="noopener noreferrer">阿里云版开饭 ↗</a>。</div>`;
+      body.innerHTML = `<div class="account-unavailable"><strong>云端账号只在阿里云版可用。</strong><br>你现在访问的是 GitHub Pages 静态镜像：广州罗盘、片区地图、国际饭地图、736 道图鉴、8 种工具和本机想吃清单仍然能用，但「想吃」只保存在本机浏览器，也不会有账号和饭历。想登录同步，请打开 <a href="http://8.138.98.67/" target="_blank" rel="noopener noreferrer">阿里云版开饭 ↗</a>。</div>`;
       return;
     }
     if (mode === "profile") {
       if (!authState.user) { renderAccountDialog("login"); return; }
       title.textContent = "我的开饭";
       body.innerHTML = accountProfileHTML();
+      bindAccountProfile();
       return;
     }
     const register = mode === "register";
     title.textContent = register ? "注册开饭" : "登录开饭";
-    body.innerHTML = `<div class="auth-tabs" role="group" aria-label="登录或注册"><button class="auth-tab${register ? "" : " is-active"}" type="button" data-auth-tab="login" aria-pressed="${!register}">登录</button><button class="auth-tab${register ? " is-active" : ""}" type="button" data-auth-tab="register" aria-pressed="${register}">注册</button></div>
+    body.innerHTML = `<div class="auth-benefits"><div><strong>不用登录，这些都能用：</strong><span>广州罗盘 · 觅食地图 · 国际饭地图 · 736 道图鉴 · 8 种工具 · 本机想吃清单</span></div><div><strong>登录后，多一个「我的开饭」：</strong><span>想吃清单云端同步 · 饭历与评分 · 口味档案（片区 / 人数 / 预算 / 忌口）· 换设备还在</span></div></div>
+      <div class="auth-tabs" role="group" aria-label="登录或注册"><button class="auth-tab${register ? "" : " is-active"}" type="button" data-auth-tab="login" aria-pressed="${!register}">登录</button><button class="auth-tab${register ? " is-active" : ""}" type="button" data-auth-tab="register" aria-pressed="${register}">注册</button></div>
       <form class="auth-form" id="accountAuthForm" novalidate>
         <label class="form-label" for="authUsername">用户名</label>
         <input class="form-input" id="authUsername" name="username" autocomplete="username" maxlength="24" required placeholder="例如：广州饭搭子">
@@ -2095,7 +2311,7 @@
           }
           applyAuthPayload(data);
           renderAccountDialog("profile");
-          toast(register ? `注册成功，欢迎你，${data.user.username}。` : `欢迎回来，${data.user.username}。`);
+          toast(register ? `注册成功，欢迎你，${data.user.username}。已打开「我的开饭」。` : `欢迎回来，${data.user.username}。`);
         } catch (_) {
           if (status) { status.classList.add("is-error"); status.textContent = "网络开小差了，请稍后再试。"; }
           if (submit) submit.disabled = false;
@@ -2111,9 +2327,9 @@
   }
   async function logoutAccount() {
     try { const res = await fetch("api/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: "{}" }); await res.text().catch(() => ""); } catch (_) { /* local state still clears */ }
-    authState.user = null; authState.favorites = []; authState.history = []; authState.loaded = true;
+    authState.user = null; authState.favorites = []; authState.history = []; authState.preferences = null; authState.loaded = true;
     renderAccountButton();
-    renderAccountDialog("login", "已退出登录。本机收藏仍然保留。");
+    renderAccountDialog("login", "已退出登录。本机想吃清单仍保留；云端饭历和口味档案下次登录还在。");
   }
   async function syncFavoriteToServer(kind, ref, adding) {
     if (!CITY_STATE.api || !authState.user) return;
@@ -2131,10 +2347,26 @@
       if (res.status === 401) { authState.user = null; renderAccountButton(); return; }
       if (res.ok && data && data.ok) {
         authState.history = authState.history || [];
-        authState.history.unshift({ dish_id: dish.id, dish_name: dish.name, venue_slug: context && context.venueSlug || null, area_slug: context && context.areaSlug || null, source: context && context.source || "site", created_at: new Date().toISOString() });
-        authState.history = authState.history.slice(0, 30);
+        const record = data.record || { dish_id: dish.id, dish_name: dish.name, venue_slug: context && context.venueSlug || null, area_slug: context && context.areaSlug || null, source: context && context.source || "site", created_at: new Date().toISOString(), rating: null };
+        authState.history.unshift(record);
+        authState.history = authState.history.filter((item, index, list) => list.findIndex((x) => x.id !== undefined && x.id === item.id) === index).slice(0, 30);
       }
     } catch (_) { /* history is a nice-to-have */ }
+  }
+  async function rateHistory(historyId, value) {
+    if (!CITY_STATE.api || !authState.user) return;
+    const item = (authState.history || []).find((entry) => Number(entry.id) === Number(historyId));
+    if (!item) return;
+    const next = item.rating !== null && item.rating !== undefined && Number(item.rating) === Number(value) ? null : Number(value);
+    try {
+      const res = await fetch("api/history/rate", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, credentials: "same-origin", body: JSON.stringify({ id: Number(historyId), rating: next }) });
+      const data = await res.json();
+      if (!res.ok || !data.ok) { toast((data && data.error && data.error.message) || "打分没有保存，请稍后再试。"); return; }
+      item.rating = data.rating;
+      const holder = document.querySelector(`#accountBody [data-history-id="${historyId}"]`);
+      if (holder) holder.querySelectorAll("[data-rate]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.rate) === Number(data.rating))));
+      toast(data.rating === 1 ? "记下了：这顿好吃。" : data.rating === 0 ? "记下了：一般。" : data.rating === -1 ? "记下了：踩雷，下次避开。" : "已撤销评分。");
+    } catch (_) { toast("网络开小差了，评分没有保存。"); }
   }
 
   /* ---------- Reports ---------- */
@@ -2206,9 +2438,16 @@
     });
     if (location.hash === "#dataNote") { const note = $("#dataNote"); if (note) note.open = true; }
     const accountBtn = $("#accountBtn"); if (accountBtn) accountBtn.addEventListener("click", openAccountDialog);
+    $$("[data-open-account]").forEach((button) => button.addEventListener("click", openAccountDialog));
     const accountClose = $("#accountClose"); if (accountClose) accountClose.addEventListener("click", () => closeDialog(accountDialog));
     const accountBody = $("#accountBody");
     if (accountBody) accountBody.addEventListener("click", (event) => {
+      const rate = event.target.closest("[data-rate]");
+      if (rate) {
+        const holder = rate.closest("[data-history-id]");
+        if (holder && holder.dataset.historyId) rateHistory(holder.dataset.historyId, Number(rate.dataset.rate));
+        return;
+      }
       const tab = event.target.closest("[data-auth-tab]"); if (tab) { renderAccountDialog(tab.dataset.authTab); return; }
       if (event.target.closest("#accountLogout")) { logoutAccount(); return; }
       if (event.target.closest("#accountOpenWishlist")) { closeDialog(accountDialog); openWishlist(); }

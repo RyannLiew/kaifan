@@ -61,16 +61,18 @@ def seed_database(conn, seed=None, catalog=None) -> dict:
         raise ValueError("; ".join(errors[:20]))
 
     catalog_dishes = []
-    for region in catalog:
-        for name in region["dishes"]:
-            catalog_dishes.append({
-                "id": len(catalog_dishes),
-                "name": name,
-                "region": region["region"],
-                "icon": region.get("icon", "🍽️"),
-                "kind": region.get("kind", ""),
-                "area": region.get("area", ""),
-            })
+    # 先收原 552 道（id 不变），再收每道风味的 more 扩充（id 552+）。
+    for field in ("dishes", "more"):
+        for region in catalog:
+            for name in region.get(field, []):
+                catalog_dishes.append({
+                    "id": len(catalog_dishes),
+                    "name": name,
+                    "region": region["region"],
+                    "icon": region.get("icon", "🍽️"),
+                    "kind": region.get("kind", ""),
+                    "area": region.get("area", ""),
+                })
     catalog_by_name = {d["name"]: d for d in catalog_dishes}
     daily_by_name = {}
     for item in daily:
@@ -173,7 +175,7 @@ def seed_database(conn, seed=None, catalog=None) -> dict:
         )
         conn.execute(
             "INSERT INTO meta(key,value,updated_at) VALUES('schema_version',?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at",
-            ("2", now_iso()),
+            ("4", now_iso()),
         )
     return {
         "groups": len(groups), "areas": len(areas), "venues": len(venues),
@@ -190,7 +192,7 @@ def main():
         result = seed_database(conn)
         print(json.dumps({"ok": True, "seeded": result}, ensure_ascii=False))
     elif command == "stats":
-        for table in ("groups", "areas", "venues", "dishes", "events", "users", "favorites", "history", "reports", "decision_events"):
+        for table in ("groups", "areas", "venues", "dishes", "events", "users", "favorites", "history", "preferences", "reports", "decision_events"):
             n = conn.execute("SELECT COUNT(*) FROM " + table).fetchone()[0]
             print("%-16s %d" % (table, n))
         print("--- latest reports ---")

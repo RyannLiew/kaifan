@@ -116,7 +116,21 @@ CREATE TABLE IF NOT EXISTS history (
   venue_slug TEXT,
   area_slug TEXT,
   source TEXT,
+  rating INTEGER,
+  rated_at TEXT,
   created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS preferences (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  default_area TEXT NOT NULL DEFAULT '',
+  default_meal TEXT NOT NULL DEFAULT 'dinner',
+  default_party TEXT NOT NULL DEFAULT 'any',
+  default_people INTEGER NOT NULL DEFAULT 1,
+  default_mood TEXT NOT NULL DEFAULT 'all',
+  default_budget INTEGER NOT NULL DEFAULT 9,
+  default_diets TEXT NOT NULL DEFAULT '[]',
+  updated_at TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS reports (

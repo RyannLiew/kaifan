@@ -152,7 +152,8 @@ curl -fsS --max-time 20 http://127.0.0.1/api/bootstrap | python3 -c '
 import json, sys
 d = json.load(sys.stdin)
 assert d.get("ok") is True and d["stats"]["areas"] >= 26 and d["stats"]["venues"] >= 66
-assert len(d["daily_dishes"]) >= 200
+assert d["stats"]["dishes"] >= 736, "expected the expanded 736-dish catalog"
+assert len(d["daily_dishes"]) >= 391, "expected the expanded daily pool"
 print("bootstrap ok:", d["stats"], "daily:", len(d["daily_dishes"]))
 ' || die "bootstrap 数据验证失败"
 curl -fsS --max-time 10 http://127.0.0.1/data/guangzhou.json | python3 -c '

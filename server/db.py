@@ -73,6 +73,14 @@ def parse_list(value: Any) -> list[Any]:
 
 def init_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_FILE.read_text(encoding="utf-8"))
+    # Small forward-only migrations for databases created by earlier releases.
+    for table, column, ddl in (
+        ("history", "rating", "rating INTEGER"),
+        ("history", "rated_at", "rated_at TEXT"),
+    ):
+        cols = {row[1] for row in conn.execute("PRAGMA table_info(%s)" % table)}
+        if column not in cols:
+            conn.execute("ALTER TABLE %s ADD COLUMN %s" % (table, ddl))
     conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA synchronous = NORMAL")
     conn.commit()

@@ -211,3 +211,95 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .hz-ring-text { animation: none; }
 }
+
+
+/* ==========================================================================
+   v4 · 我的开饭 / 登录专属个人中心 · 人数与价格反馈
+   ========================================================================== */
+.account-dialog { width: min(780px, calc(100vw - 32px)); }
+.auth-benefits { display: grid; gap: 8px; margin: 0 0 15px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(135deg, var(--green-soft), var(--paper)); }
+.auth-benefits div { display: grid; gap: 2px; }
+.auth-benefits strong { color: var(--ink); font-size: 11.5px; font-weight: 800; line-height: 1.55; }
+.auth-benefits span { color: var(--ink-2); font-size: 11px; line-height: 1.65; }
+.account-banner { padding: 14px 16px; border-radius: 17px; background: radial-gradient(130% 130% at 100% 0%, #1C5145 0%, #0D2923 65%); color: var(--paper); }
+.account-banner-kicker { display: inline-block; margin-bottom: 7px; padding: 3px 8px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; }
+.account-banner strong { display: block; font-family: var(--sans); color: #FFFDF4; font-size: 18px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
+.account-banner p { margin: 7px 0 0; color: rgba(244, 249, 244, 0.8); font-size: 11.5px; line-height: 1.78; }
+.account-banner b { color: var(--yellow); font-weight: 700; }
+.account-hello { margin: 12px 0 0; }
+.account-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.account-stat strong { font-family: var(--sans); font-size: 21px; letter-spacing: -0.025em; }
+.account-stat span { font-size: 10px; line-height: 1.45; }
+.account-section { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.account-section-head { margin-bottom: 10px; }
+.account-section-head h3 { margin: 0; font-family: var(--sans); font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; }
+.account-section-head p { margin: 4px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.65; }
+.pref-summary { color: var(--ink-2) !important; font-size: 11px !important; }
+.pref-form { margin: 0; }
+.pref-intro { margin: 0 0 10px; color: var(--muted); font-size: 10.5px; line-height: 1.65; }
+.pref-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 10px; }
+.pref-field { display: grid; gap: 4px; margin: 0; color: var(--ink); font-size: 10.5px; font-weight: 700; line-height: 1.4; }
+.pref-field .form-input { width: 100%; height: 39px; padding: 0 9px; border-radius: 10px; font-size: 11.5px; font-weight: 600; }
+.pref-diets { margin: 10px 0 0; padding: 0; border: 0; }
+.pref-diets legend { padding: 0; color: var(--ink); font-size: 10.5px; font-weight: 700; }
+.pref-diets legend small { margin-left: 4px; color: var(--muted); font-size: 9.5px; font-weight: 400; }
+.check-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: 10.5px; line-height: 1.3; cursor: pointer; }
+.check-chip input { width: 13px; height: 13px; margin: 0; accent-color: var(--red); }
+.check-chip:has(input:checked) { border-color: var(--ink); background: var(--ink); color: var(--yellow); }
+.pref-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 10px; }
+.pref-actions .form-status { flex: 1 1 150px; margin: 0; font-size: 10.5px; }
+.history-list { gap: 6px; }
+.history-item { flex-wrap: wrap; }
+.history-rate { display: flex; flex-basis: 100%; justify-content: flex-end; gap: 5px; margin-top: -1px; }
+.history-rate-btn { padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 9.5px; font-weight: 600; line-height: 1.5; transition: background-color 0.15s ease, border-color 0.15s ease; }
+.history-rate-btn:hover { border-color: var(--ink); color: var(--ink); }
+.history-rate-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #FFFDF4; }
+.history-rate-btn[data-rate="-1"][aria-pressed="true"] { border-color: var(--red); background: var(--red); }
+
+.city-people-row { gap: 6px; }
+.city-people-row .chip { padding: 8px 10px; }
+.pick-bill { color: var(--yellow) !important; font-weight: 700; }
+.pick-fit { color: rgba(246, 238, 221, 0.78) !important; }
+
+@media (max-width: 700px) {
+  .account-dialog { width: min(560px, calc(100vw - 24px)); }
+  .account-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .account-section-head h3 { font-size: 14.5px; }
+  .auth-benefits { padding: 10px 12px; }
+}
+@media (max-width: 420px) {
+  .pref-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pref-field .form-input { font-size: 11px; }
+  .pref-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .pref-actions .form-status { flex-basis: 100%; }
+  .account-stat span { font-size: 9px; }
+}
+
+
+/* ==========================================================================
+   v4 · 城市导览的动与静：滚动进度、食在广州跑马灯、页脚水印
+   ========================================================================== */
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 3000; width: 100%; height: 3px; pointer-events: none; background: transparent; }
+.scroll-progress span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--coral) 0%, var(--yellow) 45%, var(--green) 100%); border-radius: 0 3px 3px 0; }
+
+.food-ticker { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); }
+.food-ticker-track { display: flex; align-items: center; width: max-content; padding: 10px 0; animation: food-marquee 46s linear infinite; will-change: transform; }
+.food-ticker-track span { white-space: nowrap; color: var(--ink-2); font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; }
+.food-ticker-track b { margin: 0 21px; color: var(--coral); font-size: 10px; font-weight: 400; line-height: 1; }
+.food-ticker:hover .food-ticker-track { animation-play-state: paused; }
+@keyframes food-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .food-ticker-track { animation: none; flex-wrap: wrap; justify-content: center; gap: 7px 0; width: auto; padding: 9px 14px; }
+  .food-ticker-track > :nth-child(n+13) { display: none; }
+}
+
+.section-head { position: relative; }
+@media (min-width: 1000px) {
+  .section-head::after { content: ""; position: absolute; top: 2px; right: 0; width: 48px; height: 48px; border-top: 1px solid var(--line-strong); border-right: 1px solid var(--line-strong); border-radius: 0 13px 0 0; opacity: 0.5; pointer-events: none; }
+  .world-section .section-head::after { border-color: rgba(244, 249, 244, 0.38); }
+}
+
+.site-footer { position: relative; overflow: hidden; }
+.site-footer::after { content: "食在广州"; position: absolute; right: -0.04em; bottom: -0.2em; z-index: 0; color: rgba(244, 249, 244, 0.045); font-family: var(--serif); font-size: clamp(120px, 17vw, 270px); font-weight: 900; line-height: 1; letter-spacing: -0.08em; white-space: nowrap; pointer-events: none; }
+.site-footer .wrap { position: relative; z-index: 1; }

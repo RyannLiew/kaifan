@@ -1,6 +1,7 @@
 """Recommendation logic for Guangzhou: everyday dishes first, a real place second."""
 from __future__ import annotations
 
+import re
 import secrets
 from collections import defaultdict
 
@@ -10,7 +11,8 @@ MEALS = ("breakfast", "lunch", "tea", "dinner", "late", "any")
 PARTIES = ("any", "solo", "couple", "friends", "family", "date", "business")
 MOODS = ("all", "local", "cantonese", "spicy", "warm", "world", "light")
 DIETS = ("noSpicy", "noSeafood", "veg")
-BUDGET_LABELS = {1: "¥30 内", 2: "¥30–60", 3: "¥60–100", 4: "¥100–200", 5: "¥200+", 9: "不限"}
+BUDGET_LABELS = {1: "¥30 内", 2: "¥60 内", 3: "¥100 内", 4: "¥200 内", 5: "¥200 以上", 9: "不限"}
+BUDGET_CAPS = {1: 30, 2: 60, 3: 100, 4: 200}
 MEAL_LABELS = {"breakfast": "早餐 / 早茶", "lunch": "午餐", "tea": "下午茶", "dinner": "晚餐", "late": "夜宵", "any": "这一顿"}
 PARTY_LABELS = {"any": "不挑场合", "solo": "一个人", "couple": "两个人", "friends": "朋友聚餐", "family": "家人", "date": "约会", "business": "商务"}
 MOOD_LABELS = {"all": "都能吃", "local": "老广日常", "cantonese": "老广日常", "spicy": "辣一点", "warm": "暖胃热乎", "world": "异国风味", "light": "轻食咖啡"}
@@ -18,6 +20,7 @@ DIET_LABELS = {"noSpicy": "不吃辣", "noSeafood": "不吃海鲜", "veg": "素�
 WORLD_GROUPS = {"japanese", "korean", "thai_viet", "southeast_asian", "south_asian", "middle_east", "african", "european", "american"}
 CANTONESE_GROUPS = {"cantonese", "chaoshan", "hakka"}
 SPICY_GROUPS = {"sichuan", "hunan", "yunnan"}
+DESSERT_RE = re.compile(r"双皮奶|姜撞奶|伦教糕|炒鲜奶|反沙芋头|仙人粄|冰粉|糍粑|糖油粑粑|鲜花饼|糖葫芦|和果子|炸香蕉|炸大蕉|拉西|奶茶|咖啡|库纳法|巴克拉瓦|米布丁|冰淇淋|提拉米苏|蛋挞|焦糖布丁|舒芙蕾|泡芙|丹麦酥|公主蛋糕|苹果派|蛋糕|布丁|奶昔|慕斯|班戟|铜锣烧|鲷鱼烧|汤圆|芋圆|糖水|甜汤|可丽饼|椰枣甜品")
 
 
 def _int(value, default=None):
@@ -36,6 +39,8 @@ def clean_request(payload):
     budget = _int(payload.get("budget"), 9)
     if budget not in BUDGET_LABELS:
         budget = 9
+    people = _int(payload.get("people"), 1) or 1
+    people = max(1, min(20, people))
     diets = [d for d in (payload.get("diets") or []) if d in DIETS]
     excludes = []
     for v in payload.get("exclude") or []:
@@ -43,7 +48,7 @@ def clean_request(payload):
         if iv is not None and 0 <= iv < 100000 and iv not in excludes:
             excludes.append(iv)
     return {"area": area, "meal": meal, "party": party, "mood": mood, "budget": budget,
-            "diets": sorted(set(diets)), "excludes": excludes[:40]}
+            "people": people, "diets": sorted(set(diets)), "excludes": excludes[:40]}
 
 
 def _load_groups(conn):
@@ -135,8 +140,82 @@ def _weighted_pick(items, weight_fn):
     return items[-1]
 
 
-def _venue_for(dish, req, area, area_groups, venues):
-    """Pick a real listed venue for a dish group if one fits. If none, return None."""
+def _venue_price_mid(v):
+    """Typical per-person cost: midpoint of the researched price band when available."""
+    lo = v.get("price_min")
+    hi = v.get("price_max")
+    if lo is None and hi is None:
+        return None
+    if lo is None:
+        return float(hi)
+    if hi is None:
+        return float(lo)
+    return (float(lo) + float(hi)) / 2.0
+
+
+def _group_has_venue(group, area_slug, cap, venues):
+    """Whether this group has a listed venue in the area and within the per-person cap."""
+    for v in venues:
+        if v.get("group_key") != group:
+            continue
+        if area_slug and v.get("area_slug") != area_slug:
+            continue
+        if cap is not None:
+            mid = _venue_price_mid(v)
+            if mid is None or mid > cap:
+                continue
+        return True
+    return False
+
+
+def _scene_allowed(req):
+    party = req.get("party", "any")
+    people = int(req.get("people") or 1)
+    if party == "solo" and people > 1:
+        party = "any"
+    if party == "couple":
+        return {"date", "couple"}
+    if party == "date":
+        return {"date"}
+    if party in ("friends", "family", "business"):
+        return {party}
+    return set()
+
+
+def _group_has_fit(group, area_slug, allowed, venues, cap=None):
+    for v in venues:
+        if v.get("group_key") != group:
+            continue
+        if area_slug and v.get("area_slug") != area_slug:
+            continue
+        if cap is not None:
+            mid = _venue_price_mid(v)
+            if mid is None or mid > cap:
+                continue
+        if set(v.get("good_for", [])) & allowed:
+            return True
+    return False
+
+
+def _people_party_text(req):
+    party = req.get("party", "any")
+    people = int(req.get("people") or 1)
+    if party == "solo":
+        return "一个人"
+    if party == "couple" and people == 2:
+        return "两个人"
+    if party == "any":
+        return "一个人" if people == 1 else "%d 人" % people
+    return "%d 人，%s" % (people, PARTY_LABELS.get(party, party))
+
+
+def _venue_for(dish, req, area, area_groups, venues, cap=None):
+    """Pick a real listed venue for a dish group if one fits. If none, return None.
+
+    cap is a maximum typical per-person cost (yuan) or None. When it is set, a venue
+    without a known price is not counted as fitting, so a ¥30 answer never points at
+    an unknown ¥200 seat. Other preferences are soft and only narrow when matches exist.
+    """
     candidates = [v for v in venues if v.get("group_key") == dish.get("group_key")]
     if not candidates:
         return None
@@ -146,13 +225,13 @@ def _venue_for(dish, req, area, area_groups, venues):
         if in_area:
             candidates = in_area
         else:
-            # The area has this cuisine group in the guide but no named sample venue.
             return None
-    if len(candidates) > 1 and req["budget"] != 9:
-        budget = req["budget"]
-        ok = [v for v in candidates if v.get("price_min") is None or v.get("price_min") <= budget * 30 + 20]
-        # price_min is yuan, budget is a tier; use it only as a soft preference below, never exclude.
-    # If the user did not pick an area, prefer a venue in an area that is tagged for this group.
+    if cap is not None:
+        fits = [v for v in candidates if _venue_price_mid(v) is not None and _venue_price_mid(v) <= cap]
+        if not fits:
+            return None
+        candidates = fits
+    # If the user did not pick an area, prefer a venue in an area tagged for this group.
     if not wanted_area:
         tagged = [v for v in candidates if v.get("group_key") in area_groups.get(v.get("area_slug"), [])]
         if tagged:
@@ -161,13 +240,31 @@ def _venue_for(dish, req, area, area_groups, venues):
         with_meal = [v for v in candidates if req["meal"] in v.get("meals", [])]
         if with_meal:
             candidates = with_meal
-    if req["party"] not in ("any", "solo"):
-        allowed = {"date", "couple"} if req["party"] == "couple" else {req["party"]}
-        if req["party"] == "couple":
-            allowed = {"date", "couple"}
+
+    party = req.get("party", "any")
+    people = int(req.get("people") or 1)
+    if party == "solo" and people > 1:
+        party = "any"
+    allowed = set()
+    if party == "couple":
+        allowed = {"date", "couple"}
+    elif party == "date":
+        allowed = {"date"}
+    elif party in ("friends", "family", "business"):
+        allowed = {party}
+    if allowed:
         with_party = [v for v in candidates if set(v.get("good_for", [])) & allowed]
         if with_party:
             candidates = with_party
+    # 人数也是场景的一部分：多人优先能坐下来的店，一个人优先一人食友好的店。
+    if people >= 5 and party in ("any", "friends", "family", "business"):
+        group_friendly = [v for v in candidates if set(v.get("good_for", [])) & {"friends", "family", "business"}]
+        if group_friendly:
+            candidates = group_friendly
+    elif people == 1 and party in ("any", "solo"):
+        solo_friendly = [v for v in candidates if "solo" in v.get("good_for", [])]
+        if solo_friendly:
+            candidates = solo_friendly
     if not candidates:
         return None
 
@@ -179,9 +276,10 @@ def _venue_for(dish, req, area, area_groups, venues):
             s += 1.0
         elif v.get("confidence") == "medium":
             s += 0.3
-        if req["budget"] != 9 and v.get("price_min") is not None:
-            if v["price_min"] <= req["budget"] * 30:
-                s += 0.5
+        if cap is not None:
+            mid = _venue_price_mid(v)
+            if mid is not None:
+                s += max(0.0, (cap - mid) / max(cap, 1)) * 0.6
         return s
 
     return _weighted_pick(candidates, score)
@@ -242,7 +340,13 @@ def pick(conn, raw_payload):
 
     chosen_stage = None
     chosen_candidates = []
+    scene_allowed = _scene_allowed(req)
+    scene_required = bool(scene_allowed) and any(set(v.get("good_for", [])) & scene_allowed for v in venues)
+    group_people_allowed = {"friends", "family", "business"} if req["people"] >= 5 and req["party"] in ("any", "friends", "family", "business") else set()
+    group_people_required = bool(group_people_allowed) and any(set(v.get("good_for", [])) & group_people_allowed for v in venues)
     for name, use_area, use_budget, use_meal, use_mood in stage_specs:
+        stage_cap = BUDGET_CAPS.get(req["budget"]) if use_budget else None
+        stage_area_slug = requested_area["slug"] if (use_area and requested_area) else None
         cands = []
         for d in daily:
             if not _diet_ok(d, req["diets"]):
@@ -254,6 +358,17 @@ def pick(conn, raw_payload):
             if use_meal and req["meal"] != "any" and req["meal"] not in (d.get("meals") or []):
                 continue
             if use_mood and not _mood_ok(d, req["mood"]):
+                continue
+            # With an area or a per-person budget, only keep dishes that have a real
+            # listed venue in that area / under that price cap.
+            if (use_area and requested_area) or stage_cap is not None:
+                if not _group_has_venue(d["group_key"], stage_area_slug, stage_cap, venues):
+                    continue
+            # When the city has a matching scene/group-friendly venue, do not send a
+            # date request to a friends-only shop or a party of 6 to a solo counter.
+            if scene_required and not _group_has_fit(d["group_key"], stage_area_slug, scene_allowed, venues, stage_cap):
+                continue
+            if group_people_required and not _group_has_fit(d["group_key"], stage_area_slug, group_people_allowed, venues, stage_cap):
                 continue
             cands.append(d)
         if cands:
@@ -275,11 +390,19 @@ def pick(conn, raw_payload):
     if req["mood"] != "all" and not use_mood:
         relaxed.append("口味方向")
 
-    # When the user chose an area, prefer dishes that have a real listed venue in that area.
-    if requested_area and use_area:
-        venue_supported = [d for d in chosen_candidates if _venue_for(d, req, requested_area, area_groups, venues)]
+    stage_cap = BUDGET_CAPS.get(req["budget"]) if use_budget else None
+    out_area = requested_area if use_area else None
+
+    # Prefer dishes that can name a real venue under the retained conditions.
+    if out_area or stage_cap is not None:
+        venue_supported = [d for d in chosen_candidates if _venue_for(d, req, out_area, area_groups, venues, stage_cap)]
         if venue_supported:
             chosen_candidates = venue_supported
+
+    if req["meal"] in ("lunch", "dinner", "late"):
+        non_dessert = [d for d in chosen_candidates if not DESSERT_RE.search(d["name"])]
+        if non_dessert:
+            chosen_candidates = non_dessert
 
     # Build a weighted pool, then pick up to 3 distinct dishes.
     def is_fresh(d):
@@ -295,11 +418,17 @@ def pick(conn, raw_payload):
         w = max(1, int(d.get("daily_score") or 1))
         if requested_area and d["group_key"] in area_groups.get(requested_area["slug"], []):
             w *= 1.35
-        v = _venue_for(d, req, requested_area, area_groups, venues)
+        v = _venue_for(d, req, out_area, area_groups, venues, stage_cap)
         if v:
             w *= 1.5
         if req["mood"] in ("local", "cantonese") and d["group_key"] in CANTONESE_GROUPS:
             w *= 1.2
+        if req["budget"] != 9 and not use_budget:
+            # 预算已经放宽时，仍优先把更便宜的选择排到前面。
+            w *= max(0.35, 1.0 - (int(d.get("price_tier") or 2) - 1) * 0.18)
+        if req["meal"] in ("lunch", "dinner", "late") and DESSERT_RE.search(d["name"]):
+            # 正餐先推正菜，甜点/饮品只在没有更合适的选择时出现。
+            w *= 0.35
         return w
 
     while len(chosen) < 3 and working:
@@ -319,7 +448,7 @@ def pick(conn, raw_payload):
     main = chosen[0]
     items = []
     for index, d in enumerate(chosen):
-        v = _venue_for(d, req, requested_area if use_area else None, area_groups, venues)
+        v = _venue_for(d, req, out_area, area_groups, venues, stage_cap)
         # If area was relaxed and we have no venue, the venue chooser may recommend another area via venue.
         area_out = areas_by_slug.get(v["area_slug"]) if v else (requested_area if use_area else None)
         if not area_out and not requested_area:
@@ -329,16 +458,22 @@ def pick(conn, raw_payload):
                       "area": _serialize_area(area_out, area_groups, venues)})
 
     main_item = items[0]
+    main_venue = main_item.get("venue")
+    if scene_allowed and main_venue and not (set(main_venue.get("good_for", [])) & scene_allowed) and "场景" not in relaxed:
+        relaxed.append("场景")
+    if group_people_required and main_venue and not (set(main_venue.get("good_for", [])) & group_people_allowed) and "人数" not in relaxed:
+        relaxed.append("人数")
     area_name = main_item["area"]["name"] if main_item["area"] else None
     pieces = []
     if req["area"] and requested_area and use_area:
         pieces.append("在%s附近" % requested_area["name"])
     if req["meal"] != "any":
-        pieces.append(MEAL_LABELS.get(req["meal"], "这一顿"))
+        pieces.append(MEAL_LABELS.get(req["meal"], "这一顿") if use_meal else "时段先不设限")
+    pieces.append(_people_party_text(req))
     if req["mood"] != "all":
-        pieces.append("想吃%s" % MOOD_LABELS.get(req["mood"], req["mood"]))
+        pieces.append(("想吃%s" % MOOD_LABELS.get(req["mood"], req["mood"])) if use_mood else "口味方向先不设限")
     if req["budget"] != 9:
-        pieces.append("人均控制在 %s" % BUDGET_LABELS.get(req["budget"], str(req["budget"])))
+        pieces.append(("人均控制在 %s" % BUDGET_LABELS.get(req["budget"], str(req["budget"]))) if use_budget else "预算先不设限")
     if req["diets"]:
         pieces.append("避开%s" % "、".join(DIET_LABELS.get(x, x) for x in req["diets"]))
     lead = "，".join(pieces) if pieces else "今天不知道吃什么"
@@ -354,8 +489,8 @@ def pick(conn, raw_payload):
 
     result = {
         "ok": True,
-        "request": {"area": req["area"], "meal": req["meal"], "party": req["party"], "mood": req["mood"],
-                    "budget": req["budget"], "diets": req["diets"]},
+        "request": {"area": req["area"], "meal": req["meal"], "party": req["party"], "people": req["people"],
+                    "mood": req["mood"], "budget": req["budget"], "diets": req["diets"]},
         "dish": main_item["dish"],
         "venue": main_item["venue"],
         "area": main_item["area"],
