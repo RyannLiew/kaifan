@@ -2232,6 +2232,657 @@
       "confidence": "medium",
       "note": "百度百科：天河路299号时尚天河广场DC005室，人均120元、11:00-21:30。price区间据人均估算；较早期资料，营业状态建议复核。",
       "is_active": true
+    },
+    {
+      "slug": "v47",
+      "name": "珍珍小食店",
+      "full_name": "珍珍小食店",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 广式粉面",
+      "area_slug": "xihualu",
+      "district": "荔湾区",
+      "address": "荔湾区西华路183号1层（彩虹桥地铁站A口步行约190米）",
+      "metro": "8/11号线彩虹桥站A口",
+      "price_min": 20,
+      "price_max": 35,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "牛腩啫啫珍珠粉",
+        "牛杂啫啫珍珠粉"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=8232572325625712682",
+      "confidence": "high",
+      "note": "腾讯地图（点评更新至2026-08）：西华路183号1层，人均31元、06:30-02:00，推荐牛腩啫啫珍珠粉。百度百科：始创1982年，人均20-35元、06:00-02:00。price区间取来源人均。",
+      "is_active": true
+    },
+    {
+      "slug": "v48",
+      "name": "芳记小食店",
+      "full_name": "芳记小食店",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 布拉肠粉",
+      "area_slug": "xihualu",
+      "district": "荔湾区",
+      "address": "荔湾区西华路280号（82中对面）",
+      "metro": "8/11号线彩虹桥站",
+      "price_min": 15,
+      "price_max": 20,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "布拉肠",
+        "生滚粥"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E8%8A%B3%E8%AE%B0%E5%B0%8F%E9%A3%9F%E5%BA%97/14275133",
+      "confidence": "high",
+      "note": "百度百科：西华路280号（82中对面），2001年开业，人均15-20元；招牌布拉肠、生滚粥。营业时间各来源说法不一（携程列06:00-02:00，百度百科称时间不固定）。price区间据来源人均；小红书称人均10-15元。",
+      "is_active": true
+    },
+    {
+      "slug": "v49",
+      "name": "蒲天光",
+      "full_name": "蒲天光（宝业路店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 宵夜大排档",
+      "area_slug": "jiangnanxi-baoyelu",
+      "district": "海珠区",
+      "address": "海珠区宝业路33号（得记潮洲粥对面）",
+      "metro": "8号线/广佛线沙园站（步行约15分钟）",
+      "price_min": 45,
+      "price_max": 75,
+      "meals": [
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "night"
+      ],
+      "must_try": [
+        "十三香田鸡",
+        "烤生蚝",
+        "蒜蓉蒸生蚝"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E8%92%B2%E5%A4%A9%E5%85%89%EF%BC%88%E5%AE%9D%E4%B8%9A%E8%B7%AF%E5%BA%97%EF%BC%89/14277427",
+      "confidence": "high",
+      "note": "百度百科：宝业路33号，人均57元，17:00-次日05:00，招牌十三香田鸡及生蚝；新浪2026-08-06探店文同载。沙园站步行约15分钟（Moovit）。price区间据人均57元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v50",
+      "name": "新泰乐",
+      "full_name": "新泰乐（江南店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 黄鳝专门店",
+      "area_slug": "jiangnanxi-baoyelu",
+      "district": "海珠区",
+      "address": "海珠区江南西路93-99号1-4楼（近广百新一城）",
+      "metro": "2号线江南西站",
+      "price_min": 75,
+      "price_max": 120,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "黄鳝饭",
+        "沙姜爆鳝片",
+        "豉油皇鹅肠",
+        "花甲焗鸡"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%96%B0%E6%B3%B0%E4%B9%90%EF%BC%88%E6%B1%9F%E5%8D%97%E5%BA%97%EF%BC%89/14310672",
+      "confidence": "high",
+      "note": "百度百科：江南西路93-99号1-4楼，黄鳝专门店、米其林必比登推荐，人均约94元；腾讯地图同名POI「新泰乐黄鳝专门店(江南西路店)」人均91元、08:30-16:00/17:00-22:00，百度百科营业时间记为11:00-15:00/17:00-23:00，略有出入。price按人均94元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v51",
+      "name": "惠如楼",
+      "full_name": "惠如楼（聚龙湾太古里店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 早茶 · 老字号茶楼",
+      "area_slug": "fangcun",
+      "district": "荔湾区",
+      "address": "荔湾区芳村大道东146号7栋（广州聚龙湾太古里）",
+      "metro": "11号线大冲口站D口",
+      "price_min": 60,
+      "price_max": 100,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "脯鱼干蒸烧卖",
+        "笋尖鲜虾饺",
+        "榄仁萨琪玛"
+      ],
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzUyNzMwMzY1Ng==&mid=2247519948&idx=3&sn=fab0c395a158003c8b17b55722d60c87",
+      "confidence": "high",
+      "note": "南方+（广州荔湾发布）2026-07-31：1875年创办的惠如楼新店进驻聚龙湾太古里，营业9:00-15:00/17:00-21:30，11号线大冲口站D口；大厅茶位10元/位起，点心9.9-42元。门牌地址据惠如楼公众号推文：芳村大道东146号7栋。人均未公布，price按点心价目估算，非官方人均。",
+      "is_active": true
+    },
+    {
+      "slug": "v52",
+      "name": "松苑·浓汤广府菜",
+      "full_name": "松苑·浓汤广府菜",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 广府浓汤",
+      "area_slug": "fangcun",
+      "district": "荔湾区",
+      "address": "荔湾区鹤洞路12号鹤洞新天地",
+      "metro": "11号线沙涌站",
+      "price_min": 100,
+      "price_max": 160,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "烧鹅",
+        "老火浓汤",
+        "黑椒孜然烤肋排"
+      ],
+      "source_url": "https://www.nfnews.com/content/mobWEnNnyk.html",
+      "confidence": "high",
+      "note": "南方+ 2026-08-24：2026广深米其林必比登推介，地址鹤洞路12号鹤洞新天地，必点烧鹅、主打浓汤。Trip Moments：11:00-14:30/17:00-22:00。小红书多条笔记称人均约100-120元；price按此估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v53",
+      "name": "九记粥粉面店",
+      "full_name": "九记粥粉面店",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 粥粉面 · 早餐",
+      "area_slug": "shiqiao",
+      "district": "番禺区",
+      "address": "番禺区市桥街解放路12号",
+      "metro": null,
+      "price_min": 12,
+      "price_max": 14,
+      "meals": [
+        "breakfast",
+        "lunch"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "煎堆",
+        "粽子",
+        "油煎饼",
+        "牛肉粥",
+        "肠粉"
+      ],
+      "source_url": "https://static.nfnews.com/content/202410/25/c10195085.html",
+      "confidence": "high",
+      "note": "南方+番禺融媒 2024-10-25：市桥街解放路12号，四十多年三代传承，每天06:00开门，人均12-14元；招牌煎堆、粽子、油煎饼。携程另列人均¥10、粥粉面与肠粉。",
+      "is_active": true
+    },
+    {
+      "slug": "v54",
+      "name": "梅峰茶楼",
+      "full_name": "梅峰茶楼",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 早茶 · 老字号茶楼",
+      "area_slug": "shiqiao",
+      "district": "番禺区",
+      "address": "番禺区市桥富华东路82号2楼",
+      "metro": "3号线市桥站（约852米）",
+      "price_min": 38,
+      "price_max": 60,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "火鸭丝炸春卷",
+        "冬菜牛柳丝肠",
+        "瑶柱香茜饺"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%A2%85%E5%B3%B0%E8%8C%B6%E6%A5%BC/14277378",
+      "confidence": "medium",
+      "note": "百度百科（引百度地图2022-10）：富华东路82号2楼，人均47元、24小时营业，市桥站约852米，推荐菜见来源。资料较早，营业状态建议出发前复核。price按人均47元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v55",
+      "name": "思湘阁土菜馆",
+      "full_name": "思湘阁土菜馆",
+      "group_key": "hunan",
+      "cuisine_label": "湘菜",
+      "area_slug": "daxuecheng",
+      "district": "番禺区",
+      "address": "番禺区小谷围街贝岗村荣阳大街十二巷4号102铺（大学城商业北区1楼，近大学城北站）",
+      "metro": "4号线大学城北站",
+      "price_min": 26,
+      "price_max": 45,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "木桶牛肉",
+        "手撕包菜",
+        "剁椒鱼头",
+        "咸蛋黄茄子"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%80%9D%E6%B9%98%E9%98%81%E5%9C%9F%E8%8F%9C%E9%A6%86",
+      "confidence": "high",
+      "note": "百度百科：贝岗村荣阳大街十二巷4号102铺，人均约33元，11:00-21:30，近大学城北站；小红书2025年笔记显示人均约35元、营业10:30-20:00。price按人均33元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v56",
+      "name": "新洲农庄",
+      "full_name": "新洲农庄",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 农家菜",
+      "area_slug": "daxuecheng",
+      "district": "番禺区",
+      "address": "番禺区大学城北三路贝岗村自编5号（荣阳牌坊直上）",
+      "metro": null,
+      "price_min": 25,
+      "price_max": 40,
+      "meals": [
+        "lunch",
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "night"
+      ],
+      "must_try": [
+        "脆皮豆腐",
+        "特色猪肚煲鸡",
+        "老良叉烧",
+        "姜葱屈鲤鱼"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%96%B0%E6%B4%B2%E5%86%9C%E5%BA%84/14220889",
+      "confidence": "medium",
+      "note": "百度百科：大学城北三路贝岗村自编5号（荣阳牌坊直上），人均31元、09:30-00:30。资料较早，营业状态建议复核。price按人均31元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v57",
+      "name": "广州塔晖粤轩中餐厅",
+      "full_name": "广州塔晖粤轩中餐厅",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 高空景观餐厅",
+      "area_slug": "guangzhouta-pati",
+      "district": "海珠区",
+      "address": "海珠区阅江西路222号广州塔103层",
+      "metro": "3号线/APM线广州塔站B口",
+      "price_min": 300,
+      "price_max": 500,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "family",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "招牌金沙鸡",
+        "香煎安格斯牛肋骨",
+        "玻璃乳鸽",
+        "粤式深井烧鹅"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/11899835-dianping.html",
+      "confidence": "high",
+      "note": "携程：阅江西路222号广州塔103层，11:00-14:30/17:00-22:00，人均¥366（也有点评称人均约641元）。百度百科：103-103A层，招牌金沙鸡、玻璃乳鸽、粤式深井烧鹅。星岛头条2025报道地址写「阅江西路322号103-103A层」，门牌与携程不同，以广州塔222号为准。price按人均366元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v58",
+      "name": "广州大排档·粤菜江景餐厅",
+      "full_name": "广州大排档·粤菜江景餐厅（琶醍店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 江景大排档",
+      "area_slug": "guangzhouta-pati",
+      "district": "海珠区",
+      "address": "海珠区磨碟沙大街118号珠江琶醍C区4-5楼",
+      "metro": "海珠有轨电车琶醍站（步行约200米）",
+      "price_min": 80,
+      "price_max": 130,
+      "meals": [
+        "dinner",
+        "late"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "date",
+        "night"
+      ],
+      "must_try": [
+        "脆皮石歧乳鸽",
+        "招牌十味手撕鸡",
+        "招牌干炒牛河",
+        "酸甜咕咾肉",
+        "生蚝"
+      ],
+      "source_url": "https://tw.trip.com/moments/poi-city-145738237/",
+      "confidence": "medium",
+      "note": "Trip Moments/小红书：海珠区琶醍C区4-5楼，有轨电车琶醍站步行约200米；小红书多篇笔记称人均约80元。OpenRice（2026）作「磨碟沙大街118号珠江琶醍C区4层」，价位段¥101-150，推荐菜见来源。楼层与价格口径略有差异；price取80-130估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v59",
+      "name": "陶然餐厅",
+      "full_name": "陶然餐厅（广东温泉宾馆）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 早茶 · 园林宾馆餐厅",
+      "area_slug": "conghua-wenquan",
+      "district": "从化区",
+      "address": "从化区温泉镇温泉西路38号（广东温泉宾馆内）",
+      "metro": "14号线从化客运站转4路公交至广东温泉宾馆站",
+      "price_min": 65,
+      "price_max": 105,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "family",
+        "friends",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "虾饺",
+        "烧麦",
+        "牛肉丸",
+        "荔枝木烧鹅",
+        "鲜笋炒土猪肉"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/7201391-dianping182722240.html",
+      "confidence": "high",
+      "note": "携程：温泉镇温泉西路38号，人均¥80，07:00-21:00，电话020-87838844；广东温泉宾馆官微：早茶7:30-11:00、午11:30-14:00、晚17:30-20:00，14号线从化客运站转4路公交到广东温泉宾馆站。2026年6月从化温泉镇荔枝文化节推文推荐荔枝木烧鹅。price按人均80元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v60",
+      "name": "桃姐农庄·柴火饭·荔枝木碳烧鸡烧鹅",
+      "full_name": "桃姐农庄·柴火饭·荔枝木碳烧鸡烧鹅（从化温泉店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 农家菜 · 柴火饭",
+      "area_slug": "conghua-wenquan",
+      "district": "从化区",
+      "address": "从化区温泉镇温泉大道田丰生态农业民宿对面（温泉105国道旁）",
+      "metro": null,
+      "price_min": 50,
+      "price_max": 80,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "family",
+        "friends"
+      ],
+      "must_try": [
+        "泥焗鸡",
+        "荔枝木碳烧鸡",
+        "山坑螺",
+        "手打猪肉丸",
+        "客家煎豆腐"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=3313642401117367251",
+      "confidence": "high",
+      "note": "腾讯地图：人均63元，周一至周五11:00-14:00/17:00-20:00，周末11:00-14:30/17:00-20:30，推荐菜泥焗鸡；携程人均¥62，描述在温泉105国道旁、中山大学南方学院侧。price按人均63元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v61",
+      "name": "荔乡雅集餐厅",
+      "full_name": "荔乡雅集餐厅",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 粤剧主题餐厅",
+      "area_slug": "zengcheng-1978",
+      "district": "增城区",
+      "address": "增城区沿江东三路15号1978文化创意园1978艺术博物馆二楼",
+      "metro": "13/21号线增城广场站转公交/打车",
+      "price_min": 30,
+      "price_max": 60,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "family",
+        "friends",
+        "date"
+      ],
+      "must_try": [
+        "咸鱼黄花腩",
+        "百香果焗排骨"
+      ],
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzI4NDAzMjg4MA==&mid=2650219654&idx=1&sn=a6f20673e4b257504ba43846af211348",
+      "confidence": "medium",
+      "note": "1978文化创意园官方公众号「园区必吃清单」：粤剧主题餐厅，地址1978艺术博物馆二楼，人均约50元，招牌咸鱼黄花腩、百香果焗排骨（另一篇推文写人均20元，丰俭由人）；园区地址沿江东三路15号（增城区政府网站）。price取30-60估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v62",
+      "name": "丽丽私房菜",
+      "full_name": "丽丽私房菜",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 私房菜",
+      "area_slug": "zengcheng-1978",
+      "district": "增城区",
+      "address": "增城区沿江东三路15号1978文化创意园1978美食街内",
+      "metro": "13/21号线增城广场站转公交/打车",
+      "price_min": 25,
+      "price_max": 40,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "烧鸡",
+        "五柳炸蛋"
+      ],
+      "source_url": "https://mp.weixin.qq.com/s?__biz=MzA5MjkyMjUxMw==&mid=2650549156&idx=3&sn=3c647b780fc28ffc3c3999c2481a5282",
+      "confidence": "medium",
+      "note": "1978文化创意园官方公众号：位于1978美食街内，人均30元，招牌烧鸡、五柳炸蛋；园区地址沿江东三路15号（增城区政府网站）。price为推文所写入均。",
+      "is_active": true
+    },
+    {
+      "slug": "v63",
+      "name": "新联肠粉店",
+      "full_name": "新联肠粉店",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 布拉肠粉",
+      "area_slug": "changshoulu-duobaolu",
+      "district": "荔湾区",
+      "address": "荔湾区多宝路88号（近西关培英中学）",
+      "metro": "1号线长寿路站D2口（步行约13分钟）",
+      "price_min": 10,
+      "price_max": 25,
+      "meals": [
+        "breakfast",
+        "lunch"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "布拉肠",
+        "鸳鸯肠",
+        "牛肉肠",
+        "艇仔粥"
+      ],
+      "source_url": "https://baike.baidu.com/item/%E6%96%B0%E8%81%94%E8%82%A0%E7%B2%89%E5%BA%97/14275882",
+      "confidence": "high",
+      "note": "百度百科：多宝路88号，30多年历史，07:00-15:00，人均10-25元；携程：多宝路88号首层，人均¥18，05:30-16:00，距长寿路站D2口约947米。营业时间来源略有出入。price据来源人均。",
+      "is_active": true
+    },
+    {
+      "slug": "v64",
+      "name": "文记壹心鸡",
+      "full_name": "文记壹心鸡（宝华路店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 白切鸡",
+      "area_slug": "changshoulu-duobaolu",
+      "district": "荔湾区",
+      "address": "荔湾区宝华路旋源桥10号",
+      "metro": "1号线长寿路站",
+      "price_min": 35,
+      "price_max": 60,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "good_for": [
+        "friends",
+        "family",
+        "business"
+      ],
+      "must_try": [
+        "文记白切鸡",
+        "蜜汁红枣骨"
+      ],
+      "source_url": "https://www.nfnews.com/content/mobWEnNnyk.html",
+      "confidence": "high",
+      "note": "南方+ 2026-08-24：2026广深米其林指南必比登推介，地址宝华路旋源桥10号，必点文记白切鸡；百度百科：2004年开业，人均43元，11:00-14:30/17:00-20:00，另有食评称晚市至21:00。price按人均43元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v65",
+      "name": "泮溪酒家",
+      "full_name": "泮溪酒家（荔枝湾店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 园林早茶 · 老字号",
+      "area_slug": "pantang-liwanhu",
+      "district": "荔湾区",
+      "address": "荔湾区龙津西路151号",
+      "metro": "5号线中山八站B口步行约8分钟",
+      "price_min": 70,
+      "price_max": 115,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "good_for": [
+        "family",
+        "friends",
+        "date",
+        "business"
+      ],
+      "must_try": [
+        "泮溪马蹄糕",
+        "绿茵白兔饺",
+        "荔湾艇仔粥",
+        "古法烧鹅",
+        "白兔鲜虾饺"
+      ],
+      "source_url": "https://you.ctrip.com/food/guangzhou152/444374-dianping.html",
+      "confidence": "high",
+      "note": "携程：龙津西路151号，人均¥88，粤菜园林酒家；Trip Moments：07:30-16:00/17:00-21:00，早茶7:30开市，5号线中山八站B口步行约8分钟。百度百科/点评推荐泮塘马蹄糕、白兔鲜虾饺等。price按人均88元估算。",
+      "is_active": true
+    },
+    {
+      "slug": "v66",
+      "name": "凌记",
+      "full_name": "凌记（泮塘路店）",
+      "group_key": "cantonese",
+      "cuisine_label": "粤菜 · 西关濑粉",
+      "area_slug": "pantang-liwanhu",
+      "district": "荔湾区",
+      "address": "荔湾区泮塘路临建商铺E栋（仁威庙对面）",
+      "metro": "5号线中山八站A口步行约670米",
+      "price_min": 13,
+      "price_max": 26,
+      "meals": [
+        "breakfast",
+        "lunch",
+        "tea",
+        "dinner"
+      ],
+      "good_for": [
+        "solo",
+        "friends",
+        "family"
+      ],
+      "must_try": [
+        "招牌濑粉",
+        "牛腩捞粗面",
+        "五香炸鱼皮",
+        "三酱猪肠粉",
+        "椰子冻糕"
+      ],
+      "source_url": "https://map.qq.com/m/detail/poi/poid=16640702013872622944",
+      "confidence": "high",
+      "note": "腾讯地图：泮塘路临建商铺E栋（仁威庙对面），人均26元，06:30-22:00；百度百科：成立于2008年，人均13元；OpenRice：距5号线中山八站A口约670米，招牌濑粉、牛腩捞粗面、五香炸鱼皮。price取来源人均13-26元。",
+      "is_active": true
     }
   ],
   "daily_dishes": [
