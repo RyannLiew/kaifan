@@ -136,6 +136,15 @@ ln -sf "$NGINX_CONF" /etc/nginx/sites-enabled/site
 nginx -t >/dev/null 2>&1 || { nginx -t; die "Nginx 配置语法错误"; }
 systemctl reload nginx 2>/dev/null || systemctl restart nginx
 
+# 7.5) 定时巡检与每日备份（代码化管理，覆盖 /usr/local/bin 与 /etc/cron.d）
+log "安装定时巡检与每日备份..."
+install -m 755 "$CLONE_DIR/deploy/aliyun/backup-site.sh" /usr/local/bin/backup-site.sh
+install -m 755 "$CLONE_DIR/deploy/aliyun/site-health.sh" /usr/local/bin/site-health.sh
+install -m 644 "$CLONE_DIR/deploy/aliyun/site-backup.cron" /etc/cron.d/site-backup
+install -m 644 "$CLONE_DIR/deploy/aliyun/site-health.cron" /etc/cron.d/site-health
+chown root:root /usr/local/bin/backup-site.sh /usr/local/bin/site-health.sh /etc/cron.d/site-backup /etc/cron.d/site-health
+chmod 644 /etc/cron.d/site-backup /etc/cron.d/site-health
+
 # 8) 验证（HTTPS 静态、API、种子数据、404、HTTP→HTTPS、HSTS）
 # Nginx reload 是异步的：新 worker 就绪前 /api/ 可能还会命中旧配置，因此短暂重试。
 # 用 --resolve 把公网域名钉到本机，既验证了 TLS 证书与 SNI，又不怕回环 NAT。
