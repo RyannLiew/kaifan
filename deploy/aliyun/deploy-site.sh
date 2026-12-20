@@ -150,7 +150,11 @@ assert d.get("ok") is True and d["stats"]["areas"] >= 26 and d["stats"]["venues"
 assert len(d["daily_dishes"]) >= 200
 print("bootstrap ok:", d["stats"], "daily:", len(d["daily_dishes"]))
 ' || die "bootstrap 数据验证失败"
-curl -fsS --max-time 5 http://127.0.0.1/data/guangzhou.json | head -c 40 | grep -q '{' || die "静态 fallback 数据不可访问"
+curl -fsS --max-time 10 http://127.0.0.1/data/guangzhou.json | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+assert len(d.get("areas", [])) >= 26 and len(d.get("venues", [])) >= 46
+' || die "静态 fallback 数据不可访问"
 CODE404=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/kaifan-this-page-does-not-exist || echo 000)
 [ "$CODE404" = "404" ] || die "404 页面验证失败 HTTP=$CODE404"
 
