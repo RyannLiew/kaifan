@@ -4,7 +4,7 @@
 
 开饭现在是一个**带真实后端和数据库的广州本地吃饭决定器**：不是从 736 道菜里随机抽盲盒，而是先看你所在的片区、人数、这一顿是什么局、时段、预算和忌口，再从「广州日常吃得到」的日常池里给出一顿饭的方向，并落到一个有实际样本门店的片区。
 
-- **主站（完整功能，阿里云）**：<http://8.138.98.67/>
+- **主站（完整功能，阿里云）**：<https://8.138.98.67/>
 - **GitHub Pages**：<https://ryannliew.github.io/kaifan/>（默认自动跳到阿里云主站）
 - **只读静态镜像**：<https://ryannliew.github.io/kaifan/?static=1>
 - **页面版本**：20261220d · **数据更新**：2026-12-20
@@ -100,14 +100,16 @@ data/guangzhou.json 的 daily_dishes 从 736 道里筛出 **391 道广州日常�
 ~~~
 浏览器（原生 HTML/CSS/JS，无构建步骤）
    │
-   ▼
-Nginx :80
-   ├── /            → 静态文件（现有 nginx:alpine 容器 127.0.0.1:8080，挂载 /var/www/site）
-   └── /api/        → 127.0.0.1:8090：Python 标准库 ThreadingHTTPServer
-                         │
-                         ▼
-                    SQLite /var/lib/kaifan/kaifan.db
-                    （WAL，无第三方依赖；每次请求独立连接，SQL 参数化）
+   ├─ http://8.138.98.67  → Nginx :80 → 301 → https://...（/.well-known/acme-challenge/ 除外）
+   │
+   └─ https://8.138.98.67 → Nginx :443 TLS（Let's Encrypt IP 证书，160h）
+                              ├── /      → Docker nginx:alpine 127.0.0.1:8080 → /var/www/site
+                              └── /api/  → systemd kaifan-api 127.0.0.1:8090
+                                            Python 标准库 ThreadingHTTPServer
+                                            │
+                                            ▼
+                                       SQLite /var/lib/kaifan/kaifan.db
+                                       （WAL，无第三方依赖；每次请求独立连接，SQL 参数化）
 ~~~
 
 ### 数据库表
@@ -150,10 +152,19 @@ Nginx :80
 
 ### 安全与隐私
 
-- 密码只存 PBKDF2-SHA256 哈希；会话 token 只存 SHA-256 摘要；cookie HttpOnly + SameSite=Lax；退出会删除会话。
+- 密码只存 PBKDF2-SHA256 哈希；会话 token 只存 SHA-256 摘要；cookie HttpOnly + SameSite=Lax + Secure（HTTPS 下）；30 天过期；退出会删除会话。
 - 全站 SQL 使用参数化；用户名拒绝控制字符/空格/引号/尖括号；响应带 nosniff、Cache-Control: no-store（API）、Referrer-Policy 等。
 - 不接入第三方分析或广告。除了匿名推荐统计，不记录推荐历史；reports 保存 IP 哈希用于限频和核查。
-- **当前没有 HTTPS 证书/域名，仍通过 HTTP + IP 访问；cookie 暂未设置 Secure。** 绑定域名并启用 HTTPS 后应在 server/app.py 的 cookie 和 Nginx 配置中打开 HSTS / Secure（X-Forwarded-Proto=https 时 cookie 会自动加 Secure）。
+- **HTTPS 已启用（无域名，IP 地址证书）**：见下节；HSTS 已开启；Nginx 传 X-Forwarded-Proto=https 时 app.py 的会话 cookie 自动带 Secure。
+
+### HTTPS / TLS（2026-12-20 起）
+
+- 使用 **Let's Encrypt 的 IP 地址证书**（shortlived profile，有效期 160 小时 / 约 6 天）给裸 IP 开 HTTPS；证书 SAN 为 IP 8.138.98.67，Issuer 为 Let's Encrypt YE2。
+- 证书在 /etc/letsencrypt/live/8.138.98.67/{fullchain,privkey}.pem；Certbot 5.12.1（snap）安装在服务器。
+- Nginx :443 配置 TLS 1.2 / 1.3、HSTS（max-age=31536000）、安全响应头；:80 只保留 /.well-known/acme-challenge/ 给 ACME HTTP-01 续期，其余 301 到 HTTPS。
+- 续期：snap.certbot.renew.timer 每 12 小时触发 certbot renew；renewal hook 为 systemctl reload nginx；已用 certbot renew --dry-run 验证续期链路。**IP 证书只有 160 小时，续期失败会很快导致浏览器不信任，需关注续期结果。**
+- 验证：curl https://8.138.98.67/api/health；登录响应的 Set-Cookie 含 Secure；HTTP 地址会 301 到 HTTPS。
+- 后续绑定域名后，建议切换常规域名证书（90 天）并更新 server_name / canonical / OG URL。
 
 ## 本地开发
 
@@ -175,13 +186,13 @@ python -m http.server 4173 --directory .   # 静态页面
 
 ## 部署到阿里云
 
-生产结构：/var/www/site 静态 + /opt/kaifan 后端代码 + /var/lib/kaifan/kaifan.db 数据；systemd 服务 kaifan-api 监听 127.0.0.1:8090；Nginx 的 /api/ 反向代理到它，其余走现有的静态容器（127.0.0.1:8080）。
+生产结构：/var/www/site 静态 + /opt/kaifan 后端代码 + /var/lib/kaifan/kaifan.db 数据；systemd 服务 kaifan-api 监听 127.0.0.1:8090；Nginx :443 对外，/api/ 反向代理到它，其余走静态容器（127.0.0.1:8080）；:80 只做 ACME 与 301 跳转。TLS 证书在 /etc/letsencrypt/live/8.138.98.67/，部署前需已存在。
 
 本仓库提供：
 
-- deploy/aliyun/deploy-site.sh：拉取 master → 备份静态站/后端/数据库 → 同步静态站（排除 server/ 与 deploy/）→ 同步后端 → 建系统用户 kaifan → 运行 manage.py init → 安装 systemd → 写 Nginx 配置 → reload → 用 /api/health、/api/bootstrap、404 做验收。
+- deploy/aliyun/deploy-site.sh：拉取 master → 备份静态站/后端/数据库 → 同步静态站（排除 server/ 与 deploy/）→ 同步后端 → 建系统用户 kaifan → 运行 manage.py init → 安装 systemd → 写 Nginx 配置 → reload → 通过 --resolve 验证 HTTPS 的 /api/health、/api/bootstrap、404 和 80→443 跳转。
 - deploy/aliyun/kaifan-api.service：最小权限运行（专用用户、ProtectSystem=strict、只允许写 /var/lib/kaifan、NoNewPrivileges、PrivateTmp）。
-- deploy/aliyun/nginx-site.conf：gzip、404、安全响应头、/api/ 代理与 X-Real-IP 覆盖、64KB 请求体限制。
+- deploy/aliyun/nginx-site.conf：443 TLS、80→443 跳转、ACME challenge、HSTS、gzip、404、安全响应头、/api/ 代理与 X-Real-IP 覆盖、64KB 请求体限制、静态缓存策略。
 
 首次安装部署脚本（在项目根目录）：
 
@@ -202,7 +213,8 @@ ssh root@8.138.98.67 'bash /usr/local/bin/deploy-site.sh'
 - 静态站：/var/backups/site/deploy-bak-*.tar.gz
 - 后端代码与数据库在线备份：/var/backups/kaifan/
 - 日志：journalctl -u kaifan-api -f；Nginx：/var/log/nginx/error.log
-- 服务：systemctl status kaifan-api；健康：curl http://127.0.0.1/api/health
+- 服务：systemctl status kaifan-api；健康：curl --resolve 8.138.98.67:443:127.0.0.1 https://8.138.98.67/api/health
+- TLS：certbot certificates；certbot renew --dry-run；systemctl list-timers | grep certbot；证书路径 /etc/letsencrypt/live/8.138.98.67/
 - 回滚数据库：停 kaifan-api，把 /var/backups/kaifan/kaifan-db-*.sqlite3 覆盖回 /var/lib/kaifan/kaifan.db，chown kaifan:kaifan，再启动。
 
 ### 缓存与旧页面（v3 修复重点）
@@ -213,7 +225,7 @@ ssh root@8.138.98.67 'bash /usr/local/bin/deploy-site.sh'
 - Nginx 的静态 location 加了 expires -1，让浏览器每次带 ETag 回来验证；API 本身仍然 no-store。
 - app.js 一开头写入 window.__KAIFAN_STARTED__；如果脚本没启动，页面 1.2 秒后会显示“刷新重试”，而不是静默失灵。
 
-如果更新后还看到旧页面，请直接打开 <http://8.138.98.67/?v=20261220d>，或在浏览器里强制刷新一次（Ctrl+F5 / 清除站点缓存）。每次发布大改时需同步更新 index.html 里的 ?v=、styles.css 的字体 URL、app.js 的 BUILD 和 deploy/aliyun/nginx-site.conf 的验证注释。
+如果更新后还看到旧页面，请直接打开 <https://8.138.98.67/?v=20261220d>，或在浏览器里强制刷新一次（Ctrl+F5 / 清除站点缓存）。每次发布大改时需同步更新 index.html 里的 ?v=、styles.css 的字体 URL、app.js 的 BUILD 和 deploy/aliyun/nginx-site.conf 的验证注释。
 
 ## 项目结构
 
@@ -238,7 +250,7 @@ robots.txt / sitemap.xml   两个上线地址
 
 ## 已知限制与下一步
 
-- **未绑定域名、未上 HTTPS**：目前只有 HTTP + 公网 IP。下一步是绑定域名、申请证书、让 cookie 自动加 Secure、加 HSTS，并把 canonical/OG URL 更新为最终域名。
+- **HTTPS 已启用，但仍无域名**：使用 Let's Encrypt IP 地址证书（160 小时），已配置 Certbot 定时续期与 Nginx reload hook；短周期证书需要关注续期失败。下一步是绑定域名，换常规 90 天证书，并把 canonical/OG URL 更新为最终域名。
 - 账号是轻量用户名/密码体系：没有邮箱验证、没有找回密码；忘记密码只能重新注册。登录完全可选，不影响使用罗盘、地图、图鉴和工具。口味档案目前一人一份，不支持多份档案。
 - 口味/场景/人数标签与门店的 good_for 为公开资料 + 人工整理的参考标签；同一家店适合谁、具体是否好吃仍需自己判断。
 - 26 个片区 & 66 家门店是「可核实的样本」而非完整餐厅目录；广州 11 区里只覆盖 8 个区。更多片区/门店可持续往 data/guangzhou.json 里补。

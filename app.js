@@ -2266,7 +2266,7 @@
     if (!title || !body) return;
     if (mode === "unavailable" || !CITY_STATE.api) {
       title.textContent = "登录开饭";
-      body.innerHTML = `<div class="account-unavailable"><strong>云端账号只在阿里云版可用。</strong><br>你现在访问的是 GitHub Pages 静态镜像：广州罗盘、片区地图、国际饭地图、736 道图鉴、8 种工具和本机想吃清单仍然能用，但「想吃」只保存在本机浏览器，也不会有账号和饭历。想登录同步，请打开 <a href="http://8.138.98.67/" target="_blank" rel="noopener noreferrer">阿里云版开饭 ↗</a>。</div>`;
+      body.innerHTML = `<div class="account-unavailable"><strong>云端账号只在阿里云版可用。</strong><br>你现在访问的是 GitHub Pages 静态镜像：广州罗盘、片区地图、国际饭地图、736 道图鉴、8 种工具和本机想吃清单仍然能用，但「想吃」只保存在本机浏览器，也不会有账号和饭历。想登录同步，请打开 <a href="https://8.138.98.67/" target="_blank" rel="noopener noreferrer">阿里云版开饭 ↗</a>。</div>`;
       return;
     }
     if (mode === "profile") {

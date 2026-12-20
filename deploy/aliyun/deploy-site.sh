@@ -23,7 +23,7 @@ log() { echo "[$(date '+%F %T')] $*"; }
 die() { echo "[$(date '+%F %T')] ERROR: $*" >&2; exit 1; }
 
 [ "$(id -u)" -eq 0 ] || die "需要 root 权限，请使用 sudo bash 执行"
-for c in nginx git tar curl rsync runuser python3 systemctl; do
+for c in nginx git tar curl rsync runuser python3 systemctl openssl; do
   command -v "$c" >/dev/null 2>&1 || die "缺少命令: $c"
 done
 command -v useradd >/dev/null 2>&1 || die "缺少 useradd"
@@ -125,30 +125,42 @@ if ! curl -fsS --max-time 3 http://127.0.0.1:8090/api/health >/dev/null 2>&1; th
   die "kaifan-api 未能在 8090 端口启动"
 fi
 
-# 7) Nginx：静态容器代理 + /api/ 反向代理
+# 7) Nginx：静态容器代理 + /api/ 反向代理（HTTPS）
+if [ ! -s /etc/letsencrypt/live/8.138.98.67/fullchain.pem ] || [ ! -s /etc/letsencrypt/live/8.138.98.67/privkey.pem ]; then
+  die "TLS 证书不存在：请先按 README 的 HTTPS 章节用 certbot 为 8.138.98.67 签发 IP 证书"
+fi
+openssl x509 -in /etc/letsencrypt/live/8.138.98.67/fullchain.pem -noout -checkend 3600 >/dev/null || die "TLS 证书已过期或 1 小时内将过期，请检查 certbot 续期"
 log "安装 Nginx 配置..."
 install -m 644 "$CLONE_DIR/deploy/aliyun/nginx-site.conf" "$NGINX_CONF"
 ln -sf "$NGINX_CONF" /etc/nginx/sites-enabled/site
 nginx -t >/dev/null 2>&1 || { nginx -t; die "Nginx 配置语法错误"; }
 systemctl reload nginx 2>/dev/null || systemctl restart nginx
 
-# 8) 验证（静态、API、种子数据、404）
+# 8) 验证（HTTPS 静态、API、种子数据、404、HTTP→HTTPS、HSTS）
 # Nginx reload 是异步的：新 worker 就绪前 /api/ 可能还会命中旧配置，因此短暂重试。
+# 用 --resolve 把公网域名钉到本机，既验证了 TLS 证书与 SNI，又不怕回环 NAT。
+TLS_CURL=(curl --resolve 8.138.98.67:443:127.0.0.1)
 API_OK=0
 for i in $(seq 1 20); do
-  HEALTH_JSON=$(curl -fsS --max-time 2 http://127.0.0.1/api/health 2>/dev/null || true)
+  HEALTH_JSON=$("${TLS_CURL[@]}" -fsS --max-time 2 https://8.138.98.67/api/health 2>/dev/null || true)
   case "$HEALTH_JSON" in
     *'"db":"ok"'*) API_OK=1; break ;;
   esac
   sleep 0.5
 done
-[ "$API_OK" = "1" ] || die "通过 Nginx 的 /api/health 验证失败（已重试 10 秒）"
-HTTP_CODE=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/ || echo 000)
-[ "$HTTP_CODE" = "200" ] || die "首页验证失败 HTTP=$HTTP_CODE"
-HOME_HTML=$(curl -fsS --max-time 5 http://127.0.0.1/ || true)
+[ "$API_OK" = "1" ] || die "通过 Nginx 的 HTTPS /api/health 验证失败（已重试 10 秒）"
+HTTP_CODE=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: 8.138.98.67' http://127.0.0.1/ || echo 000)
+[ "$HTTP_CODE" = "301" ] || die "HTTP→HTTPS 跳转验证失败 HTTP=$HTTP_CODE"
+REDIRECT_URL=$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: 8.138.98.67' http://127.0.0.1/ || true)
+case "$REDIRECT_URL" in https://8.138.98.67/*) ;; *) die "HTTP 跳转目标不正确: $REDIRECT_URL" ;; esac
+HTTPS_CODE=$("${TLS_CURL[@]}" -sS -o /dev/null -w '%{http_code}' https://8.138.98.67/ || echo 000)
+[ "$HTTPS_CODE" = "200" ] || die "HTTPS 首页验证失败 HTTP=$HTTPS_CODE"
+HTTPS_HEADERS=$("${TLS_CURL[@]}" -sSI https://8.138.98.67/ || true)
+grep -qi '^strict-transport-security:' <<<"$HTTPS_HEADERS" || die "HTTPS 响应缺少 HSTS 头"
+HOME_HTML=$("${TLS_CURL[@]}" -fsS --max-time 5 https://8.138.98.67/ || true)
 [ -n "$HOME_HTML" ] || die "首页内容为空"
 grep -q 'id="city"' <<<"$HOME_HTML" || die "首页缺少广州罗盘区域"
-curl -fsS --max-time 20 http://127.0.0.1/api/bootstrap | python3 -c '
+"${TLS_CURL[@]}" -fsS --max-time 20 https://8.138.98.67/api/bootstrap | python3 -c '
 import json, sys
 d = json.load(sys.stdin)
 assert d.get("ok") is True and d["stats"]["areas"] >= 26 and d["stats"]["venues"] >= 66
@@ -156,14 +168,14 @@ assert d["stats"]["dishes"] >= 736, "expected the expanded 736-dish catalog"
 assert len(d["daily_dishes"]) >= 391, "expected the expanded daily pool"
 print("bootstrap ok:", d["stats"], "daily:", len(d["daily_dishes"]))
 ' || die "bootstrap 数据验证失败"
-curl -fsS --max-time 10 http://127.0.0.1/data/guangzhou.json | python3 -c '
+"${TLS_CURL[@]}" -fsS --max-time 10 https://8.138.98.67/data/guangzhou.json | python3 -c '
 import json, sys
 d = json.load(sys.stdin)
 assert len(d.get("areas", [])) >= 26 and len(d.get("venues", [])) >= 66
 ' || die "静态 fallback 数据不可访问"
-CODE404=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/kaifan-this-page-does-not-exist || echo 000)
+CODE404=$("${TLS_CURL[@]}" -s -o /dev/null -w '%{http_code}' https://8.138.98.67/kaifan-this-page-does-not-exist || echo 000)
 [ "$CODE404" = "404" ] || die "404 页面验证失败 HTTP=$CODE404"
 
 IP=$(curl -s --max-time 4 ifconfig.me 2>/dev/null || true)
-log "部署成功：commit=$COMMIT 访问地址=http://$IP/ （接口 /api/health、/api/bootstrap 已通过）"
+log "部署成功：commit=$COMMIT 访问地址=https://$IP/ （HTTPS /api/health、/api/bootstrap、HSTS、HTTP 跳转已通过）"
 log "服务状态: $(systemctl is-active kaifan-api) · 数据库: $DB_PATH · 旧版备份: $APP_BACKUP_DIR/"
